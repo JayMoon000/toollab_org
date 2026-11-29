@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
@@ -10,11 +10,11 @@
   <meta property="og:title" content="비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기">
   <meta property="og:description" content="전국 5일장 안내 글을 100편 가까이 쓰다 불편해서 직접 만든 오일장 검색기. 코딩 비전공자가 AI와 공공데이터를 엮어 서버비 $0 웹 도구를 완성한 과정을 정리했습니다.">
   <meta property="og:url" content="https://toollab.org/ko/blog/market-dev-story">
-  <meta property="og:image" content="https://toollab.org/ko/blog/images/market_capture.png">
+  <meta property="og:image" content="https://toollab.org/ko/blog/blog-images/market_capture.png">
   <link rel="stylesheet" href="/ko/blog/blog.css?v=2">
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기", "description": "전국 5일장 안내 글을 100편 가까이 쓰다 불편해서 직접 만든 오일장 검색기. 코딩 비전공자가 AI와 공공데이터를 엮어 서버비 $0 웹 도구를 완성한 과정을 정리했습니다.", "image": "https://toollab.org/ko/blog/images/market_capture.png", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "mainEntityOfPage": "https://toollab.org/ko/blog/market-dev-story"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "오일장 검색기는 별도의 앱을 설치해야 사용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 별도로 앱을 설치하거나 회원가입을 할 필요 없이 웹 브라우저 링크만 열면 스마트폰과 PC 어디서든 바로 무료로 조회할 수 있습니다."}}, {"@type": "Question", "name": "비전공자도 AI를 활용하면 이런 웹 도구를 만들 수 있을까요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 복잡한 프로그래밍 문법을 처음부터 다 외우지 않아도 구현하고 싶은 기능과 화면 구조를 명확하게 정리해서 AI에게 단계별로 요청하면 충분히 나만의 도구를 완성할 수 있습니다."}}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기", "description": "전국 5일장 안내 글을 100편 가까이 쓰다 불편해서 직접 만든 오일장 검색기. 코딩 비전공자가 AI와 공공데이터를 엮어 서버비 $0 웹 도구를 완성한 과정을 정리했습니다.", "image": "https://toollab.org/ko/blog/blog-images/market_capture.png", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "mainEntityOfPage": "https://toollab.org/ko/blog/market-dev-story"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "오일장 검색기는 별도의 앱을 설치해야 사용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 별도로 앱을 설치하거나 회원가입을 할 필요 없이 웹 브라우저 링크만 열면 스마트폰과 PC 어디서든 바로 무료로 조회할 수 있습니다."}}, {"@type": "Question", "name": "비전공자도 AI를 활용하면 이런 웹 도구를 만들 수 있을까요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 복잡한 프로그래밍 문법을 처음부터 다 외우지 않아도 구현하고 싶은 기능과 화면 구조를 명확하게 정리해서 AI에게 단계별로 요청하면 충분히 나만의 도구를 완성할 수 있습니다."}}]}]</script>
 </head>
 <body class="article-light">
   <div id="reading-progress"></div>
@@ -56,7 +56,7 @@
 <p>공공데이터포털에 개방된 전국 전통시장 데이터를 바탕으로, 군더더기 없이 필요한 기능만 담은 웹페이지 형태의 오일장 검색기를 하나씩 다듬기 시작했습니다. 거창한 서버 비용을 들이지 않고(<strong>서버비 $0 구조</strong>) 누구나 스마트폰으로 가볍게 열어볼 수 있도록 화면 구성을 단순화하는 데 가장 공을 들였습니다.</p>
 
 <figure style="margin: 28px 0; text-align: center;">
-  <img src="/ko/blog/images/market_capture.png" alt="ToolLab.org 전국 5일장 검색기 실제 구동 화면 - 지역별 장날 및 지도 연동" loading="lazy" style="max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #e2e8f0;" />
+  <img src="/ko/blog/blog-images/market_capture.png" alt="ToolLab.org 전국 5일장 검색기 실제 구동 화면 - 지역별 장날 및 지도 연동" loading="lazy" style="max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #e2e8f0;" />
   <figcaption style="margin-top: 8px; font-size: 0.9rem; color: #64748b;">실제 서비스 중인 ToolLab 전국 5일장 검색기 — 오늘 열리는 장터와 주차장·길찾기를 한 화면에 담았습니다.</figcaption>
 </figure>
 
@@ -154,3 +154,4 @@
   <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>
+
