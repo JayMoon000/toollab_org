@@ -50,7 +50,7 @@
 <li><strong>인프라 고정비 발생:</strong> DB 인스턴스가 상시 가동되면서 트래픽이 0인 날에도 백업·보안 패치·월 요금 청구서를 신경 써야 합니다.</li>
 </ul>
 <blockquote>사용자가 내 서비스를 처음 만나는 30초 동안은 어떤 입력도 요구하지 않고 가치부터 건네야 합니다. 로그인은 사용자가 데이터를 여러 기기에서 동기화하고 싶다고 먼저 요청할 때 붙여도 늦지 않습니다.</blockquote>
-<div class="ad-slot" aria-label="광고 영역"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1512367949140208" data-ad-slot="5185318921"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div class="ad-slot" aria-label="광고 영역"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1512367949140208" data-ad-slot="9110707750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <h2 id="sec-2">2. DB 없이도 충분한 클라이언트 100% 연산 구조</h2>
 <p>금융 시뮬레이터, 파일 포맷 변환기, 지도 검색기, 캐주얼 웹 게임은 애초에 서버 DB가 필요 없는 영역입니다. 최신 웹 브라우저가 기본 제공하는 저장소와 연산 엔진만으로도 대부분의 상태를 깔끔하게 처리할 수 있습니다.</p>
 <table><thead><tr><th>필요한 기능</th><th>무거운 서버·DB 방식</th><th>고정비 $0 클라이언트 방식</th></tr></thead><tbody><tr><td><strong>사용자 설정·기록 저장</strong></td><td>회원 테이블 + 백엔드 API 통신</td><td>브라우저 <code>localStorage</code> / <code>IndexedDB</code></td></tr><tr><td><strong>데이터 계산·파일 변환</strong></td><td>백엔드 서버 CPU 연산</td><td>브라우저 JavaScript / WebAssembly 연산</td></tr><tr><td><strong>결과 공유 및 상태 복원</strong></td><td>단축 URL DB 매핑</td><td>URL 쿼리 파라미터(<code>?amount=1000</code>) 직렬화</td></tr></tbody></table>
@@ -69,6 +69,7 @@
 <li><strong>상태는 브라우저에 보관:</strong> 최근 입력값이나 게임 진행도는 로컬 스토리지에 저장해 재방문 편의만 가볍게 챙깁니다.</li>
 <li><strong>정적 호스팅 배포:</strong> HTML·CSS·JS 정적 파일 묶음으로 빌드해 CDN 엣지에 올리면 동시 접속자가 몰려도 서버가 다운될 일이 없습니다.</li>
 </ol>
+<div class="ad-slot" aria-label="광고 영역"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1512367949140208" data-ad-slot="9110707750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <h2 id="sec-4">자주 묻는 질문 (FAQ)</h2>
 <h3>Q. 브라우저 로컬 스토리지(localStorage)만 쓰면 캐시 삭제 시 데이터가 날아가지 않나요?</h3>
 <p>맞습니다. 그래서 기기 변경이나 캐시 삭제가 걱정되는 도구는 ‘JSON 백업 내보내기/불러오기’ 버튼 하나만 추가해 주면 서버 DB 없이도 사용자가 자신의 데이터를 안전하게 보관할 수 있습니다.</p>
