@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "web-tool-adsense-approval-2days",
+    "title": "웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)",
+    "description": "양산형 블로그 글 대신 실제 작동하는 웹 툴킷을 만들어 신청 이틀 만에 구글 애드센스 승인을 통과한 페이지 구조와 SEO 세팅 과정을 정리합니다.",
+    "date": "2026-11-30",
+    "track": "dev",
+    "trackLabel": "1인 개발 생존 노트",
+    "tool": "tools"
+  },
+  {
+    "slug": "macro-economy-basics",
+    "title": "경제 뉴스 해독 기본기: 금리·환율·유동성이 내 계좌에 닿는 순서",
+    "description": "매일 쏟아지는 금리·환율·물가 뉴스를 파편이 아닌 하나의 연결 고리로 읽고, 내 ETF 포트폴리오 대응 기준을 세우는 법을 정리합니다.",
+    "date": "2026-11-29",
+    "track": "finance",
+    "trackLabel": "금융·경제 원리",
+    "tool": "etf"
+  },
+  {
+    "slug": "etf-total-return",
+    "title": "ETF 장기 투자의 진짜 핵심: 주가 차익이 아닌 Total Return(총수익률)",
+    "description": "배당금(분배금) 재투자와 배당락을 반영한 총수익률(Total Return)이 10년 뒤 복리 격차를 만드는 원리를 짚어봅니다.",
+    "date": "2026-11-29",
+    "track": "finance",
+    "trackLabel": "금융·경제 원리",
+    "tool": "etf"
+  },
+  {
+    "slug": "distribution-over-idea",
+    "title": "아이디어보다 ‘유통’이 먼저다: AI 시대 1인 개발자의 현실 생존 기준",
+    "description": "코딩 속도가 빨라진 AI 시대에 기능을 다 만들고도 유입이 없어 멈추지 않으려면 설계 첫날부터 무엇을 봐야 할까요?",
+    "date": "2026-11-29",
+    "track": "dev",
+    "trackLabel": "1인 개발 생존 노트",
+    "tool": "tools"
+  },
+  {
+    "slug": "avoid-login-and-db-trap",
+    "title": "초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계",
+    "description": "핵심 기능도 검증하기 전에 회원가입과 서버 DB부터 붙였다가 보안·개인정보 리스크와 고정비에 발목 잡히는 패턴을 짚어봅니다.",
+    "date": "2026-11-29",
+    "track": "dev",
+    "trackLabel": "1인 개발 생존 노트",
+    "tool": "tools"
+  }
+]
