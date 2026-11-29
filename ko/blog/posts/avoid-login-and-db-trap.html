@@ -11,6 +11,7 @@
   <meta property="og:description" content="핵심 기능도 검증하기 전에 회원가입과 서버 DB부터 붙였다가 보안·개인정보 리스크와 고정비에 발목 잡히는 패턴을 짚어봅니다.">
   <meta property="og:url" content="https://toollab.org/ko/blog/avoid-login-and-db-trap">
   <link rel="stylesheet" href="/ko/blog/blog.css?v=2">
+  <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계", "description": "핵심 기능도 검증하기 전에 회원가입과 서버 DB부터 붙였다가 보안·개인정보 리스크와 고정비에 발목 잡히는 패턴을 짚어봅니다.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "mainEntityOfPage": "https://toollab.org/ko/blog/avoid-login-and-db-trap"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "브라우저 로컬 스토리지(localStorage)만 쓰면 캐시 삭제 시 데이터가 날아가지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "맞습니다. 그래서 기기 변경이나 캐시 삭제가 걱정되는 도구는 ‘JSON 백업 내보내기/불러오기’ 버튼 하나만 추가해 주면 서버 DB 없이도 사용자가 자신의 데이터를 안전하게 보관할 수 있습니다."}}, {"@type": "Question", "name": "나중에 유료 결제나 구독 기능을 붙일 때는 어떻게 확장하나요?", "acceptedAnswer": {"@type": "Answer", "text": "무료 핵심 기능은 그대로 클라이언트 연산으로 열어두고, 고급 분석 리포트나 클라우드 동기화가 필요한 시점에만 결제 게이트웨이와 최소한의 인증 모듈을 별도 서브 도메인으로 분리해 붙이는 것이 유지보수에 가장 유리합니다."}}]}]</script>
 </head>
@@ -49,7 +50,7 @@
 <li><strong>인프라 고정비 발생:</strong> DB 인스턴스가 상시 가동되면서 트래픽이 0인 날에도 백업·보안 패치·월 요금 청구서를 신경 써야 합니다.</li>
 </ul>
 <blockquote>사용자가 내 서비스를 처음 만나는 30초 동안은 어떤 입력도 요구하지 않고 가치부터 건네야 합니다. 로그인은 사용자가 데이터를 여러 기기에서 동기화하고 싶다고 먼저 요청할 때 붙여도 늦지 않습니다.</blockquote>
-
+<div class="ad-slot" aria-label="광고 영역"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1512367949140208" data-ad-slot="5185318921"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <h2 id="sec-2">2. DB 없이도 충분한 클라이언트 100% 연산 구조</h2>
 <p>금융 시뮬레이터, 파일 포맷 변환기, 지도 검색기, 캐주얼 웹 게임은 애초에 서버 DB가 필요 없는 영역입니다. 최신 웹 브라우저가 기본 제공하는 저장소와 연산 엔진만으로도 대부분의 상태를 깔끔하게 처리할 수 있습니다.</p>
 <table><thead><tr><th>필요한 기능</th><th>무거운 서버·DB 방식</th><th>고정비 $0 클라이언트 방식</th></tr></thead><tbody><tr><td><strong>사용자 설정·기록 저장</strong></td><td>회원 테이블 + 백엔드 API 통신</td><td>브라우저 <code>localStorage</code> / <code>IndexedDB</code></td></tr><tr><td><strong>데이터 계산·파일 변환</strong></td><td>백엔드 서버 CPU 연산</td><td>브라우저 JavaScript / WebAssembly 연산</td></tr><tr><td><strong>결과 공유 및 상태 복원</strong></td><td>단축 URL DB 매핑</td><td>URL 쿼리 파라미터(<code>?amount=1000</code>) 직렬화</td></tr></tbody></table>
@@ -138,5 +139,6 @@
   </div>
 </footer>
   <script src="/ko/blog/blog.js?v=2"></script>
+  <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>

@@ -11,6 +11,7 @@
   <meta property="og:description" content="양산형 블로그 글 대신 실제 작동하는 웹 툴킷을 만들어 신청 이틀 만에 구글 애드센스 승인을 통과한 페이지 구조와 SEO 세팅 과정을 정리합니다.">
   <meta property="og:url" content="https://toollab.org/ko/blog/web-tool-adsense-approval-2days">
   <link rel="stylesheet" href="/ko/blog/blog.css?v=2">
+  <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)", "description": "양산형 블로그 글 대신 실제 작동하는 웹 툴킷을 만들어 신청 이틀 만에 구글 애드센스 승인을 통과한 페이지 구조와 SEO 세팅 과정을 정리합니다.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "mainEntityOfPage": "https://toollab.org/ko/blog/web-tool-adsense-approval-2days"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "툴 개수가 몇 개 이상이어야 애드센스 신청이 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 최소 페이지 개수는 없지만, 빈약한 페이지 20개보다 실제 작동하는 핵심 툴 5~10개에 각각 충실한 설명과 FAQ, 그리고 약관·개인정보처리방침 페이지가 깔끔하게 연결된 상태가 훨씬 유리합니다."}}, {"@type": "Question", "name": "클라이언트 연산(서버 없음) 웹 툴도 개인정보처리방침이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 반드시 필요합니다. 자체 DB에 회원 정보를 저장하지 않더라도 구글 애드센스 광고 스크립트나 웹 애널리틱스가 브라우저 쿠키를 활용하기 때문에, 이에 대한 고지가 개인정보처리방침에 명시되어야 심사 요건을 충족합니다."}}]}]</script>
 </head>
@@ -51,7 +52,7 @@
 <li><strong>자주 묻는 질문(FAQ):</strong> 사용자가 헷갈리기 쉬운 예외 케이스와 데이터 기준 시점 안내</li>
 </ul>
 <p>기능 구현만큼이나 크롤러가 읽고 색인할 수 있는 문서량을 페이지당 1,000자 이상 확보한 것이 첫 번째 차이였습니다.</p>
-
+<div class="ad-slot" aria-label="광고 영역"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1512367949140208" data-ad-slot="5185318921"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <h2 id="sec-2">2. 푸터(Footer)에 사이트 신뢰도 필수 항목 4가지를 갖췄다</h2>
 <p>사이트 맨 아래 푸터 영역에 정상적인 웹 서비스로서 갖춰야 할 기본 신뢰 요소를 빠짐없이 배치했습니다.</p>
 <table><thead><tr><th>필수 항목</th><th>역할 및 애드센스·크롤러 인식 포인트</th></tr></thead><tbody><tr><td><strong>서비스 소개 (About)</strong></td><td>사이트의 운영 목적, 제공 가치, 데이터 처리 원칙 명시</td></tr><tr><td><strong>개인정보처리방침 (Privacy Policy)</strong></td><td>구글 애드센스 쿠키·광고 식별자 및 로컬 저장소 사용 고지</td></tr><tr><td><strong>이용약관 (Terms of Service)</strong></td><td>서비스 이용 범위와 계산 결과에 대한 면책 조항 명확화</td></tr><tr><td><strong>연락처 (Contact)</strong></td><td>운영자 소통 창구 및 오류 제보 경로 제공</td></tr></tbody></table>
@@ -141,5 +142,6 @@
   </div>
 </footer>
   <script src="/ko/blog/blog.js?v=2"></script>
+  <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>
