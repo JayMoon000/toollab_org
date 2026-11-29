@@ -21,10 +21,12 @@
   <meta property="og:title" content="ToolLab.org 한국어 | 100% 브라우저 단독 연산 웹 도구 모음" />
   <meta property="og:description" content="로그인 없음, 서버 업로드 없음, 지연 시간 0초. 내 기기 안에서 안전하게 연산되는 실전 유틸리티." />
   <meta property="og:url" content="https://toollab.org/ko" />
-  <meta property="og:image" content="https://toollab.org/og-image.png" />
+  <meta property="og:image" content="https://toollab.org/og/ko.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://toollab.org/og/ko.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/analytics.js"></script>
@@ -81,11 +83,11 @@
           <span>영문툴</span>
         </a>
 
-        <!-- 2048 게임 바로가기 버튼 -->
-        <a href="/ko/games/2048.html" 
+        <!-- 아케이드 게임 바로가기 버튼 -->
+        <a href="/arcade" 
            class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold text-amber-300 bg-amber-950/40 border border-amber-800/80 rounded-full hover:bg-amber-900/40 hover:border-amber-600 transition-all shadow-xs">
           <span>🎮</span>
-          <span>2048 게임</span>
+          <span>아케이드 게임</span>
         </a>
 
         <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-800">
@@ -115,13 +117,13 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
       </div>
-      <input type="text" id="toolSearch" placeholder="도구 이름, 키워드 검색 (예: 5일장, etf, 글자수, 단위, qr, 2048, 아케이드)..." 
+      <input type="text" id="toolSearch" placeholder="도구 이름, 키워드 검색 (예: 5일장, etf, 글자수, 단위, qr, 아케이드)..." 
         class="w-full pl-11 pr-4 py-3.5 bg-slate-900 border border-slate-800 rounded-2xl text-slate-100 placeholder-slate-500 text-sm outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all shadow-lg shadow-slate-950/50" />
     </div>
 
     <!-- Category Pill Filters -->
     <div class="flex flex-wrap items-center justify-center gap-2 mt-5 text-xs font-bold text-slate-400">
-      <button class="cat-filter px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition-colors cursor-pointer" data-category="all">전체보기 (24)</button>
+      <button class="cat-filter px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition-colors cursor-pointer" data-category="all">전체보기 (23)</button>
       <button class="cat-filter px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-category="featured">🔥 한국 특화</button>
       <button class="cat-filter px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-category="finance">금융 &amp; 수치</button>
       <button class="cat-filter px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-category="developer">개발 &amp; 텍스트</button>
@@ -341,13 +343,13 @@
       // 금융 & 수치
       {
         id: "calc-toolkit",
-        title: "스마트 금융 & 생활 계산기 툴킷",
+        title: "툴랩 금융계산기",
         desc: "2026년 최신 요율 기준 연봉 실수령액, 퇴직금, 시급·주휴수당, 예·적금 이자, 부동산 중개보수까지 한 번에 계산하는 한국형 금융계산기 모음.",
         category: "finance",
         path: "/calc-toolkit",
         badge: "금융 계산기",
         highlight: true,
-        keywords: "금융계산기 연봉 실수령액 퇴직금 시급 주휴수당 예금 적금 이자 부동산 중개보수 복비 4대보험 최저시급 계산기 calc toolkit",
+        keywords: "툴랩 금융계산기 연봉 실수령액 퇴직금 시급 주휴수당 예금 적금 이자 부동산 중개보수 복비 4대보험 최저시급 계산기 calc toolkit",
       },
       {
         id: "percentage-calc",
@@ -505,17 +507,6 @@
         path: "/ko/tools/background-remover.html",
         badge: "온디바이스 AI",
         keywords: "누끼 배경제거 투명배경 ai wasm background remover 사진 누끼"
-      },
-
-      // 두뇌 퍼즐 게임
-      {
-        id: "game-2048",
-        title: "2048 클래식 웹 퍼즐",
-        desc: "같은 숫자를 합쳐 2048 타일을 완성하는 클래식 넘버 퍼즐 게임. 고속 다크모드 지원.",
-        category: "games",
-        path: "/ko/games/2048.html",
-        badge: "두뇌 퍼즐",
-        keywords: "2048 퍼즐 게임 두뇌 타일 캐주얼 unblocked 숫자합치기"
       }
     ];
 

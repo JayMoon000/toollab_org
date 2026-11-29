@@ -1,5 +1,5 @@
 // File: js/related-tools.js
-// Action: Starsign16 검증된 영문 툴 10종 완전 무작위(Random) 추천 렌더링
+// Action: ToolLab 검증된 툴 완전 무작위(Random) 추천 렌더링
 
 (function () {
   const ALL_TOOLS = [
@@ -74,14 +74,6 @@
       tagColor: "text-purple-400",
       desc: "Compress JPG, PNG, and WebP images locally via HTML5 Canvas.",
       url: "/ko/tools/image-compressor.html"
-    },
-    {
-      id: "game-2048",
-      name: "2048 Classic Web Puzzle",
-      category: "Casual Brain",
-      tagColor: "text-purple-400",
-      desc: "Slide identical numbers and reach the 2048 milestone in dark mode.",
-      url: "/ko/games/2048.html"
     }
   ];
 

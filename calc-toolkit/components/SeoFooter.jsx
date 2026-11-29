@@ -8,8 +8,8 @@ export default function SeoFooter() {
         
         {/* 서비스명 및 카피라이트 */}
         <div>
-          <span className="font-semibold text-neutral-200">Starsign16</span>
-          <p className="text-xs text-neutral-500 mt-1">© {siteData.updatedYear} Starsign16. All rights reserved.</p>
+          <span className="font-semibold text-neutral-200">툴랩 금융계산기 (ToolLab)</span>
+          <p className="text-xs text-neutral-500 mt-1">© {siteData.updatedYear} ToolLab (툴랩 금융계산기). All rights reserved.</p>
         </div>
 
         {/* 패밀리 링크 (서브도메인 크롤링 유도) */}
