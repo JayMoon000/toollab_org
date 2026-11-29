@@ -16,7 +16,7 @@ export const REQUIRED_ENV_KEYS = [
 
 const SEARCH_AD_BASE = 'https://api.searchad.naver.com';
 const SEARCH_AD_PATH = '/keywordstool';
-const BLOG_SEARCH_URL = 'https://openapi.naver.com/v1/search/blog.json';
+const BLOG_SEARCH_URL = 'https://naverapihub.apigw.ntruss.com/search/v1/blog';
 const MAX_RELATED_KEYWORDS = 25;
 const BLOG_LOOKUP_LIMIT = 18;
 
@@ -170,10 +170,10 @@ function delay(ms) {
 }
 
 async function fetchBlogDocCount(keyword, env) {
-  const url = `${BLOG_SEARCH_URL}?query=${encodeURIComponent(keyword)}&display=1`;
+  const url = `${BLOG_SEARCH_URL}?query=${encodeURIComponent(keyword)}&display=1&format=json`;
   const headers = {
-    'X-Naver-Client-Id': env.NAVER_CLIENT_ID,
-    'X-Naver-Client-Secret': env.NAVER_CLIENT_SECRET
+    'X-NCP-APIGW-API-KEY-ID': env.NAVER_CLIENT_ID,
+    'X-NCP-APIGW-API-KEY': env.NAVER_CLIENT_SECRET
   };
 
   let res = await fetch(url, { method: 'GET', headers });
@@ -183,9 +183,14 @@ async function fetchBlogDocCount(keyword, env) {
   }
 
   if (!res.ok) {
-    const err = new Error(`Naver Blog Open API responded with ${res.status}`);
+    const errText = await res.text().catch(() => '');
+    const summary = errText.replace(/\s+/g, ' ').trim().slice(0, 200);
+    console.error(`[NAVER_BLOG_API_ERROR] status=${res.status} keyword="${keyword}" detail="${summary}"`);
+
+    const err = new Error(`NAVER API HUB Blog Search responded with ${res.status}`);
     err.status = res.status;
     err.code = 'NAVER_BLOG_API_ERROR';
+    err.detail = summary;
     throw err;
   }
 
@@ -262,12 +267,21 @@ export async function handleKeywordRequest(request, env) {
 
     if (fulfilled.length === 0) {
       const firstErr = settled.find((r) => r.status === 'rejected');
-      const status = (firstErr && firstErr.reason && firstErr.reason.status) || 502;
+      const reason = firstErr && firstErr.reason;
+      const status = (reason && reason.status) || 502;
+      const detail = (reason && reason.detail) || '';
+      let message = '네이버 블로그 검색 API(NAVER API HUB) 조회에 실패했습니다. Client ID/Secret 및 API 사용 권한을 확인해 주세요.';
+      if (status === 401 || status === 403) {
+        message = `NAVER API HUB 인증에 실패했습니다 (HTTP ${status}). X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY 값과 Search API 이용 신청 상태를 확인해 주세요.`;
+      } else if (status === 429) {
+        message = 'NAVER API HUB 호출 한도를 초과했습니다 (HTTP 429). 잠시 후 다시 시도해 주세요.';
+      }
       return jsonResponse(request, 502, {
         ok: false,
         error: 'NAVER_BLOG_API_ERROR',
         status,
-        message: '네이버 블로그 검색 API 조회에 실패했습니다. Client ID/Secret 및 API 사용 권한을 확인해 주세요.'
+        detail,
+        message
       });
     }
 
