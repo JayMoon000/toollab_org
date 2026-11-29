@@ -1,0 +1,10 @@
+name = "toollab-keyword-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Cloudflare Worker Secrets (do not commit actual values; configure via `wrangler secret put` or Dashboard):
+# - NAVER_AD_API_KEY
+# - NAVER_AD_SECRET
+# - NAVER_AD_CUSTOMER_ID
+# - NAVER_CLIENT_ID
+# - NAVER_CLIENT_SECRET

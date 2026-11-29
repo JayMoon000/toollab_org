@@ -35,6 +35,10 @@
       "destination": "/arcade/index.html"
     },
     {
+      "source": "/ko/keyword",
+      "destination": "/ko/keyword/index.html"
+    },
+    {
       "source": "/ko/blog/:slug([^/.]+)",
       "destination": "/ko/blog/posts/:slug"
     }

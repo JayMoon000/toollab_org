@@ -249,6 +249,47 @@
         </div>
       `
     },
+    keyword: {
+      about: `
+        <h4>ToolLab 틈새 키워드 탐색기 &amp; 원고 생성·리라이팅 스튜디오 소개</h4>
+        <p><strong>틈새 키워드 탐색기</strong>는 네이버 검색광고 연관 키워드 검색량과 네이버 블로그 발행 문서수를 결합해 경쟁강도가 낮은 틈새 키워드를 선별하고, 네이버 블로그·워드프레스 국문/영문 플랫폼에 맞춘 원고 프롬프트 조립 및 리라이팅을 한 번에 처리하는 한국어 전용 실전 콘텐츠 워크벤치입니다.</p>
+        <div class="tlkm-box">
+          <strong>핵심 설계 원칙</strong>
+          <ul>
+            <li><strong>무료 프롬프트 모드 &amp; BYOK 지원:</strong> API 키 없이도 최적화된 원고 프롬프트를 복사할 수 있으며, 본인 Gemini API 키를 등록하면 브라우저에서 직접 생성할 수 있습니다.</li>
+            <li><strong>팩트 보존 리라이팅:</strong> 기존 초안을 다듬을 때 원문의 숫자, 날짜, 고유명사를 임의로 변형하지 않습니다.</li>
+            <li><strong>서버 데이터 비저장:</strong> 제외어 목록과 Gemini API 키는 사용자 브라우저의 localStorage에만 보관됩니다.</li>
+          </ul>
+        </div>
+      `,
+      privacy: `
+        <h4>개인정보처리방침 (Zero Data Storage 정책)</h4>
+        <p><strong>ToolLab.org</strong>는 별도의 회원 가입이나 사용자 데이터 저장 데이터베이스를 운영하지 않습니다.</p>
+        <div class="tlkm-box">
+          <strong>1. 키워드 조회 프록시 및 브라우저 단독 저장</strong>
+          <ul>
+            <li>씨드 키워드 조회는 네이버 공식 검색광고/블로그 검색 API 연동용 프록시를 경유할 뿐, 조회 내역이나 사용자 식별 정보를 서버 DB에 기록하지 않습니다.</li>
+            <li>제외어 블랙리스트와 선택 입력하는 본인 Gemini API 키는 오직 사용자 브라우저 내부(<code>localStorage</code>)에만 저장되며 ToolLab 서버로 전송되지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="tlkm-box">
+          <strong>2. 웹 분석 및 광고 쿠키</strong>
+          <ul>
+            <li>익명화된 트래픽 통계(Cloudflare Web Analytics, Google Analytics) 및 Google AdSense가 사용될 수 있으며, 브라우저 설정에서 쿠키를 거부할 수 있습니다.</li>
+          </ul>
+        </div>
+      `,
+      terms: `
+        <h4>서비스 이용약관 및 유의사항</h4>
+        <div class="tlkm-box">
+          <strong>1. 키워드 지표 및 AI 생성 원고의 확인 책임</strong>
+          <ul>
+            <li>제공되는 월간 검색량, 블로그 문서수, 경쟁강도 수치는 API 조회 시점의 참고 지표이며 실제 검색 노출 순위나 수익을 보증하지 않습니다.</li>
+            <li>생성되거나 리라이팅된 원고의 사실관계, 최신 정책·수치 및 저작권 적합 여부는 발행 전 사용자가 직접 최종 검수해야 합니다.</li>
+          </ul>
+        </div>
+      `
+    },
     etf: {
       about: `
         <h4>ToolLab ETF 실전 배당·절세 시뮬레이터 소개</h4>
@@ -340,6 +381,7 @@
     if (path.startsWith('/rest-area')) return 'rest-area';
     if (path.startsWith('/party')) return 'party';
     if (path.startsWith('/noise')) return 'noise';
+    if (path.startsWith('/ko/keyword')) return 'keyword';
     return 'ko';
   }
 

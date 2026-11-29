@@ -42,3 +42,7 @@ scripts/
 Thumbs.db
 .vscode/
 .idea/
+# Worker local artifacts & secrets
+worker/.wrangler/
+worker/.dev.vars
+.dev.vars
