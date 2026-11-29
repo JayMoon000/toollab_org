@@ -10,8 +10,8 @@
   <meta property="og:title" content="초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계">
   <meta property="og:description" content="핵심 기능도 검증하기 전에 회원가입과 서버 DB부터 붙였다가 보안·개인정보 리스크와 고정비에 발목 잡히는 패턴을 짚어봅니다.">
   <meta property="og:url" content="https://toollab.org/ko/blog/avoid-login-and-db-trap">
-  <link rel="stylesheet" href="/ko/blog/blog.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계", "description": "핵심 기능도 검증하기 전에 회원가입과 서버 DB부터 붙였다가 보안·개인정보 리스크와 고정비에 발목 잡히는 패턴을 짚어봅니다.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "mainEntityOfPage": "https://toollab.org/ko/blog/avoid-login-and-db-trap"}</script>
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=2">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계", "description": "핵심 기능도 검증하기 전에 회원가입과 서버 DB부터 붙였다가 보안·개인정보 리스크와 고정비에 발목 잡히는 패턴을 짚어봅니다.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "mainEntityOfPage": "https://toollab.org/ko/blog/avoid-login-and-db-trap"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "브라우저 로컬 스토리지(localStorage)만 쓰면 캐시 삭제 시 데이터가 날아가지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "맞습니다. 그래서 기기 변경이나 캐시 삭제가 걱정되는 도구는 ‘JSON 백업 내보내기/불러오기’ 버튼 하나만 추가해 주면 서버 DB 없이도 사용자가 자신의 데이터를 안전하게 보관할 수 있습니다."}}, {"@type": "Question", "name": "나중에 유료 결제나 구독 기능을 붙일 때는 어떻게 확장하나요?", "acceptedAnswer": {"@type": "Answer", "text": "무료 핵심 기능은 그대로 클라이언트 연산으로 열어두고, 고급 분석 리포트나 클라우드 동기화가 필요한 시점에만 결제 게이트웨이와 최소한의 인증 모듈을 별도 서브 도메인으로 분리해 붙이는 것이 유지보수에 가장 유리합니다."}}]}]</script>
 </head>
 <body class="article-light">
   <div id="reading-progress"></div>
@@ -37,28 +37,22 @@
         <h1>초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계</h1>
         <p class="article-sub">핵심 기능도 검증하기 전에 회원가입과 서버 DB부터 붙였다가 보안·개인정보 리스크와 고정비에 발목 잡히는 패턴을 짚어봅니다.</p>
       </header>
-      <nav class="toc-box" aria-label="목차"><div class="toc-title">이 글의 핵심 목차</div><ul class="toc-list"><li><a href="#sec-1">1. 회원가입 버튼 하나가 끌어오는 숨은 비용</a></li><li><a href="#sec-2">2. DB 없이도 충분한 클라이언트 100% 연산 구조</a></li><li><a href="#sec-3">3. 1인 개발자의 첫 배포 체크리스트</a></li></ul></nav>
+      <nav class="toc-box" aria-label="목차"><div class="toc-title">이 글의 핵심 목차</div><ul class="toc-list"><li><a href="#sec-1">1. 회원가입 버튼 하나가 끌어오는 숨은 운영 비용</a></li><li><a href="#sec-2">2. DB 없이도 충분한 클라이언트 100% 연산 구조</a></li><li><a href="#sec-3">3. 1인 개발자의 무로그인 첫 배포 체크리스트</a></li><li><a href="#sec-4">자주 묻는 질문 (FAQ)</a></li></ul></nav>
       <div class="article-body">
-        <p>새 웹 프로젝트를 시작할 때 많은 개발자가 관성처럼 <code>auth</code> 폴더부터 만들고 데이터베이스 테이블을 그립니다. 하지만 사용자 한 명 없는 초기 단계에서 로그인과 DB는 기능이 아니라 <strong>당장 갚아야 할 기술 부채</strong>가 됩니다.</p>
-<h2 id="sec-1">1. 회원가입 버튼 하나가 끌어오는 숨은 비용</h2>
-<p>이메일이나 소셜 로그인을 붙이는 순간 서비스의 성격이 완전히 달라집니다. 코드를 몇 줄 더 짜는 문제가 아니라 운영 책임의 영역으로 넘어가기 때문입니다.</p>
+        <p>새 웹 프로젝트를 시작할 때 많은 개발자가 관성처럼 <code>auth</code> 폴더부터 만들고 데이터베이스 테이블을 그립니다. 하지만 사용자 한 명 없는 초기 단계에서 로그인과 DB는 핵심 기능이 아니라 <strong>당장 갚아야 할 무거운 기술 부채</strong>가 됩니다.</p>
+<h2 id="sec-1">1. 회원가입 버튼 하나가 끌어오는 숨은 운영 비용</h2>
+<p>이메일이나 소셜 로그인을 붙이는 순간 서비스의 성격이 완전히 달라집니다. 코드를 몇 줄 더 짜는 문제가 아니라 법적·보안적 운영 책임의 영역으로 넘어가기 때문입니다.</p>
 <ul>
-<li><strong>이탈률 급증:</strong> 3초 만에 계산 결과나 변환 파일을 얻으려 들어온 사용자는 로그인 창을 마주하는 즉시 뒤로가기를 누릅니다.</li>
-<li><strong>개인정보 법적 의무:</strong> 이메일 하나라도 서버 DB에 저장하면 개인정보처리방침 고지, 파기 절차, 유출 시 신고 의무가 따라붙습니다.</li>
-<li><strong>인프라 고정비 발생:</strong> DB 인스턴스가 상시 가동되면서 트래픽이 0인 날에도 백업·보안 패치·요금 청구서를 신경 써야 합니다.</li>
+<li><strong>초기 이탈률 급증:</strong> 3초 만에 계산 결과나 변환 파일을 얻으려 들어온 방문자는 로그인 창을 마주하는 즉시 뒤로가기를 누릅니다.</li>
+<li><strong>개인정보 법적 의무:</strong> 이메일이나 닉네임 하나라도 서버 DB에 저장하면 개인정보처리방침 고지, 파기 절차, 보안 사고 시 신고 의무가 따라붙습니다.</li>
+<li><strong>인프라 고정비 발생:</strong> DB 인스턴스가 상시 가동되면서 트래픽이 0인 날에도 백업·보안 패치·월 요금 청구서를 신경 써야 합니다.</li>
 </ul>
-<blockquote>사용자가 내 서비스를 처음 만나는 30초 동안은 어떤 입력도 요구하지 않고 가치부터 건네야 합니다. 로그인은 사용자가 데이터를 기기 간에 동기화하고 싶다고 먼저 요청할 때 붙여도 늦지 않습니다.</blockquote>
+<blockquote>사용자가 내 서비스를 처음 만나는 30초 동안은 어떤 입력도 요구하지 않고 가치부터 건네야 합니다. 로그인은 사용자가 데이터를 여러 기기에서 동기화하고 싶다고 먼저 요청할 때 붙여도 늦지 않습니다.</blockquote>
 <div class="ad-slot" aria-label="광고 영역">AdSense In-Article Slot (CLS Fixed)</div>
 <h2 id="sec-2">2. DB 없이도 충분한 클라이언트 100% 연산 구조</h2>
-<p>금융 시뮬레이터, 파일 포맷 변환기, 지도 검색기, 캐주얼 웹 게임은 애초에 서버 DB가 필요 없는 영역입니다. 브라우저가 가진 기본 기능만으로도 대부분의 상태를 깔끔하게 처리할 수 있습니다.</p>
-<table><thead><tr><th>필요한 기능</th><th>무거운 서버 방식</th><th>고정비 $0 클라이언트 방식</th></tr></thead><tbody><tr><td><strong>사용자 설정 저장</strong></td><td>회원 테이블 + API 통신</td><td>브라우저 <code>localStorage</code> / <code>IndexedDB</code></td></tr><tr><td><strong>데이터 계산·변환</strong></td><td>백엔드 서버 CPU 연산</td><td>브라우저 JavaScript / WebAssembly 연산</td></tr><tr><td><strong>공유 및 상태 복원</strong></td><td>단축 URL DB 매핑</td><td>URL 쿼리 파라미터(<code>?amount=1000</code>) 직렬화</td></tr></tbody></table>
+<p>금융 시뮬레이터, 파일 포맷 변환기, 지도 검색기, 캐주얼 웹 게임은 애초에 서버 DB가 필요 없는 영역입니다. 최신 웹 브라우저가 기본 제공하는 저장소와 연산 엔진만으로도 대부분의 상태를 깔끔하게 처리할 수 있습니다.</p>
+<table><thead><tr><th>필요한 기능</th><th>무거운 서버·DB 방식</th><th>고정비 $0 클라이언트 방식</th></tr></thead><tbody><tr><td><strong>사용자 설정·기록 저장</strong></td><td>회원 테이블 + 백엔드 API 통신</td><td>브라우저 <code>localStorage</code> / <code>IndexedDB</code></td></tr><tr><td><strong>데이터 계산·파일 변환</strong></td><td>백엔드 서버 CPU 연산</td><td>브라우저 JavaScript / WebAssembly 연산</td></tr><tr><td><strong>결과 공유 및 상태 복원</strong></td><td>단축 URL DB 매핑</td><td>URL 쿼리 파라미터(<code>?amount=1000</code>) 직렬화</td></tr></tbody></table>
 <p>실제로 <code>ToolLab.org</code>의 모든 계산기와 웹 아케이드 역시 회원가입과 백엔드 DB를 완전히 배제하고 브라우저 단 연산만으로 구축해 <strong>트래픽과 무관하게 서버 유지비 0원</strong>을 유지하고 있습니다.</p>
-<h2 id="sec-3">3. 1인 개발자의 첫 배포 체크리스트</h2>
-<ol>
-<li><strong>첫 화면 즉시 실행:</strong> 랜딩 페이지 설명을 줄이고 접속하자마자 입력창이나 실행 화면이 바로 뜨게 배치합니다.</li>
-<li><strong>상태는 브라우저에 보관:</strong> 최근 입력값이나 게임 진행도는 로컬 스토리지에 저장해 재방문 편의만 챙깁니다.</li>
-<li><strong>정적 호스팅 배포:</strong> HTML·CSS·JS 정적 파일 묶음으로 빌드해 CDN 엣지에 올리면 동시 접속자가 몰려도 서버가 뻗을 일이 없습니다.</li>
-</ol>
 
 <div class="tool-cta-card">
   <div class="tool-cta-info">
@@ -67,6 +61,17 @@
   </div>
   <a class="tool-cta-btn" href="/ko">전체 툴 보기 →</a>
 </div>
+<h2 id="sec-3">3. 1인 개발자의 무로그인 첫 배포 체크리스트</h2>
+<ol>
+<li><strong>첫 화면 즉시 실행:</strong> 랜딩 페이지 미사여구를 줄이고 접속하자마자 입력창이나 실행 화면이 바로 뜨게 배치합니다.</li>
+<li><strong>상태는 브라우저에 보관:</strong> 최근 입력값이나 게임 진행도는 로컬 스토리지에 저장해 재방문 편의만 가볍게 챙깁니다.</li>
+<li><strong>정적 호스팅 배포:</strong> HTML·CSS·JS 정적 파일 묶음으로 빌드해 CDN 엣지에 올리면 동시 접속자가 몰려도 서버가 다운될 일이 없습니다.</li>
+</ol>
+<h2 id="sec-4">자주 묻는 질문 (FAQ)</h2>
+<h3>Q. 브라우저 로컬 스토리지(localStorage)만 쓰면 캐시 삭제 시 데이터가 날아가지 않나요?</h3>
+<p>맞습니다. 그래서 기기 변경이나 캐시 삭제가 걱정되는 도구는 ‘JSON 백업 내보내기/불러오기’ 버튼 하나만 추가해 주면 서버 DB 없이도 사용자가 자신의 데이터를 안전하게 보관할 수 있습니다.</p>
+<h3>Q. 나중에 유료 결제나 구독 기능을 붙일 때는 어떻게 확장하나요?</h3>
+<p>무료 핵심 기능은 그대로 클라이언트 연산으로 열어두고, 고급 분석 리포트나 클라우드 동기화가 필요한 시점에만 결제 게이트웨이와 최소한의 인증 모듈을 별도 서브 도메인으로 분리해 붙이는 것이 유지보수에 가장 유리합니다.</p>
       </div>
     </article>
 
@@ -131,6 +136,6 @@
     </div>
   </div>
 </footer>
-  <script src="/ko/blog/blog.js"></script>
+  <script src="/ko/blog/blog.js?v=2"></script>
 </body>
 </html>
