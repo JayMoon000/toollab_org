@@ -152,9 +152,15 @@
   </url>
   <url>
     <loc>https://toollab.org/ko/blog</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://toollab.org/ko/blog/personal-web-evolution-ai-era</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://toollab.org/ko/blog/age-35-asset-allocation-policy-finance</loc>
@@ -182,12 +188,6 @@
   </url>
   <url>
     <loc>https://toollab.org/ko/blog/capitalism-survival-long-term-etf</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://toollab.org/ko/blog/personal-web-evolution-ai-era</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

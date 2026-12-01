@@ -1,8 +1,8 @@
 # D:\Gemini_Files\ToolLab.org\update_blog.py
-import os
+import html
 import re
 from pathlib import Path
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 
 BASE_DIR = Path(r"D:\Gemini_Files\ToolLab.org")
 POSTS_DIR = BASE_DIR / "ko" / "blog" / "posts"
@@ -11,27 +11,60 @@ SITEMAP_PATH = BASE_DIR / "sitemap.xml"
 SITE_URL = "https://toollab.org"
 
 
+def _clean_text(text: str) -> str:
+    return " ".join(text.split()).strip()
+
+
+def _resolve_tool_label(soup: BeautifulSoup, track_type: str) -> str:
+    cta = soup.find("a", class_="tool-cta-btn")
+    href = (cta.get("href") or "").strip() if cta else ""
+    if href.startswith("/calc-toolkit"):
+        return "금융계산기 · ETF"
+    if href.startswith("/etf"):
+        return "ETF"
+    if href.startswith("/market"):
+        return "오일장 지도"
+    if href.startswith("/arcade"):
+        return "아케이드"
+    if href.startswith("/ko"):
+        return "ToolLab"
+    return "ETF" if track_type == "finance" else "ToolLab"
+
+
 def parse_post(html_path: Path) -> dict:
     soup = BeautifulSoup(html_path.read_text(encoding="utf-8"), "html.parser")
     slug = html_path.stem
 
-    h1 = soup.find("h1")
-    title = h1.get_text(strip=True) if h1 else slug
+    # 1. <head> 내 <meta name="description">만 정확히 추출
+    head = soup.find("head") or soup
+    meta_desc = head.find("meta", attrs={"name": "description"})
+    desc = _clean_text(meta_desc["content"]) if meta_desc and meta_desc.get("content") else ""
 
-    meta_desc = soup.find("meta", attrs={"name": "description"})
-    desc = meta_desc["content"].strip() if meta_desc and meta_desc.get("content") else ""
+    # 2. 연동 툴 라벨 추출 (본문 CTA 링크 기준)
+    # 목차(.toc-box / .toc-list) 등 본문 내비게이션 요소는 메타데이터 파싱에서 완전히 제외
+    for toc_el in soup.select(".toc-box, .toc-list"):
+        toc_el.decompose()
 
-    time_tag = soup.find("time")
-    date_str = (
-        time_tag["datetime"].strip()
-        if time_tag and time_tag.get("datetime")
-        else (time_tag.get_text(strip=True) if time_tag else "2026-12-01")
-    )
+    # 3. 아티클 헤더 영역을 우선 스코프로 하여 <h1>, <time>, .track-pill만 정확히 추출
+    header_scope = soup.find("header", class_="article-header") or soup
 
-    pill = soup.find(class_="track-pill")
-    track_label = pill.get_text(strip=True) if pill else "1인 개발 생존 노트"
+    h1 = header_scope.find("h1") or soup.find("h1")
+    title = _clean_text(h1.get_text(" ", strip=True)) if h1 else slug
+
+    time_tag = header_scope.find("time") or soup.find("time")
+    if time_tag and time_tag.get("datetime"):
+        date_str = _clean_text(time_tag["datetime"])
+    elif time_tag:
+        date_str = _clean_text(time_tag.get_text(" ", strip=True))
+    else:
+        date_str = "2026-12-01"
+
+    pill = header_scope.find(class_="track-pill") or soup.find(class_="track-pill")
+    track_label = _clean_text(pill.get_text(" ", strip=True)) if pill else "1인 개발 생존 노트"
     track_classes = pill.get("class", []) if pill else []
     track_type = "finance" if "track-finance" in track_classes else "dev"
+
+    tool_label = _resolve_tool_label(soup, track_type)
 
     return {
         "slug": slug,
@@ -42,7 +75,36 @@ def parse_post(html_path: Path) -> dict:
         "track_type": track_type,
         "track_class": f"track-{track_type}",
         "track_label": track_label,
+        "tool_label": tool_label,
     }
+
+
+def render_post_card(post: dict) -> str:
+    track_type = html.escape(post["track_type"], quote=True)
+    track_class = html.escape(post["track_class"], quote=True)
+    track_label = html.escape(post["track_label"])
+    date_str = html.escape(post["date"])
+    url = html.escape(post["url"], quote=True)
+    title = html.escape(post["title"])
+    desc = html.escape(post["desc"])
+    tool_label = html.escape(post["tool_label"])
+
+    return (
+        f'<article class="post-card" data-track="{track_type}">\n'
+        f"<div>\n"
+        f'<div class="post-meta-top">\n'
+        f'<span class="track-pill {track_class}">{track_label}</span>\n'
+        f'<span class="post-date">{date_str}</span>\n'
+        f"</div>\n"
+        f'<h2><a href="{url}">{title}</a></h2>\n'
+        f"<p>{desc}</p>\n"
+        f"</div>\n"
+        f'<div class="post-card-footer">\n'
+        f'<span class="tool-tag">연동: {tool_label}</span>\n'
+        f'<a href="{url}">글 읽기 →</a>\n'
+        f"</div>\n"
+        f"</article>"
+    )
 
 
 def update_index_html(posts: list[dict]) -> None:
@@ -53,75 +115,31 @@ def update_index_html(posts: list[dict]) -> None:
     raw_html = INDEX_PATH.read_text(encoding="utf-8")
     soup = BeautifulSoup(raw_html, "html.parser")
 
-    # 기존 /ko/blog/<slug> 링크를 포함한 첫 번째 카드 요소를 템플릿으로 추출
-    sample_link = soup.find("a", href=re.compile(r"^/ko/blog/[a-z0-9-]+$"))
-    if not sample_link:
-        print("[오류] index.html에서 기존 포스팅 카드 구조를 찾지 못했습니다.")
+    post_grid = soup.find("section", class_="post-grid")
+    if not post_grid:
+        print('[오류] index.html에서 <section class="post-grid"> 컨테이너를 찾지 못했습니다.')
         return
 
-    card_template = sample_link
-    while card_template.parent and card_template.parent.name not in ("main", "section", "div", "ul", "body"):
-        card_template = card_template.parent
-    # 링크 자체가 카드(<a class="post-card">)인 경우와 래퍼(<article class="post-card">)인 경우 모두 처리
-    if sample_link.name == "a" and sample_link.find(["h2", "h3", "h4"]):
-        card_template = sample_link
-    elif sample_link.parent and sample_link.parent.find(["h2", "h3", "h4"]):
-        card_template = sample_link.parent
+    # 카드 컨테이너 내부를 완전히 비운 뒤 전체 카드를 처음부터 깔끔하게 렌더링
+    post_grid.clear()
+    post_grid.append(NavigableString("\n"))
 
-    container = card_template.parent
-    template_str = str(card_template)
-
-    # 컨테이너 내 기존 포스트 카드 제거
-    for existing in list(container.find_all(recursive=False)):
-        if existing.find("a", href=re.compile(r"^/ko/blog/[a-z0-9-]+$")) or (
-            existing.name == "a" and re.match(r"^/ko/blog/[a-z0-9-]+$", existing.get("href", ""))
-        ):
-            existing.decompose()
-
-    # 최신순으로 카드 재생성 및 삽입
     for post in posts:
-        card_soup = BeautifulSoup(template_str, "html.parser")
-        root = card_soup.find()
+        card_fragment = BeautifulSoup(render_post_card(post), "html.parser")
+        card_el = card_fragment.find("article", class_="post-card")
+        post_grid.append(card_el)
+        post_grid.append(NavigableString("\n"))
 
-        if root.has_attr("data-track"):
-            root["data-track"] = post["track_type"]
-        if root.has_attr("data-category"):
-            root["data-category"] = post["track_type"]
-
-        for a in card_soup.find_all("a", href=re.compile(r"^/ko/blog/")):
-            a["href"] = post["url"]
-        if root.name == "a":
-            root["href"] = post["url"]
-
-        pill = card_soup.find(class_="track-pill")
-        if pill:
-            pill["class"] = ["track-pill", post["track_class"]]
-            pill.string = post["track_label"]
-
-        t_tag = card_soup.find("time")
-        if t_tag:
-            if t_tag.has_attr("datetime"):
-                t_tag["datetime"] = post["date"]
-            t_tag.string = post["date"]
-
-        heading = card_soup.find(["h2", "h3", "h4"])
-        if heading:
-            heading.string = post["title"]
-
-        p_tag = card_soup.find("p")
-        if p_tag:
-            p_tag.string = post["desc"]
-
-        container.append(root)
-
-    # 카테고리 필터 버튼 숫자 갱신 (있는 경우)
+    # 카테고리 필터 버튼 숫자 갱신
     total_cnt = len(posts)
     fin_cnt = sum(1 for p in posts if p["track_type"] == "finance")
     dev_cnt = sum(1 for p in posts if p["track_type"] == "dev")
 
     for btn in soup.find_all(["button", "a"]):
-        txt = btn.get_text(strip=True)
-        if re.match(r"^전체(\s*보기)?\s*\(\d+\)$", txt):
+        txt = _clean_text(btn.get_text(" ", strip=True))
+        if btn.get("data-track") == "all" and re.search(r"\(\d+\)", txt):
+            btn.string = re.sub(r"\(\d+\)", f"({total_cnt})", txt)
+        elif re.match(r"^전체(\s*(글|보기))?\s*\(\d+\)$", txt):
             btn.string = re.sub(r"\(\d+\)", f"({total_cnt})", txt)
         elif re.match(r"^금융·경제 원리\s*\(\d+\)$", txt):
             btn.string = f"금융·경제 원리 ({fin_cnt})"
