@@ -157,25 +157,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://toollab.org/ko/blog/capitalism-survival-long-term-etf</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://toollab.org/ko/blog/retirement-isa-pension-tax-pipeline</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://toollab.org/ko/blog/age-35-asset-allocation-policy-finance</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://toollab.org/ko/blog/ai-idea-investor-reality-check</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -187,7 +169,31 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://toollab.org/ko/blog/ai-idea-investor-reality-check</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://toollab.org/ko/blog/ai-tool-nomad-stop-comparing</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://toollab.org/ko/blog/capitalism-survival-long-term-etf</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://toollab.org/ko/blog/personal-web-evolution-ai-era</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://toollab.org/ko/blog/retirement-isa-pension-tax-pipeline</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -199,13 +205,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://toollab.org/ko/blog/macro-economy-basics</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://toollab.org/ko/blog/etf-total-return</loc>
+    <loc>https://toollab.org/ko/blog/avoid-login-and-db-trap</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -217,7 +217,19 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://toollab.org/ko/blog/avoid-login-and-db-trap</loc>
+    <loc>https://toollab.org/ko/blog/etf-total-return</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://toollab.org/ko/blog/macro-economy-basics</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://toollab.org/ko/blog/market-dev-story</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
