@@ -1,5 +1,5 @@
 // /party/exporter.js
-// [결과 출력 및 공유 모듈] 카톡 공지 텍스트 생성 및 HTML5 Canvas 영수증 PNG 렌더링
+// [결과 출력 및 공유 모듈] 카톡 공지 텍스트 생성 및 HTML5 Canvas 영수증 PNG 렌더링 (Toollab by RB 라이트 CI)
 
 (function (global) {
   function fmt(num) {
@@ -20,7 +20,7 @@
    * 카카오톡 공지방 붙여넣기용 정산 안내문 생성
    */
   function buildKakaoNoticeText({ title, summary, surplusMode, bankInfo }) {
-    const safeTitle = title && title.trim() ? title.trim() : "모임 정산 내역";
+    const safeTitle = title && title.trim() ? title.trim() : "모임·회비 N빵 정산 내역";
     const isPrepaid = summary.mode === "prepaid";
     const lines = [];
 
@@ -78,14 +78,21 @@
 
     // 3. 입금 계좌 안내 (입력된 경우만)
     const { bankName, accountNumber, accountHolder, easyPayNote } = bankInfo || {};
-    const hasAccount = (bankName && bankName.trim()) || (accountNumber && accountNumber.trim()) || (accountHolder && accountHolder.trim());
+    const hasAccount =
+      (bankName && bankName.trim()) ||
+      (accountNumber && accountNumber.trim()) ||
+      (accountHolder && accountHolder.trim());
     const hasEasyPay = easyPayNote && easyPayNote.trim();
 
     if (hasAccount || hasEasyPay) {
       lines.push("────────────────────");
       lines.push("■ 입금 안내");
       if (hasAccount) {
-        const accStr = [bankName?.trim(), accountNumber?.trim(), accountHolder?.trim() ? `(${accountHolder.trim()})` : ""]
+        const accStr = [
+          bankName?.trim(),
+          accountNumber?.trim(),
+          accountHolder?.trim() ? `(${accountHolder.trim()})` : "",
+        ]
           .filter(Boolean)
           .join(" ");
         lines.push(`계좌: ${accStr}`);
@@ -96,7 +103,7 @@
     }
 
     lines.push("────────────────────");
-    lines.push("정산 계산기: https://toollab.org/party");
+    lines.push("모임·회비 N빵 정산기 | Toollab by RB: https://toollab.org/party");
 
     return lines.join("\n");
   }
@@ -105,23 +112,26 @@
    * HTML5 Canvas로 고해상도 영수증형 결산 리포트 PNG 생성 및 다운로드
    */
   function downloadReceiptImage({ title, summary, surplusMode, bankInfo }) {
-    const safeTitle = title && title.trim() ? title.trim() : "모임 회비 결산 리포트";
+    const safeTitle = title && title.trim() ? title.trim() : "모임·회비 N빵 결산 리포트";
     const isPrepaid = summary.mode === "prepaid";
     const { bankName, accountNumber, accountHolder, easyPayNote } = bankInfo || {};
-    const hasAccount = (bankName && bankName.trim()) || (accountNumber && accountNumber.trim()) || (accountHolder && accountHolder.trim());
+    const hasAccount =
+      (bankName && bankName.trim()) ||
+      (accountNumber && accountNumber.trim()) ||
+      (accountHolder && accountHolder.trim());
     const hasEasyPay = easyPayNote && easyPayNote.trim();
 
     const width = 760;
     const scale = 2;
-    const padX = 40;
+    const padX = 42;
 
     const expenseCount = Math.max(1, summary.expenseDetails.length);
     const rowCount = Math.max(1, summary.rows.length);
-    let height = 280;
+    let height = 286;
     height += 65 + expenseCount * 36;
     height += 85 + rowCount * 40;
     if (hasAccount || hasEasyPay) {
-      height += 115;
+      height += 116;
     }
     height += 70;
 
@@ -132,64 +142,71 @@
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#0b1120";
+    // 스노우 아이보리 외곽 배경
+    ctx.fillStyle = "#FCFCFA";
     ctx.fillRect(0, 0, width, height);
 
-    ctx.fillStyle = "#131c31";
-    roundRect(ctx, 20, 20, width - 40, height - 40, 16, true, false);
-    ctx.strokeStyle = "#273554";
+    // 순백색 영수증 카드 + 1px 연회색 테두리
+    ctx.fillStyle = "#FFFFFF";
+    roundRect(ctx, 20, 20, width - 40, height - 40, 10, true, false);
+    ctx.strokeStyle = "#E5E7EB";
     ctx.lineWidth = 1.5;
-    roundRect(ctx, 20, 20, width - 40, height - 40, 16, false, true);
+    roundRect(ctx, 20, 20, width - 40, height - 40, 10, false, true);
 
-    let y = 58;
+    // 에디토리얼 상단 먹색 3px 괘선
+    ctx.fillStyle = "#1F1F1F";
+    ctx.fillRect(padX, 38, width - padX * 2, 3);
 
-    ctx.fillStyle = "#38bdf8";
+    let y = 62;
+
+    ctx.fillStyle = "#0E9F6E";
     ctx.font = "bold 12px 'Malgun Gothic', sans-serif";
-    ctx.fillText("TOOLLAB ACCOUNTING RECEIPT", padX, y);
+    ctx.fillText("TOOLLAB BY RB · N빵 정산 영수증", padX, y);
 
     y += 30;
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = "#1F1F1F";
     ctx.font = "bold 24px 'Malgun Gothic', sans-serif";
     ctx.fillText(truncateText(ctx, safeTitle, width - padX * 2), padX, y);
 
     y += 24;
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = "#52525B";
     ctx.font = "13px 'Malgun Gothic', sans-serif";
     const modeLabel = isPrepaid ? "선회비 예치 정산" : "사후 N빵 차등 정산";
     ctx.fillText(`결산 일시: ${getTodayString()}  |  정산 방식: ${modeLabel}`, padX, y);
 
-    y += 22;
+    y += 20;
     drawDashedLine(ctx, padX, y, width - padX, y);
     y += 24;
 
     const boxGap = 12;
     const stats = isPrepaid
       ? [
-          { label: "총 선납 회비", val: fmt(summary.totalPrepaid), color: "#f1f5f9" },
-          { label: "총 지출 금액", val: fmt(summary.totalSpent), color: "#38bdf8" },
-          { label: "추가 징수 합계", val: `+${fmt(summary.totalCollect)}`, color: "#fb7185" },
+          { label: "총 선납 회비", val: fmt(summary.totalPrepaid), color: "#1F1F1F", highlight: false },
+          { label: "총 지출 금액", val: fmt(summary.totalSpent), color: "#1F1F1F", highlight: false },
+          { label: "추가 징수 합계", val: `+${fmt(summary.totalCollect)}`, color: "#F06418", highlight: true },
           {
             label: surplusMode === "carryover" ? "차기 공금 이월" : "환급 후 잔액",
             val: fmt(summary.netCashInHand),
-            color: "#fbbf24",
+            color: "#0E9F6E",
+            highlight: false,
           },
         ]
       : [
-          { label: "총 지출 금액", val: fmt(summary.totalSpent), color: "#f1f5f9" },
-          { label: "총 수납 예정액", val: fmt(summary.totalCollect), color: "#38bdf8" },
-          { label: "절사/반올림 차액", val: fmt(summary.netCashInHand), color: "#fbbf24" },
+          { label: "총 지출 금액", val: fmt(summary.totalSpent), color: "#1F1F1F", highlight: false },
+          { label: "총 걷을 금액", val: fmt(summary.totalCollect), color: "#F06418", highlight: true },
+          { label: "절사/반올림 차액", val: fmt(summary.netCashInHand), color: "#52525B", highlight: false },
         ];
 
     const boxW = (width - padX * 2 - boxGap * (stats.length - 1)) / stats.length;
     stats.forEach((st, i) => {
       const bx = padX + i * (boxW + boxGap);
-      ctx.fillStyle = "#0b1120";
-      roundRect(ctx, bx, y, boxW, 68, 10, true, false);
-      ctx.strokeStyle = "#273554";
-      ctx.lineWidth = 1;
-      roundRect(ctx, bx, y, boxW, 68, 10, false, true);
+      ctx.fillStyle = st.highlight ? "#FFFFFF" : "#FCFCFA";
+      roundRect(ctx, bx, y, boxW, 68, 8, true, false);
+      ctx.strokeStyle = st.highlight ? "#F06418" : "#E5E7EB";
+      ctx.lineWidth = st.highlight ? 1.5 : 1;
+      roundRect(ctx, bx, y, boxW, 68, 8, false, true);
 
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = "#52525B";
       ctx.font = "12px 'Malgun Gothic', sans-serif";
       ctx.fillText(st.label, bx + 12, y + 24);
 
@@ -200,24 +217,24 @@
 
     y += 96;
 
-    ctx.fillStyle = "#e2e8f0";
+    ctx.fillStyle = "#1F1F1F";
     ctx.font = "bold 15px 'Malgun Gothic', sans-serif";
     ctx.fillText("1. 차수별 지출 상세 내역", padX, y);
     y += 24;
 
     if (summary.expenseDetails.length === 0) {
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = "#52525B";
       ctx.font = "13px 'Malgun Gothic', sans-serif";
       ctx.fillText("등록된 지출 내역이 없습니다.", padX, y + 8);
       y += 36;
     } else {
       summary.expenseDetails.forEach((exp, idx) => {
-        ctx.fillStyle = "#cbd5e1";
+        ctx.fillStyle = "#1F1F1F";
         ctx.font = "14px 'Malgun Gothic', sans-serif";
         const leftLabel = `${idx + 1}. ${exp.name} (${exp.validCount}명 참석 · 1인 ${fmt(exp.perPerson)})`;
         ctx.fillText(truncateText(ctx, leftLabel, 470), padX, y + 10);
 
-        ctx.fillStyle = "#38bdf8";
+        ctx.fillStyle = "#1F1F1F";
         ctx.font = "bold 14px 'Malgun Gothic', sans-serif";
         ctx.textAlign = "right";
         ctx.fillText(fmt(exp.amount), width - padX, y + 10);
@@ -231,15 +248,18 @@
     drawDashedLine(ctx, padX, y, width - padX, y);
     y += 28;
 
-    ctx.fillStyle = "#e2e8f0";
+    ctx.fillStyle = "#1F1F1F";
     ctx.font = "bold 15px 'Malgun Gothic', sans-serif";
     ctx.fillText("2. 참석자별 개인 정산 결과", padX, y);
     y += 24;
 
-    ctx.fillStyle = "#1b2640";
+    ctx.fillStyle = "#F5F5F3";
     ctx.fillRect(padX, y, width - padX * 2, 32);
+    ctx.strokeStyle = "#E5E7EB";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(padX, y, width - padX * 2, 32);
 
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = "#52525B";
     ctx.font = "bold 12px 'Malgun Gothic', sans-serif";
     ctx.fillText("이름", padX + 12, y + 21);
 
@@ -253,8 +273,8 @@
     } else {
       ctx.textAlign = "right";
       ctx.fillText("실제 사용액", width - padX - 200, y + 21);
-      ctx.fillText("구분", width - padX - 105, y + 21);
-      ctx.fillText("입금할 금액", width - padX - 12, y + 21);
+      ctx.fillText("정산 구분", width - padX - 105, y + 21);
+      ctx.fillText("최종 정산액", width - padX - 12, y + 21);
       ctx.textAlign = "left";
     }
 
@@ -262,26 +282,26 @@
 
     summary.rows.forEach((row, idx) => {
       if (idx % 2 === 1) {
-        ctx.fillStyle = "rgba(11, 17, 32, 0.45)";
+        ctx.fillStyle = "#FCFCFA";
         ctx.fillRect(padX, y, width - padX * 2, 38);
       }
 
       const statusColor =
         row.status === "collect"
-          ? "#fb7185"
+          ? "#F06418"
           : row.status === "refund"
-          ? "#34d399"
+          ? "#0E9F6E"
           : row.status === "carry"
-          ? "#fbbf24"
-          : "#94a3b8";
+          ? "#C94E0C"
+          : "#52525B";
 
-      ctx.fillStyle = "#f1f5f9";
+      ctx.fillStyle = "#1F1F1F";
       ctx.font = "bold 14px 'Malgun Gothic', sans-serif";
       ctx.fillText(row.name, padX + 12, y + 24);
 
       ctx.textAlign = "right";
       if (isPrepaid) {
-        ctx.fillStyle = "#cbd5e1";
+        ctx.fillStyle = "#52525B";
         ctx.font = "13px 'Malgun Gothic', sans-serif";
         ctx.fillText(fmt(row.prepaid), width - padX - 290, y + 24);
         ctx.fillText(fmt(row.used), width - padX - 185, y + 24);
@@ -291,7 +311,7 @@
         ctx.fillText(row.statusLabel, width - padX - 95, y + 24);
         ctx.fillText(fmt(row.finalAmount), width - padX - 12, y + 24);
       } else {
-        ctx.fillStyle = "#cbd5e1";
+        ctx.fillStyle = "#52525B";
         ctx.font = "13px 'Malgun Gothic', sans-serif";
         ctx.fillText(fmt(row.used), width - padX - 200, y + 24);
 
@@ -302,25 +322,36 @@
       }
       ctx.textAlign = "left";
 
+      ctx.strokeStyle = "#E5E7EB";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padX, y + 38);
+      ctx.lineTo(width - padX, y + 38);
+      ctx.stroke();
+
       y += 38;
     });
 
     if (hasAccount || hasEasyPay) {
       y += 16;
-      ctx.fillStyle = "#0b1120";
-      roundRect(ctx, padX, y, width - padX * 2, 82, 10, true, false);
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 1;
-      roundRect(ctx, padX, y, width - padX * 2, 82, 10, false, true);
+      ctx.fillStyle = "#ECFDF5";
+      roundRect(ctx, padX, y, width - padX * 2, 82, 8, true, false);
+      ctx.strokeStyle = "#0E9F6E";
+      ctx.lineWidth = 1.2;
+      roundRect(ctx, padX, y, width - padX * 2, 82, 8, false, true);
 
-      ctx.fillStyle = "#38bdf8";
+      ctx.fillStyle = "#065F46";
       ctx.font = "bold 13px 'Malgun Gothic', sans-serif";
       ctx.fillText("입금 계좌 및 송금 안내", padX + 16, y + 26);
 
-      ctx.fillStyle = "#f1f5f9";
-      ctx.font = "14px 'Malgun Gothic', sans-serif";
+      ctx.fillStyle = "#1F1F1F";
+      ctx.font = "bold 14px 'Malgun Gothic', sans-serif";
       const accLine = hasAccount
-        ? [bankName?.trim(), accountNumber?.trim(), accountHolder?.trim() ? `(예금주: ${accountHolder.trim()})` : ""]
+        ? [
+            bankName?.trim(),
+            accountNumber?.trim(),
+            accountHolder?.trim() ? `(예금주: ${accountHolder.trim()})` : "",
+          ]
             .filter(Boolean)
             .join(" ")
         : "";
@@ -328,18 +359,22 @@
         ctx.fillText(accLine, padX + 16, y + 50);
       }
       if (hasEasyPay) {
-        ctx.fillStyle = "#94a3b8";
+        ctx.fillStyle = "#52525B";
         ctx.font = "12px 'Malgun Gothic', sans-serif";
-        ctx.fillText(truncateText(ctx, easyPayNote.trim(), width - padX * 2 - 32), padX + 16, accLine ? y + 70 : y + 52);
+        ctx.fillText(
+          truncateText(ctx, easyPayNote.trim(), width - padX * 2 - 32),
+          padX + 16,
+          accLine ? y + 70 : y + 52
+        );
       }
       y += 94;
     }
 
     y += 22;
-    ctx.fillStyle = "#64748b";
+    ctx.fillStyle = "#52525B";
     ctx.font = "12px 'Malgun Gothic', sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("Generated by ToolLab (https://toollab.org/party) · 서버 저장 없는 무료 모임 정산기", width / 2, y);
+    ctx.fillText("Toollab by RB (https://toollab.org/party) · 모임·회비 N빵 정산기", width / 2, y);
     ctx.textAlign = "left";
 
     const link = document.createElement("a");
@@ -365,7 +400,7 @@
 
   function drawDashedLine(ctx, x1, y1, x2, y2) {
     ctx.save();
-    ctx.strokeStyle = "#334155";
+    ctx.strokeStyle = "#D1D5DB";
     ctx.lineWidth = 1;
     ctx.setLineDash([5, 5]);
     ctx.beginPath();
