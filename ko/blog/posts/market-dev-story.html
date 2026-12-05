@@ -10,7 +10,7 @@
   <meta property="og:title" content="비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기 | Toollab by RB">
   <meta property="og:description" content="전국 5일장 안내 글을 100편 가까이 쓰다 불편해서 직접 만든 오일장 검색기. 코딩 비전공자가 AI와 공공데이터를 엮어 서버비 $0 웹 도구를 완성한 과정을 정리했습니다.">
   <meta property="og:url" content="https://toollab.org/ko/blog/market-dev-story">
-  <meta property="og:image" content="https://toollab.org/ko/blog/blog-images/market_capture.png">
+  <meta property="og:image" content="https://toollab.org/ko/blog/blog-images/market-dev-story.jpg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/ko/blog/blog.css?v=8">
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기", "description": "전국 5일장 안내 글을 100편 가까이 쓰다 불편해서 직접 만든 오일장 검색기. 코딩 비전공자가 AI와 공공데이터를 엮어 서버비 $0 웹 도구를 완성한 과정을 정리했습니다.", "image": "https://toollab.org/ko/blog/blog-images/market_capture.png", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "mainEntityOfPage": "https://toollab.org/ko/blog/market-dev-story"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "오일장 검색기는 별도의 앱을 설치해야 사용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 별도로 앱을 설치하거나 회원가입을 할 필요 없이 웹 브라우저 링크만 열면 스마트폰과 PC 어디서든 바로 무료로 조회할 수 있습니다."}}, {"@type": "Question", "name": "비전공자도 AI를 활용하면 이런 웹 도구를 만들 수 있을까요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 복잡한 프로그래밍 문법을 처음부터 다 외우지 않아도 구현하고 싶은 기능과 화면 구조를 명확하게 정리해서 AI에게 단계별로 요청하면 충분히 나만의 도구를 완성할 수 있습니다."}}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기", "description": "전국 5일장 안내 글을 100편 가까이 쓰다 불편해서 직접 만든 오일장 검색기. 코딩 비전공자가 AI와 공공데이터를 엮어 서버비 $0 웹 도구를 완성한 과정을 정리했습니다.", "image": "https://toollab.org/ko/blog/blog-images/market-dev-story.jpg", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "mainEntityOfPage": "https://toollab.org/ko/blog/market-dev-story"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "오일장 검색기는 별도의 앱을 설치해야 사용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 별도로 앱을 설치하거나 회원가입을 할 필요 없이 웹 브라우저 링크만 열면 스마트폰과 PC 어디서든 바로 무료로 조회할 수 있습니다."}}, {"@type": "Question", "name": "비전공자도 AI를 활용하면 이런 웹 도구를 만들 수 있을까요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 복잡한 프로그래밍 문법을 처음부터 다 외우지 않아도 구현하고 싶은 기능과 화면 구조를 명확하게 정리해서 AI에게 단계별로 요청하면 충분히 나만의 도구를 완성할 수 있습니다."}}]}]</script>
 </head>
 <body class="article-light">
   <div id="reading-progress"></div>
@@ -48,6 +48,7 @@
         </header>
         <details class="toc-mobile"><summary>목차 보기</summary><ul class="toc-list"><li><a href="#sec-1">1. 블로그 글 100편을 쓰며 느낀 현실적인 불편함</a></li><li><a href="#sec-2">2. 비전공자가 AI와 공공데이터로 툴을 깎은 과정</a></li><li><a href="#sec-3">3. 직접 써보니 가장 편했던 활용 포인트</a></li><li><a href="#sec-4">4. 1인 개발 기록을 모아두는 작은 공간 이야기</a></li><li><a href="#sec-5">자주 묻는 질문 (FAQ)</a></li></ul></details>
         <div class="article-body">
+
 
 
 
@@ -102,6 +103,7 @@
 <h3>Q. 비전공자도 AI를 활용하면 이런 웹 도구를 만들 수 있을까요?</h3>
 <p>네, 복잡한 프로그래밍 문법을 처음부터 다 외우지 않아도 구현하고 싶은 기능과 화면 구조를 명확하게 정리해서 AI에게 단계별로 요청하면 충분히 나만의 도구를 완성할 수 있습니다.</p>
       
+        
         
         
         

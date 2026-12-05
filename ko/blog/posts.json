@@ -16,7 +16,8 @@
     "date": "2026-12-01",
     "track": "finance",
     "trackLabel": "경제·투자",
-    "tool": "etf"
+    "tool": "etf",
+    "image": "/ko/blog/blog-images/retirement-isa-pension-tax-pipeline.jpg"
   },
   {
     "slug": "capitalism-survival-long-term-etf",
@@ -80,7 +81,7 @@
     "track": "dev",
     "trackLabel": "IT·AI 1인 개발",
     "tool": "market",
-    "image": "/ko/blog/blog-images/market_capture.png"
+    "image": "/ko/blog/blog-images/market-dev-story.jpg"
   },
   {
     "slug": "macro-economy-basics",
