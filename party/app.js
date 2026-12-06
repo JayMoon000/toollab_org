@@ -438,14 +438,52 @@ surplusModeSelect.addEventListener("change", (e) => {
 });
 
 // 영수증 인쇄 / PDF 저장
-printReceiptBtn.addEventListener("click", () => {
-  if (state.participants.length === 0) {
-    alert("먼저 참석자 명단을 등록해 주세요.");
-    return;
+function handlePrintReceipt() {
+  // 아직 [명단 적용] 또는 [추가]를 누르지 않은 입력값이 있으면 자동 반영 후 계산
+  if (state.participants.length === 0 && participantInput && participantInput.value.trim()) {
+    const parsed = parseParticipants(participantInput.value);
+    if (parsed.length > 0) {
+      state.participants = parsed;
+      const defaultPrepaid = Math.max(0, Number(bulkPrepaidAmount.value) || 0);
+      parsed.forEach((name) => {
+        if (state.prepaidMap[name] === undefined) {
+          state.prepaidMap[name] = defaultPrepaid;
+        }
+      });
+      state.expenses.forEach((exp) => {
+        if (!Array.isArray(exp.attendees) || exp.attendees.length === 0) {
+          exp.attendees = [...parsed];
+        }
+      });
+    }
   }
-  renderPrintReceipt(getCurrentSummary());
+
+  if (state.expenses.length === 0 && expenseAmount) {
+    const pendingAmount = parseInt(expenseAmount.value, 10);
+    if (!isNaN(pendingAmount) && pendingAmount > 0) {
+      const pendingName = (expenseName && expenseName.value.trim()) || "1차 지출";
+      state.expenses.push({
+        id: createId(),
+        name: pendingName,
+        amount: pendingAmount,
+        attendees: [...state.participants],
+      });
+      if (expenseName) expenseName.value = "";
+      expenseAmount.value = "";
+    }
+  }
+
+  saveState();
+  renderAll();
+  const latestSummary = getCurrentSummary();
+  renderPrintReceipt(latestSummary);
+
   window.print();
-});
+}
+
+if (printReceiptBtn) {
+  printReceiptBtn.addEventListener("click", handlePrintReceipt);
+}
 
 window.addEventListener("beforeprint", () => {
   renderPrintReceipt(getCurrentSummary());

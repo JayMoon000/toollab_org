@@ -1200,15 +1200,24 @@ body.party-light .tlkm-confirm-btn:hover {
   .tlkm-backdrop,
   .tl-pwa-install-btn {
     display: none !important;
+    visibility: hidden !important;
   }
 
+  #printReceipt,
   .print-receipt {
     display: block !important;
-    background: var(--surface);
-    color: var(--text);
-    border: 1.5px solid var(--text);
-    border-radius: 0;
-    padding: 22px 24px;
+    visibility: visible !important;
+    width: 100% !important;
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border: 1.5px solid var(--text) !important;
+    border-radius: 0 !important;
+    padding: 22px 24px !important;
+  }
+
+  #printReceipt *,
+  .print-receipt * {
+    visibility: visible !important;
   }
 
   .pr-header {
@@ -1240,13 +1249,14 @@ body.party-light .tlkm-confirm-btn:hover {
   }
 
   .pr-summary {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 18px;
   }
 
   .pr-stat {
+    flex: 1 1 120px;
     border: 1px solid var(--border);
     background: var(--bg);
     padding: 9px 11px;
