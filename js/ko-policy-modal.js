@@ -21,7 +21,7 @@
       about: `
         <h4>ToolLab 한국어 웹 유틸리티 허브 소개</h4>
         <p><strong>ToolLab.org</strong>는 회원가입이나 서버 전송 대기시간 없이 브라우저 메모리에서 즉시 동작하는 <strong>서버비 $0 기반의 초경량 웹 유틸리티 툴킷</strong>입니다.</p>
-        <p>전국 5일장 검색기, ETF 실전 배당·절세 계산기, 고속도로 휴게소 뷰어, 총무 모임·회비 정산기, 층간소음 측정기 등 한국 실생활과 재테크·업무에 꼭 필요한 도구들을 설치 없이 즉시 사용할 수 있도록 설계되었습니다.</p>
+        <p>전국 5일장 검색기, ETF 실전 배당·절세 계산기, 고속도로 휴게소 뷰어, 모임·회비 N빵 정산기, 층간소음 측정기 등 한국 실생활과 재테크·업무에 꼭 필요한 도구들을 설치 없이 즉시 사용할 수 있도록 설계되었습니다.</p>
         <div class="tlkm-box">
           <strong>핵심 개발 원칙</strong>
           <ul>
@@ -336,6 +336,52 @@
           </ul>
         </div>
       `
+    },
+    'calc-toolkit': {
+      about: `
+        <h4>툴랩 금융계산기 (Toollab by RB) 소개</h4>
+        <p><strong>툴랩 금융계산기</strong>는 2026년 최신 법정 요율과 세법 기준을 반영하여 연봉 실수령액, 법정 퇴직금, 시급·주휴수당, 예·적금 이자, 부동산 중개보수까지 한곳에서 빠르게 계산할 수 있는 무료 웹 금융 유틸리티 모음입니다.</p>
+        <div class="tlkm-box">
+          <strong>핵심 설계 원칙</strong>
+          <ul>
+            <li><strong>100% 브라우저 단독 연산:</strong> 입력한 연봉, 퇴직금, 예치금, 부동산 거래 금액은 외부 서버로 전송되지 않고 사용자 기기 메모리 안에서만 즉시 계산됩니다.</li>
+            <li><strong>2026년 공시 요율 반영:</strong> 최저시급(10,030원), 4대 보험 요율, 개정 공인중개사법 상한 요율, 이자소득세 구분을 투명하게 제공합니다.</li>
+            <li><strong>회원가입·비용 제로:</strong> 로그인이나 이용 횟수 제한 없이 PC와 모바일 어디서나 무료로 사용할 수 있습니다.</li>
+          </ul>
+        </div>
+      `,
+      privacy: `
+        <h4>개인정보처리방침 (Privacy Policy)</h4>
+        <p><strong>Toollab by RB (ToolLab.org)</strong>는 이용자의 금융 데이터와 개인정보 보호를 최우선으로 하며, 별도의 회원가입이나 서버 데이터베이스를 운영하지 않습니다.</p>
+        <div class="tlkm-box">
+          <strong>1. 금융 입력 데이터 미수집 원칙</strong>
+          <ul>
+            <li>사용자가 입력하는 급여, 재직 기간, 예·적금 원금, 부동산 거래 금액 등 모든 수치는 <strong>오직 사용자의 웹 브라우저 내부(Client-Side)</strong>에서만 계산되며 외부 서버로 전송·저장되지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="tlkm-box">
+          <strong>2. 웹 분석 및 광고 게재 쿠키</strong>
+          <ul>
+            <li>서비스 안정성과 무료 운영 유지를 위해 익명화된 트래픽 통계 도구 및 Google AdSense 광고 모듈이 사용될 수 있으며, 이용자는 브라우저 설정을 통해 쿠키 저장을 거부할 수 있습니다.</li>
+          </ul>
+        </div>
+      `,
+      terms: `
+        <h4>이용약관 및 면책조항 (Terms of Service)</h4>
+        <div class="tlkm-box">
+          <strong>1. 참고용 계산 결과 및 면책</strong>
+          <ul>
+            <li>본 계산기는 대한민국 국가법령정보센터 및 국세청 고시 기준에 맞추어 설계되었으나, 개인별 비과세 수당 특약, 근무 조건, 세법 개정 시점에 따라 실제 기관의 최종 산정 금액과 미세한 차이가 발생할 수 있습니다.</li>
+            <li>계산 결과는 참고 지표로 활용하시기 바라며, 법률·세무·부동산 계약의 최종 의사결정에 따른 책임은 이용자 본인에게 있습니다.</li>
+          </ul>
+        </div>
+        <div class="tlkm-box">
+          <strong>2. 저작권</strong>
+          <ul>
+            <li>본 서비스의 UI/UX 디자인, 계산 로직 및 자체 가이드 콘텐츠에 대한 저작권은 Toollab by RB (ToolLab.org)에 있습니다.</li>
+          </ul>
+        </div>
+      `
     }
   };
 
@@ -382,6 +428,7 @@
     if (path.startsWith('/party')) return 'party';
     if (path.startsWith('/noise')) return 'noise';
     if (path.startsWith('/ko/keyword')) return 'keyword';
+    if (path.startsWith('/calc-toolkit')) return 'calc-toolkit';
     return 'ko';
   }
 
