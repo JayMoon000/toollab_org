@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BG Remover" />
+  <link rel="manifest" href="/tools/manifests/background-remover.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/background-remover/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/background-remover/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/background-remover/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>AI Background Remover | 100% On-Device Cutout - ToolLab</title>
   <meta name="description" content="Free on-device AI background remover. Cut out backgrounds from PNG, JPG, and WebP images directly in your browser. 100% private, zero server uploads, unlimited free use." />
   <meta name="keywords" content="background remover, remove bg online, transparent png, ai cutout tool, client-side background remover, free remove bg, ToolLab" />
@@ -55,9 +70,12 @@
             <h1 class="text-lg md:text-xl font-extrabold text-slate-100">AI Background Remover</h1>
           </div>
         </div>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-800">
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-800">
           On-Device Wasm AI
         </span>
+          <span data-pwa-install-slot></span>
+        </div>
       </div>
 
       <!-- Drop Zone -->
@@ -328,5 +346,6 @@
   </script>
   <script src="../js/related-tools.js"></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="AI Background Remover" data-sw-scope="/tools/background-remover" data-lang="en" defer></script>
 </body>
 </html>

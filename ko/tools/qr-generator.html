@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="QR 생성기" />
+  <link rel="manifest" href="/ko/tools/manifests/qr-generator.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/qr-generator/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/qr-generator/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/qr-generator/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>고화질 벡터 QR코드 생성기 (PNG·SVG 다운로드) | ToolLab</title>
   <meta name="description" content="웹사이트 링크, Wi-Fi 접속, 모바일 명함(vCard), 텍스트 QR코드를 영구 무료로 생성하고 고해상도 PNG 및 무손실 SVG 벡터 파일로 다운로드합니다." />
   <meta name="keywords" content="QR코드생성기, QR코드만들기, 와이파이QR코드, 명함QR코드, vCardQR, 고해상도QR, 벡터QRSVG, 무료QR코드" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-qr-generator.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -42,9 +56,12 @@
             <h1 class="text-base sm:text-lg font-bold text-slate-100">고화질 벡터 QR코드 생성기</h1>
           </div>
         </div>
-        <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+  <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
           영구 무료 · 만료 없음
         </span>
+          <span data-pwa-install-slot></span>
+        </div>
       </div>
 
       <!-- 모드 선택 탭 (4종) -->
@@ -479,5 +496,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="고화질 벡터 QR 생성기" data-sw-scope="/ko/tools/qr-generator" defer></script>
 </body>
 </html>

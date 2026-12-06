@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <rect x="3" y="3" width="506" height="506" rx="109" stroke="#334155" stroke-width="6" />
+  <rect x="64" y="64" width="384" height="384" rx="92" fill="url(#badgeGrad)" />
+  <g transform="translate(128, 128) scale(10.6667)" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <rect x="4.5" y="3" width="15" height="18" rx="2.5" />
+    <line x1="8.5" y1="10.2" x2="15.5" y2="10.2" />
+    <line x1="8.5" y1="14.2" x2="15.5" y2="14.2" />
+    <line x1="10.8" y1="7.8" x2="9.8" y2="16.5" />
+    <line x1="14.2" y1="7.8" x2="13.2" y2="16.5" />
+  </g>
+</svg>

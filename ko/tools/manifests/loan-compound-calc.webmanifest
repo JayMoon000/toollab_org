@@ -1,0 +1,47 @@
+{
+  "id": "/ko/tools/loan-compound-calc",
+  "name": "대출 상환 & 월 복리 계산기 | ToolLab",
+  "short_name": "대출·복리",
+  "description": "원리금균등 대출 상환 스케줄과 적립식 월 복리 투자 자산 증식을 브라우저에서 즉시 시뮬레이션하는 금융 계산기",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/ko/tools/loan-compound-calc",
+  "scope": "/ko/tools/loan-compound-calc",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "finance",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/loan-compound-calc/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/loan-compound-calc/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/loan-compound-calc/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/loan-compound-calc/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

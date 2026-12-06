@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Markdown" />
+  <link rel="manifest" href="/tools/manifests/markdown-previewer.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/markdown-previewer/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/markdown-previewer/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/markdown-previewer/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>Real-Time Markdown Previewer & HTML Exporter | ToolLab</title>
   <meta name="description" content="Instant client-side Markdown editor, real-time live previewer, and raw HTML converter. Write CommonMark documentation with zero server latency and total data privacy." />
   <meta name="keywords" content="markdown previewer, markdown to html, live markdown editor, markdown viewer online, convert markdown, ToolLab" />
@@ -58,6 +73,7 @@
         <div class="flex items-center gap-2">
           <button id="sampleBtn" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">Sample</button>
           <button id="clearBtn" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-colors">Clear</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -344,5 +360,6 @@
   </script>
   <script src="../js/related-tools.js"></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="Markdown Previewer & HTML" data-sw-scope="/tools/markdown-previewer" data-lang="en" defer></script>
 </body>
 </html>

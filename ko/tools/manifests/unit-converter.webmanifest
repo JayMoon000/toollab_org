@@ -1,0 +1,46 @@
+{
+  "id": "/ko/tools/unit-converter",
+  "name": "만능 단위 변환기 | ToolLab",
+  "short_name": "단위 변환기",
+  "description": "면적(평↔㎡), 길이, 무게, 부피, 온도를 SI 표준 및 야드파운드법 간에 정밀하게 상호 변환하는 계산기",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/ko/tools/unit-converter",
+  "scope": "/ko/tools/unit-converter",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/unit-converter/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/unit-converter/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/unit-converter/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/unit-converter/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

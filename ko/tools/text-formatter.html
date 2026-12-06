@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="텍스트 포맷" />
+  <link rel="manifest" href="/ko/tools/manifests/text-formatter.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/text-formatter/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/text-formatter/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/text-formatter/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>텍스트 포맷터 & URL 슬러그 생성기 (대소문자·중복 제거·정렬) | ToolLab</title>
   <meta name="description" content="서버 전송 없이 100% 브라우저 메모리 안에서 대소문자 일괄 변환, SEO 친화적 URL 슬러그 생성, 중복 줄 제거, 공백 정리 및 가나다 정렬을 즉시 처리합니다." />
   <meta name="keywords" content="텍스트포맷터, 대소문자변환, URL슬러그, 중복줄제거, 빈줄제거, 텍스트정렬, 카멜케이스변환, 스네이크케이스" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-text-formatter.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -43,6 +57,7 @@
         <div class="flex items-center gap-2">
           <button id="clearBtn" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition cursor-pointer font-medium">비우기</button>
           <button id="copyBtn" class="text-xs px-3.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-800/60 font-bold transition cursor-pointer">결과 복사</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -324,5 +339,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="텍스트 포맷터 & 슬러그" data-sw-scope="/ko/tools/text-formatter" defer></script>
 </body>
 </html>

@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Regex Test" />
+  <link rel="manifest" href="/tools/manifests/regex-tester.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/regex-tester/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/regex-tester/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/regex-tester/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>Regex Tester & Debugger | Real-Time Regular Expression Tool - ToolLab</title>
   <meta name="description" content="Instant client-side regular expression tester, string matcher, and text replacer. Real-time syntax validation, capture group inspection, and 100% private in-browser execution." />
   <meta name="keywords" content="regex tester, regular expression debugger, regex match, regex replacer, test regex online, regex cheat sheet, ToolLab" />
@@ -57,6 +72,7 @@
         </div>
         <div class="flex items-center gap-2">
           <button id="clearBtn" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-colors">Clear</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -401,5 +417,6 @@
   </script>
   <script src="../js/related-tools.js"></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="Regex Tester & Debugger" data-sw-scope="/tools/regex-tester" data-lang="en" defer></script>
 </body>
 </html>

@@ -5,7 +5,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FCFCFA" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="금융계산기" />
+  <link rel="manifest" href="/calc-toolkit/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/calc-toolkit/icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/calc-toolkit/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/calc-toolkit/icons/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>부동산 중개보수 계산기 · 툴랩 금융계산기 | Toollab by RB</title>
   <meta name="description" content="2026년 최신 공인중개사법 시행규칙을 반영한 툴랩 금융계산기 부동산 중개보수(복비) 계산기. 주택, 오피스텔, 토지 매매 및 임대차(전월세) 상한 요율표 및 부가세 실시간 산출." />
   <link rel="canonical" href="https://toollab.org/calc-toolkit/real-estate.html" />
@@ -426,5 +439,6 @@
   </script>
   <script src="/js/ko-policy-modal.js?v=2" data-service-id="calc-toolkit" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="툴랩 금융계산기" data-sw-scope="/calc-toolkit" defer></script>
 </body>
 </html>

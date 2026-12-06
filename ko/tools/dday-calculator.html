@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="D-Day" />
+  <link rel="manifest" href="/ko/tools/manifests/dday-calculator.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/dday-calculator/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/dday-calculator/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/dday-calculator/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>D-Day & 영업일 카운트다운 계산기 | ToolLab</title>
   <meta name="description" content="목표일까지 남은 날짜(D-Day)와 주말을 제외한 순수 영업일수(근무일), 날짜 더하기·빼기를 100% 브라우저 로컬 메모리에서 실시간 계산합니다." />
   <meta name="keywords" content="디데이계산기, DDay계산기, 영업일계산기, 근무일계산, 날짜계산기, 100일계산, 수능디데이, 시험디데이" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-dday-calculator.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -40,9 +54,12 @@
             <h1 class="text-base sm:text-lg font-bold text-slate-100">D-Day &amp; 영업일 계산기</h1>
           </div>
         </div>
-        <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+  <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
           실시간 로컬 연산
         </span>
+          <span data-pwa-install-slot></span>
+        </div>
       </div>
 
       <!-- 모드 선택 탭 -->
@@ -355,5 +372,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="D-Day & 영업일 계산기" data-sw-scope="/ko/tools/dday-calculator" defer></script>
 </body>
 </html>

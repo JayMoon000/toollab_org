@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="글자수 세기" />
+  <link rel="manifest" href="/ko/tools/manifests/word-counter.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/word-counter/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/word-counter/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/word-counter/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>글자수 세기 & 형태소 분석기 (공백 포함/제외·단어수) | ToolLab</title>
   <meta name="description" content="Instant, client-side word and character counter. Check words, spaces, UTF-8 byte size, reading time, and social media post limits (X/Twitter, LinkedIn) with zero latency." />
   <meta name="keywords" content="word counter, character counter, character count online, byte counter, reading time calculator, social media text length, ToolLab" />
@@ -58,6 +73,7 @@
         <div class="flex items-center gap-2">
           <button id="clearBtn" class="text-xs px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-colors">비우기</button>
           <button id="copyBtn" class="text-xs px-2.5 py-1 rounded bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-800/60 transition-colors">전체 복사</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -352,5 +368,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="글자수 세기 & 텍스트 분석기" data-sw-scope="/ko/tools/word-counter" defer></script>
 </body>
 </html>

@@ -5,7 +5,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FCFCFA" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="금융계산기" />
+  <link rel="manifest" href="/calc-toolkit/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/calc-toolkit/icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/calc-toolkit/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/calc-toolkit/icons/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>예금 &amp; 적금 이자 계산기 · 툴랩 금융계산기 | Toollab by RB</title>
   <meta name="description" content="정기예금 및 정기적금 만기 이자 실수령액을 계산하는 툴랩 금융계산기. 단리, 월복리, 일반과세(15.4%), 세금우대(1.4%), 조합원 비과세를 실시간으로 비교 계산하세요." />
   <link rel="canonical" href="https://toollab.org/calc-toolkit/savings.html" />
@@ -403,5 +416,6 @@
   </script>
   <script src="/js/ko-policy-modal.js?v=2" data-service-id="calc-toolkit" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="툴랩 금융계산기" data-sw-scope="/calc-toolkit" defer></script>
 </body>
 </html>

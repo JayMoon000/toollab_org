@@ -9,7 +9,21 @@
   <link rel="canonical" href="https://toollab.org/ko/keyword" />
   <link rel="alternate" hreflang="ko" href="https://toollab.org/ko/keyword" />
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="키워드 스튜디오" />
+  <link rel="manifest" href="/ko/keyword/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/ko/keyword/icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/ko/keyword/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/ko/keyword/icons/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <meta name="google-adsense-account" content="ca-pub-1512367949140208" />
 
   <!-- Open Graph -->
@@ -175,6 +189,7 @@
         <a href="#step1Section" class="px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/50 transition-colors whitespace-nowrap">1. 탐색</a>
         <a href="#step2Section" class="px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-slate-300 hover:text-white transition-colors whitespace-nowrap">2. 세팅</a>
         <a href="#step3Section" class="px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-slate-300 hover:text-white transition-colors whitespace-nowrap">3. 생성·반출</a>
+        <span data-pwa-install-slot></span>
       </nav>
     </div>
   </header>
@@ -675,5 +690,6 @@
   <script src="/ko/keyword/app.js"></script>
   <script src="/js/ko-policy-modal.js" data-service-id="keyword" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="틈새 키워드 탐색기" data-sw-scope="/ko/keyword" defer></script>
 </body>
 </html>

@@ -1,0 +1,48 @@
+{
+  "id": "/ko/keyword",
+  "name": "틈새 키워드 탐색기 & 원고 생성기 | ToolLab",
+  "short_name": "키워드 스튜디오",
+  "description": "네이버 검색량·블로그 문서수 기반 틈새 키워드 발굴 및 네이버 블로그·워드프레스 SEO 원고 생성·리라이팅 스튜디오",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/ko/keyword",
+  "scope": "/ko/keyword",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/ko/keyword/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ko/keyword/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ko/keyword/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/ko/keyword/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

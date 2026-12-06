@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="마크다운" />
+  <link rel="manifest" href="/ko/tools/manifests/markdown-previewer.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/markdown-previewer/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/markdown-previewer/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/markdown-previewer/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>마크다운 실시간 뷰어 & HTML 변환기 (에디터·미리보기) | ToolLab</title>
   <meta name="description" content="서버 전송 없이 100% 브라우저 메모리 안에서 마크다운을 실시간으로 미리보고 완성된 HTML 코드를 즉시 복사합니다." />
   <meta name="keywords" content="마크다운뷰어, 마크다운에디터, 마크다운변환기, 마크다운HTML변환, markdown previewer, markdown to html, 실시간마크다운" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-markdown-previewer.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -43,6 +57,7 @@
         <div class="flex items-center gap-2">
           <button id="sampleBtn" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 transition cursor-pointer font-medium">샘플 서식</button>
           <button id="clearBtn" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition cursor-pointer font-medium">비우기</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -345,5 +360,6 @@ tool.run();
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="마크다운 실시간 뷰어" data-sw-scope="/ko/tools/markdown-previewer" defer></script>
 </body>
 </html>

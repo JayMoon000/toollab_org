@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="단위 변환기" />
+  <link rel="manifest" href="/ko/tools/manifests/unit-converter.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/unit-converter/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/unit-converter/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/unit-converter/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>만능 단위 변환기 (아파트 평수↔㎡·인치·금 1돈·무게) | ToolLab</title>
   <meta name="description" content="서버 전송 없이 100% 브라우저 메모리 안에서 아파트 평수↔제곱미터(㎡), 인치↔cm, 파운드↔kg, 금 1돈/고기 1근 등 실생활과 부동산 단위를 실시간 상호 변환합니다." />
   <meta name="keywords" content="단위변환기, 평수계산기, 아파트평수계산, 평제곱미터변환, 인치cm변환, 파운드kg변환, 금1돈무게, 고기1근무게, 화씨섭씨변환" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-unit-converter.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -40,9 +54,12 @@
             <h1 class="text-base sm:text-lg font-bold text-slate-100">만능 단위 변환기</h1>
           </div>
         </div>
-        <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+  <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
           SI &amp; 생활 단위 규격
         </span>
+          <span data-pwa-install-slot></span>
+        </div>
       </div>
 
       <!-- 카테고리 탭 바 (5종) -->
@@ -353,5 +370,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="만능 단위 변환기" data-sw-scope="/ko/tools/unit-converter" defer></script>
 </body>
 </html>

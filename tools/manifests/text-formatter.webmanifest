@@ -1,0 +1,48 @@
+{
+  "id": "/tools/text-formatter",
+  "name": "Text Formatter & Slugifier | ToolLab",
+  "short_name": "Text Format",
+  "description": "Convert case, generate clean URL slugs, deduplicate lines, and sort text instantly.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/tools/text-formatter",
+  "scope": "/tools/text-formatter",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "developer",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/text-formatter/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/text-formatter/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/text-formatter/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/text-formatter/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

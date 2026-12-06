@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="대출·복리" />
+  <link rel="manifest" href="/ko/tools/manifests/loan-compound-calc.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/loan-compound-calc/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/loan-compound-calc/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/loan-compound-calc/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>대출 이자 & 월 복리 투자 계산기 (원리금균등·적립식 복리) | ToolLab</title>
   <meta name="description" content="서버 전송 없이 100% 브라우저 메모리에서 원리금균등 대출 상환 스케줄과 적립식 월 복리 스노우볼 자산 증식을 실시간 시뮬레이션합니다." />
   <meta name="keywords" content="대출계산기, 복리계산기, 원리금균등상환, 적립식복리, 주택담보대출계산, 월복리, 재테크시뮬레이터" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-loan-compound-calc.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -40,9 +54,12 @@
             <h1 class="text-base sm:text-lg font-bold text-slate-100">대출 상환 &amp; 월 복리 계산기</h1>
           </div>
         </div>
-        <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+  <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
           금융 시뮬레이션 엔진
         </span>
+          <span data-pwa-install-slot></span>
+        </div>
       </div>
 
       <!-- 모드 전환 탭 -->
@@ -376,5 +393,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="대출 상환 & 월 복리 계산기" data-sw-scope="/ko/tools/loan-compound-calc" defer></script>
 </body>
 </html>

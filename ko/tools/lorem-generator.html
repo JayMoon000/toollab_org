@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="로렘 입숨" />
+  <link rel="manifest" href="/ko/tools/manifests/lorem-generator.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/lorem-generator/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/lorem-generator/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/lorem-generator/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>로렘 입숨(Lorem Ipsum) 더미 텍스트 생성기 | ToolLab</title>
   <meta name="description" content="웹 디자인, UI/UX 시안, 조판 가독성 테스트를 위한 표준 로렘 입숨(Lorem Ipsum) 가상 텍스트를 문단, 문장, 단어 단위로 즉시 생성합니다." />
   <meta name="keywords" content="로렘입숨, 로렘입숨생성기, 더미텍스트, 가상텍스트, lorem ipsum, 플레이스홀더텍스트, 디자인더미글" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-lorem-generator.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -42,6 +56,7 @@
         </div>
         <div class="flex items-center gap-2">
           <button id="copyBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-800/60 text-xs font-bold transition cursor-pointer">텍스트 복사</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -315,5 +330,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="로렘 입숨 생성기" data-sw-scope="/ko/tools/lorem-generator" defer></script>
 </body>
 </html>

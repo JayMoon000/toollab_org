@@ -2,7 +2,8 @@
  * ToolLab Shared PWA Install Button & Service Worker Helper (PWAInstallButton)
  * Path: /js/pwa-install-button.js
  *
- * Eligible utilities: /etf, /rest-area, /market, /party
+ * Eligible utilities: /calc-toolkit, /etf, /rest-area, /market, /party,
+ *                     /ko/keyword, /ko/tools/<slug>, /tools/<slug>
  * Strictly excluded:  /noise (educational/demo tool — never mounts or registers SW)
  *
  * Usage:
@@ -366,7 +367,70 @@
   }
 
   // Component state
+  const I18N = {
+    ko: {
+      defaultAppName: 'ToolLab 유틸리티',
+      installBtn: '앱 설치',
+      installAriaSuffix: ' 앱 설치',
+      installTitle: '홈 화면에 앱으로 설치',
+      iosBtn: '홈 화면 추가',
+      iosAriaSuffix: ' 홈 화면 추가 안내',
+      iosTitle: 'Safari에서 홈 화면에 추가 방법 보기',
+      kicker: 'iOS Safari 홈 화면 추가',
+      modalTitleSuffix: ' 앱처럼 설치',
+      closeAria: '닫기',
+      highlightHtml:
+        '하단 공유 아이콘(<span class="tl-pwa-share-glyph" aria-hidden="true">⍗</span>)을 누른 뒤<br/>' +
+        '<strong>\'홈 화면에 추가\'</strong>를 선택해 주세요.',
+      steps: [
+        'Safari 하단 툴바의 공유 아이콘(<strong>⍗</strong>)을 탭하세요.',
+        '메뉴에서 <strong>\'홈 화면에 추가\'</strong>를 선택하세요.',
+        '우측 상단 <strong>\'추가\'</strong>를 누르면 홈 화면에 설치됩니다.',
+      ],
+      confirm: '확인',
+    },
+    en: {
+      defaultAppName: 'ToolLab Utility',
+      installBtn: 'Install App',
+      installAriaSuffix: ' Install App',
+      installTitle: 'Install as an app on your home screen',
+      iosBtn: 'Add to Home',
+      iosAriaSuffix: ' Add to Home Screen guide',
+      iosTitle: 'How to add to Home Screen in Safari',
+      kicker: 'iOS Safari Add to Home Screen',
+      modalTitleSuffix: ' App Install',
+      closeAria: 'Close',
+      highlightHtml:
+        'Tap the Share icon (<span class="tl-pwa-share-glyph" aria-hidden="true">⍗</span>) at the bottom<br/>' +
+        'and choose <strong>\'Add to Home Screen\'</strong>.',
+      steps: [
+        'Tap the Share icon (<strong>⍗</strong>) in Safari\'s bottom toolbar.',
+        'Select <strong>\'Add to Home Screen\'</strong> from the menu.',
+        'Tap <strong>\'Add\'</strong> in the top right corner to install.',
+      ],
+      confirm: 'Got it',
+    },
+  };
+
+  function resolveLang(explicitLang) {
+    const candidate = String(
+      explicitLang ||
+        (typeof document !== 'undefined' && document.documentElement
+          ? document.documentElement.lang
+          : '') ||
+        ''
+    )
+      .trim()
+      .toLowerCase();
+    return candidate.indexOf('en') === 0 ? 'en' : 'ko';
+  }
+
+  function getStrings() {
+    return I18N[state.lang] || I18N.ko;
+  }
+
   const state = {
+    lang: 'ko',
     appName: 'ToolLab 유틸리티',
     swUrl: '/sw.js',
     swScope: '',
@@ -390,7 +454,11 @@
     const attr = function (name) {
       return currentScript ? currentScript.getAttribute(name) || '' : '';
     };
-    state.appName = String(opts.appName || attr('data-app-name') || state.appName).trim();
+    state.lang = resolveLang(opts.lang || attr('data-lang'));
+    const strings = getStrings();
+    state.appName = String(
+      opts.appName || attr('data-app-name') || strings.defaultAppName
+    ).trim();
     state.swUrl = String(opts.swUrl || attr('data-sw-url') || '/sw.js').trim();
     state.swScope = String(opts.swScope || attr('data-sw-scope') || '').trim();
     state.targetSelector = String(
@@ -424,30 +492,45 @@
     backdrop.setAttribute('aria-labelledby', 'tl-pwa-ios-modal-title');
     backdrop.hidden = true;
 
+    const strings = getStrings();
     backdrop.innerHTML =
       '<div class="tl-pwa-modal-dialog">' +
       '  <div class="tl-pwa-modal-header">' +
       '    <div>' +
-      '      <span class="tl-pwa-modal-kicker">iOS Safari 홈 화면 추가</span>' +
+      '      <span class="tl-pwa-modal-kicker">' +
+      escapeHtml(strings.kicker) +
+      '</span>' +
       '      <h2 id="tl-pwa-ios-modal-title" class="tl-pwa-modal-title">' +
       escapeHtml(state.appName) +
-      ' 앱처럼 설치</h2>' +
+      escapeHtml(strings.modalTitleSuffix) +
+      '</h2>' +
       '    </div>' +
-      '    <button type="button" class="tl-pwa-modal-close" data-pwa-close aria-label="닫기">×</button>' +
+      '    <button type="button" class="tl-pwa-modal-close" data-pwa-close aria-label="' +
+      escapeHtml(strings.closeAria) +
+      '">×</button>' +
       '  </div>' +
       '  <div class="tl-pwa-modal-body">' +
       '    <div class="tl-pwa-modal-highlight">' +
-      '      하단 공유 아이콘(<span class="tl-pwa-share-glyph" aria-hidden="true">⍗</span>)을 누른 뒤<br/>' +
-      '      <strong>\'홈 화면에 추가\'</strong>를 선택해 주세요.' +
+      strings.highlightHtml +
       '    </div>' +
       '    <ol class="tl-pwa-steps">' +
-      '      <li><span class="tl-pwa-step-num">1</span><span>Safari 하단 툴바의 공유 아이콘(<strong>⍗</strong>)을 탭하세요.</span></li>' +
-      '      <li><span class="tl-pwa-step-num">2</span><span>메뉴에서 <strong>\'홈 화면에 추가\'</strong>를 선택하세요.</span></li>' +
-      '      <li><span class="tl-pwa-step-num">3</span><span>우측 상단 <strong>\'추가\'</strong>를 누르면 홈 화면에 설치됩니다.</span></li>' +
+      strings.steps
+        .map(function (stepHtml, idx) {
+          return (
+            '      <li><span class="tl-pwa-step-num">' +
+            (idx + 1) +
+            '</span><span>' +
+            stepHtml +
+            '</span></li>'
+          );
+        })
+        .join('') +
       '    </ol>' +
       '  </div>' +
       '  <div class="tl-pwa-modal-footer">' +
-      '    <button type="button" class="tl-pwa-modal-confirm" data-pwa-close>확인</button>' +
+      '    <button type="button" class="tl-pwa-modal-confirm" data-pwa-close>' +
+      escapeHtml(strings.confirm) +
+      '</button>' +
       '  </div>' +
       '</div>';
 
@@ -517,16 +600,19 @@
   function syncButtonUI() {
     if (!state.buttonEl) return;
 
+    const strings = getStrings();
     const mode = getActiveMode();
     if (mode === 'chromium') {
-      state.buttonEl.innerHTML = createDownloadIconSvg() + '<span>앱 설치</span>';
-      state.buttonEl.setAttribute('aria-label', state.appName + ' 앱 설치');
-      state.buttonEl.title = '홈 화면에 앱으로 설치';
+      state.buttonEl.innerHTML =
+        createDownloadIconSvg() + '<span>' + escapeHtml(strings.installBtn) + '</span>';
+      state.buttonEl.setAttribute('aria-label', state.appName + strings.installAriaSuffix);
+      state.buttonEl.title = strings.installTitle;
       state.buttonEl.hidden = false;
     } else if (mode === 'ios') {
-      state.buttonEl.innerHTML = createIosAddIconSvg() + '<span>홈 화면 추가</span>';
-      state.buttonEl.setAttribute('aria-label', state.appName + ' 홈 화면 추가 안내');
-      state.buttonEl.title = 'Safari에서 홈 화면에 추가 방법 보기';
+      state.buttonEl.innerHTML =
+        createIosAddIconSvg() + '<span>' + escapeHtml(strings.iosBtn) + '</span>';
+      state.buttonEl.setAttribute('aria-label', state.appName + strings.iosAriaSuffix);
+      state.buttonEl.title = strings.iosTitle;
       state.buttonEl.hidden = false;
     } else {
       state.buttonEl.hidden = true;

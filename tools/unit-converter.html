@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Unit Convert" />
+  <link rel="manifest" href="/tools/manifests/unit-converter.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/unit-converter/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/unit-converter/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/unit-converter/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   
   <!-- SEO: 최우선 검색어 'Unit Converter' 전진 배치 및 롱테일 결합 -->
   <title>Free Unit Converter - Metric to Imperial & Precision Conversion | ToolLab</title>
@@ -108,9 +123,12 @@
             <h1 class="text-lg md:text-xl font-extrabold text-slate-100">Free Online Unit Converter</h1>
           </div>
         </div>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-950/80 text-blue-400 border border-blue-800">
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-950/80 text-blue-400 border border-blue-800">
           SI Standard
         </span>
+          <span data-pwa-install-slot></span>
+        </div>
       </div>
 
       <!-- Category Tab Bar -->
@@ -387,5 +405,6 @@
   </script>
   <script src="../js/related-tools.js"></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="Universal Unit Converter" data-sw-scope="/tools/unit-converter" data-lang="en" defer></script>
 </body>
 </html>

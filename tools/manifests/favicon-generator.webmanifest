@@ -1,0 +1,48 @@
+{
+  "id": "/tools/favicon-generator",
+  "name": "Favicon Package Generator | ToolLab",
+  "short_name": "Favicon",
+  "description": "Generate multi-size favicons, Apple touch icons, and PWA icon bundles as a ready-to-use ZIP package.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/tools/favicon-generator",
+  "scope": "/tools/favicon-generator",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "developer",
+    "graphics",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/favicon-generator/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/favicon-generator/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/favicon-generator/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/favicon-generator/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

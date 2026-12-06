@@ -1,0 +1,48 @@
+{
+  "id": "/tools/image-resizer",
+  "name": "Bulk Image Resizer | ToolLab",
+  "short_name": "Img Resize",
+  "description": "Batch resize multiple images to exact pixel dimensions or percentages privately in your browser.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/tools/image-resizer",
+  "scope": "/tools/image-resizer",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "photo",
+    "graphics",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/image-resizer/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/image-resizer/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/image-resizer/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/image-resizer/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

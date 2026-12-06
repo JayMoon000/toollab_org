@@ -1,0 +1,47 @@
+{
+  "id": "/tools/base64-tool",
+  "name": "Base64 Converter & Data URI | ToolLab",
+  "short_name": "Base64",
+  "description": "Encode and decode UTF-8 text or convert files to Base64 Data URIs directly in your browser.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/tools/base64-tool",
+  "scope": "/tools/base64-tool",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "developer",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/base64-tool/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/base64-tool/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/base64-tool/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/base64-tool/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

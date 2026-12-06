@@ -4,7 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FCFCFA" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="금융계산기" />
+  <link rel="manifest" href="/calc-toolkit/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/calc-toolkit/icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/calc-toolkit/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/calc-toolkit/icons/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>개인정보처리방침 · 툴랩 금융계산기 | Toollab by RB</title>
   <meta name="description" content="툴랩 금융계산기(Toollab by RB)의 개인정보처리방침 안내. 서버 저장 없는 100% 클라이언트 연산 플랫폼." />
   <link rel="canonical" href="https://toollab.org/calc-toolkit/legal/privacy.html" />
@@ -87,5 +100,6 @@
       <p>© 2026 Toollab by RB · ToolLab.org · 서버 전송 없는 100% 브라우저 연산 무료 금융계산기</p>
     </div>
   </footer>
+  <script src="/js/pwa-install-button.js" data-app-name="툴랩 금융계산기" data-sw-scope="/calc-toolkit" defer></script>
 </body>
 </html>

@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JSON 포맷터" />
+  <link rel="manifest" href="/ko/tools/manifests/json-formatter.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/json-formatter/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/json-formatter/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/json-formatter/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>JSON 포맷터 & 문법 검증기 (정렬·압축·에러 검출) | ToolLab</title>
   <meta name="description" content="서버 전송 없이 100% 브라우저 메모리에서 JSON을 예쁘게 정렬(Beautify)하거나 압축(Minify)하고, 문법 오류의 줄/열 위치를 실시간 검출합니다." />
   <meta name="keywords" content="JSON포맷터, JSON정렬, JSON문법검사, JSON압축, JSON뷰어, JSON유효성검사, JSON에러검출" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-json-formatter.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -43,6 +57,7 @@
         <div class="flex items-center gap-2">
           <button id="loadSampleBtn" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 transition cursor-pointer font-medium">샘플 JSON</button>
           <button id="clearBtn" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition cursor-pointer font-medium">비우기</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -317,5 +332,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="JSON 포맷터 & 검증기" data-sw-scope="/ko/tools/json-formatter" defer></script>
 </body>
 </html>

@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="URL 파서" />
+  <link rel="manifest" href="/ko/tools/manifests/url-parser.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/url-parser/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/url-parser/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/url-parser/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>URL 파서 & 쿼리 파라미터(UTM) 분석기 | ToolLab</title>
   <meta name="description" content="서버 전송 없이 100% 브라우저 메모리 안에서 복잡한 URL을 프로토콜, 호스트, 경로별로 분해하고 마케팅용 UTM 쿼리스트링을 실시간 분석 및 편집합니다." />
   <meta name="keywords" content="URL파서, URL분석기, 쿼리스트링분석, UTM분석기, URL디코더, URL디컴파일, URL컴포넌트추출" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-url-parser.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -43,6 +57,7 @@
         <div class="flex items-center gap-2">
           <button id="sampleBtn" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 transition cursor-pointer font-medium">샘플 URL</button>
           <button id="clearBtn" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition cursor-pointer font-medium">비우기</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -412,5 +427,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="URL 파서 & 쿼리 분석기" data-sw-scope="/ko/tools/url-parser" defer></script>
 </body>
 </html>

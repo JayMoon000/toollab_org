@@ -5,7 +5,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FCFCFA" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="금융계산기" />
+  <link rel="manifest" href="/calc-toolkit/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/calc-toolkit/icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/calc-toolkit/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/calc-toolkit/icons/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>법정 퇴직금 계산기 · 툴랩 금융계산기 | Toollab by RB</title>
   <meta name="description" content="근로기준법 기준 1일 평균임금과 계속근로일수를 기반으로 정확한 법정 퇴직금을 산출하는 툴랩 금융계산기. 최근 3개월 급여, 상여금, 미사용 연차수당 및 퇴직소득세 공제 안내." />
   <link rel="canonical" href="https://toollab.org/calc-toolkit/severance.html" />
@@ -367,5 +380,6 @@
   </script>
   <script src="/js/ko-policy-modal.js?v=2" data-service-id="calc-toolkit" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="툴랩 금융계산기" data-sw-scope="/calc-toolkit" defer></script>
 </body>
 </html>

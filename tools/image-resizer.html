@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Img Resize" />
+  <link rel="manifest" href="/tools/manifests/image-resizer.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/image-resizer/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/image-resizer/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/image-resizer/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>Bulk Image Resizer | Fast In-Browser Pixel & Scale Tool - ToolLab</title>
   <meta name="description" content="Free client-side image resizer. Resize JPG, PNG, and WebP images by exact pixel dimensions or scale percentage with zero latency, zero server uploads, and total privacy." />
   <meta name="keywords" content="image resizer, bulk image resizer, resize image online, change image dimensions, scale photo, client-side photo resizer, ToolLab" />
@@ -55,9 +70,12 @@
             <h1 class="text-lg md:text-xl font-extrabold text-slate-100">Bulk Image Resizer</h1>
           </div>
         </div>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-950/80 text-blue-400 border border-blue-800">
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-950/80 text-blue-400 border border-blue-800">
           Client-Side Core
         </span>
+          <span data-pwa-install-slot></span>
+        </div>
       </div>
 
       <!-- Resize Control Configuration Panel -->
@@ -370,5 +388,6 @@
   </script>
   <script src="../js/related-tools.js"></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="Bulk Image Resizer" data-sw-scope="/tools/image-resizer" data-lang="en" defer></script>
 </body>
 </html>

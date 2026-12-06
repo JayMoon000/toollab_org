@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="이미지 압축" />
+  <link rel="manifest" href="/ko/tools/manifests/image-compressor.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/image-compressor/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/image-compressor/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/image-compressor/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>이미지 무손실 압축 & WebP 변환기 (JPG·PNG·WebP) | ToolLab</title>
   <meta name="description" content="서버 전송 없이 100% 브라우저 메모리에서 JPG, PNG, WebP 사진 용량을 최대 80% 줄이고 해상도를 최적화합니다." />
   <meta name="keywords" content="이미지압축, 사진용량줄이기, WebP변환, PNG압축, JPG압축, 이미지최적화, 무손실압축" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-image-compressor.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -40,9 +54,12 @@
             <h1 class="text-base sm:text-lg font-bold text-slate-100">이미지 압축 &amp; WebP 변환기</h1>
           </div>
         </div>
-        <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+  <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
           HTML5 Canvas 로컬 연산
         </span>
+          <span data-pwa-install-slot></span>
+        </div>
       </div>
 
       <!-- 압축 옵션 컨트롤 바 -->
@@ -435,5 +452,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="이미지 압축 & WebP 변환기" data-sw-scope="/ko/tools/image-compressor" defer></script>
 </body>
 </html>

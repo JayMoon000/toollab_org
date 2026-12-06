@@ -1,0 +1,48 @@
+{
+  "id": "/tools/lorem-generator",
+  "name": "Lorem Ipsum Generator | ToolLab",
+  "short_name": "Lorem Ipsum",
+  "description": "Generate customizable Lorem Ipsum placeholder paragraphs, sentences, and words for layout prototyping.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/tools/lorem-generator",
+  "scope": "/tools/lorem-generator",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "developer",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/lorem-generator/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/lorem-generator/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/lorem-generator/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/lorem-generator/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

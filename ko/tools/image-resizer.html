@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="이미지 크기" />
+  <link rel="manifest" href="/ko/tools/manifests/image-resizer.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/image-resizer/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/image-resizer/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/image-resizer/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>이미지 일괄 리사이저 (사진 크기·해상도 조절) | ToolLab</title>
   <meta name="description" content="서버 전송 없이 100% 브라우저 메모리 안에서 사진 크기를 원하는 가로/세로 픽셀(px)이나 배율(%)로 일괄 조절합니다." />
   <meta name="keywords" content="이미지리사이즈, 사진크기조절, 해상도변경, 픽셀조절, 사진용량축소, 이미지배율조절, 일괄리사이징" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-image-resizer.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -40,9 +54,12 @@
             <h1 class="text-base sm:text-lg font-bold text-slate-100">이미지 일괄 리사이저 (크기 조절)</h1>
           </div>
         </div>
-        <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+  <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-semibold">
           HTML5 Canvas 로컬 연산
         </span>
+          <span data-pwa-install-slot></span>
+        </div>
       </div>
 
       <!-- 리사이즈 설정 패널 -->
@@ -397,5 +414,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="이미지 일괄 리사이저" data-sw-scope="/ko/tools/image-resizer" defer></script>
 </body>
 </html>

@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Base64" />
+  <link rel="manifest" href="/tools/manifests/base64-tool.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/base64-tool/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/base64-tool/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/base64-tool/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>Base64 Encode & Decode | Fast In-Browser Converter - ToolLab</title>
   <meta name="description" content="Instant client-side Base64 encoder and decoder. Full UTF-8 Unicode support, URL-safe Base64 conversion, and file-to-Base64 Data URI generator with 100% data privacy." />
   <meta name="keywords" content="base64 encode, base64 decode, base64 converter, url safe base64, data uri generator, client-side base64, ToolLab" />
@@ -57,6 +72,7 @@
         </div>
         <div class="flex items-center gap-2">
           <button id="clearBtn" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-colors">Clear</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -393,5 +409,6 @@
   </script>
   <script src="../js/related-tools.js"></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="Base64 Converter & Data URI" data-sw-scope="/tools/base64-tool" data-lang="en" defer></script>
 </body>
 </html>

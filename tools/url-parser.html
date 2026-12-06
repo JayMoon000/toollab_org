@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="URL Parser" />
+  <link rel="manifest" href="/tools/manifests/url-parser.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/url-parser/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/url-parser/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/url-parser/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>URL Parser & Query String Decoder | 100% Client-Side - ToolLab</title>
   <meta name="description" content="Instant client-side URL parser, query parameter decoder, and link builder. Inspect host, pathname, hash, and UTM tracking parameters with zero server latency." />
   <meta name="keywords" content="url parser, query string decoder, parse url online, url component extractor, utm parameter builder, decode url, ToolLab" />
@@ -58,6 +73,7 @@
         <div class="flex items-center gap-2">
           <button id="sampleBtn" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">Sample</button>
           <button id="clearBtn" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-colors">Clear</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -430,5 +446,6 @@
   </script>
   <script src="../js/related-tools.js"></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="URL Parser & Query Inspector" data-sw-scope="/tools/url-parser" data-lang="en" defer></script>
 </body>
 </html>

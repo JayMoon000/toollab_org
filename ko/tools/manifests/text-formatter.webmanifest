@@ -1,0 +1,48 @@
+{
+  "id": "/ko/tools/text-formatter",
+  "name": "텍스트 포맷터 & 슬러그 | ToolLab",
+  "short_name": "텍스트 포맷",
+  "description": "대소문자 변환, URL 슬러그 생성, 중복 줄 제거, 정렬 등 텍스트를 일괄 가공하는 무료 편집 유틸리티",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/ko/tools/text-formatter",
+  "scope": "/ko/tools/text-formatter",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "developer",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/text-formatter/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/text-formatter/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/text-formatter/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/text-formatter/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22C55E" />
+      <stop offset="100%" stop-color="#16A34A" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <rect x="3" y="3" width="506" height="506" rx="109" stroke="#334155" stroke-width="6" />
+  <rect x="64" y="64" width="384" height="384" rx="92" fill="url(#badgeGrad)" />
+  <g transform="translate(128, 128) scale(10.6667)" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="18.5" y1="5.5" x2="5.5" y2="18.5" />
+    <circle cx="7.5" cy="7.5" r="2.6" />
+    <circle cx="16.5" cy="16.5" r="2.6" />
+  </g>
+</svg>

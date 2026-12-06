@@ -1,0 +1,47 @@
+{
+  "id": "/ko/tools/percentage-calc",
+  "name": "퍼센트 & 마진 계산기 | ToolLab",
+  "short_name": "퍼센트·마진",
+  "description": "백분율, 증감률, 할인율, 유통 마진율 및 원가율을 브라우저에서 빠르게 계산하는 무료 수치 계산기",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/ko/tools/percentage-calc",
+  "scope": "/ko/tools/percentage-calc",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "finance",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/percentage-calc/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/percentage-calc/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/percentage-calc/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/percentage-calc/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

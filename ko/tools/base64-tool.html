@@ -3,6 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Base64" />
+  <link rel="manifest" href="/ko/tools/manifests/base64-tool.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/tools/base64-tool/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/tools/base64-tool/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/tools/base64-tool/apple-touch-icon.png" />
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__toollabDeferredInstallPrompt = e;
+    });
+  </script>
   <title>Base64 인코더 & 디코더 (한글 UTF-8·Data URI) | ToolLab</title>
   <meta name="description" content="한글 깨짐 없는 UTF-8 Base64 텍스트 인코딩/디코딩, URL-Safe 규격 변환 및 이미지 Data URI 추출을 100% 브라우저 메모리에서 안전하게 처리합니다." />
   <meta name="keywords" content="Base64변환기, Base64인코딩, Base64디코딩, UTF-8한글인코딩, DataURI생성, URLSafeBase64, 이미지Base64" />
@@ -12,7 +27,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-base64-tool.png" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -42,6 +56,7 @@
         </div>
         <div class="flex items-center gap-2">
           <button id="clearBtn" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition cursor-pointer font-medium">비우기</button>
+          <span data-pwa-install-slot></span>
         </div>
       </div>
 
@@ -372,5 +387,6 @@
   <script src="../../js/related-tools-ko.js"></script>
   <script src="/js/ko-policy-modal.js" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
+  <script src="/js/pwa-install-button.js" data-app-name="Base64 인코더·디코더" data-sw-scope="/ko/tools/base64-tool" defer></script>
 </body>
 </html>
