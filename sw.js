@@ -7,7 +7,7 @@
  *   /ko/tools/<slug>, /tools/<slug>
  * Strictly excludes /noise, /games, and /arcade (which manages its own /arcade/sw.js).
  */
-const SW_VERSION = 'v2';
+const SW_VERSION = 'v3';
 
 const SHARED_SHELL_ASSETS = [
   '/js/pwa-install-button.js',
@@ -28,6 +28,7 @@ const TOOL_SHELLS = {
       '/calc-toolkit/assets/css/style.css?v=3',
       '/calc-toolkit/icons/icon-192.png',
       '/calc-toolkit/icons/icon-512.png',
+      '/calc-toolkit/icons/icon-maskable-512.png',
       '/calc-toolkit/icons/icon.svg',
       ...SHARED_SHELL_ASSETS,
     ],
@@ -42,6 +43,7 @@ const TOOL_SHELLS = {
       '/etf/assets/index-Bdx3GPb3.css',
       '/etf/icons/icon-192.png',
       '/etf/icons/icon-512.png',
+      '/etf/icons/icon-maskable-512.png',
       '/etf/icons/icon.svg',
       ...SHARED_SHELL_ASSETS,
     ],
@@ -56,6 +58,7 @@ const TOOL_SHELLS = {
       '/rest-area/src/data/rest_areas.json',
       '/rest-area/icons/icon-192.png',
       '/rest-area/icons/icon-512.png',
+      '/rest-area/icons/icon-maskable-512.png',
       '/rest-area/icons/icon.svg',
       ...SHARED_SHELL_ASSETS,
     ],
@@ -69,6 +72,7 @@ const TOOL_SHELLS = {
       '/market/markets_5day.json',
       '/market/icons/icon-192.png',
       '/market/icons/icon-512.png',
+      '/market/icons/icon-maskable-512.png',
       '/market/icons/icon.svg',
       ...SHARED_SHELL_ASSETS,
     ],
@@ -85,6 +89,7 @@ const TOOL_SHELLS = {
       '/party/app.js?v=3',
       '/party/icons/icon-192.png',
       '/party/icons/icon-512.png',
+      '/party/icons/icon-maskable-512.png',
       '/party/icons/icon.svg',
       ...SHARED_SHELL_ASSETS,
     ],
@@ -100,6 +105,7 @@ const TOOL_SHELLS = {
       '/ko/keyword/app.js',
       '/ko/keyword/icons/icon-192.png',
       '/ko/keyword/icons/icon-512.png',
+      '/ko/keyword/icons/icon-maskable-512.png',
       '/ko/keyword/icons/icon.svg',
       ...SHARED_SHELL_ASSETS,
     ],
@@ -154,6 +160,7 @@ function resolveToolConfig(scopePath) {
       utilScript,
       `${iconBase}/icon-192.png`,
       `${iconBase}/icon-512.png`,
+      `${iconBase}/icon-maskable-512.png`,
       `${iconBase}/icon.svg`,
       ...SHARED_SHELL_ASSETS,
     ],
