@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
-  <link rel="stylesheet" href="/ko/blog/blog.css?v=9">
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=10">
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)", "description": "양산형 블로그 글 대신 실제 작동하는 웹 툴킷을 만들어 신청 이틀 만에 구글 애드센스 승인을 통과한 페이지 구조와 SEO 세팅 과정을 정리합니다.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "isPartOf": {"@type": "Blog", "name": "Toollab by RB", "url": "https://toollab.org/ko/blog"}, "mainEntityOfPage": "https://toollab.org/ko/blog/web-tool-adsense-approval-2days"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "툴 개수가 몇 개 이상이어야 애드센스 신청이 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 최소 페이지 개수는 없지만, 빈약한 페이지 20개보다 실제 작동하는 핵심 툴 5~10개에 각각 충실한 설명과 FAQ, 그리고 약관·개인정보처리방침 페이지가 깔끔하게 연결된 상태가 훨씬 유리합니다."}}, {"@type": "Question", "name": "클라이언트 연산(서버 없음) 웹 툴도 개인정보처리방침이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 반드시 필요합니다. 자체 DB에 회원 정보를 저장하지 않더라도 구글 애드센스 광고 스크립트나 웹 애널리틱스가 브라우저 쿠키를 활용하기 때문에, 이에 대한 고지가 개인정보처리방침에 명시되어야 심사 요건을 충족합니다."}}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)", "description": "양산형 블로그 글 대신 실제 작동하는 웹 툴킷을 만들어 신청 이틀 만에 구글 애드센스 승인을 통과한 페이지 구조와 SEO 세팅 과정을 정리합니다.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "isPartOf": {"@type": "Blog", "name": "Toollab by RB", "url": "https://toollab.org/ko/blog"}, "mainEntityOfPage": "https://toollab.org/ko/blog/web-tool-adsense-approval-2days"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "툴 개수가 몇 개 이상이어야 애드센스 신청이 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 최소 페이지 개수는 없지만, 빈약한 페이지 20개보다 실제 작동하는 핵심 툴 5~10개에 각각 충실한 설명과 FAQ, 그리고 약관·개인정보처리방침 페이지가 깔끔하게 연결된 상태가 훨씬 유리합니다."}}, {"@type": "Question", "name": "클라이언트 연산(서버 없음) 웹 툴도 개인정보처리방침이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 반드시 필요합니다. [회원가입과 서버 DB를 뺀 클라이언트 100% 연산 아키텍처](/ko/blog/avoid-login-and-db-trap)처럼 자체 DB에 회원 정보를 저장하지 않더라도 구글 애드센스 광고 스크립트나 웹 애널리틱스가 브라우저 쿠키를 활용하기 때문에, 이에 대한 고지가 개인정보처리방침에 명시되어야 심사 요건을 충족합니다."}}]}]</script>
 </head>
 <body class="article-light">
   <div id="reading-progress"></div>
@@ -66,14 +66,14 @@
 <p>당연해 보이지만 1인 빌더들이 기능 코딩에만 몰두하다가 가장 많이 누락하는 부분이기도 합니다. 지금 보고 계신 이 블로그 하단 역시 동일한 표준 구조를 적용해 두었습니다.</p>
 <h2 id="sec-3">3. 페이지 간 ‘내부 링크’를 촘촘히 연결했다</h2>
 <p>단발성 페이지 여러 개가 고립되어 있는 것이 아니라, 사이트 전체가 하나의 주제 아래 유기적으로 연결된 구조라는 점을 보여주는 것도 중요합니다.</p>
-<p>각 툴 페이지마다 사용자가 이어서 활용할 만한 다른 기능을 바로 열어볼 수 있도록 <strong>관련 툴 내부 링크</strong>를 연결하고, 메인 페이지에서 모든 하위 툴과 아카이브로 막힘없이 이동할 수 있는 크롤링 동선을 만들었습니다.</p>
+<p>각 툴 페이지마다 사용자가 이어서 활용할 만한 다른 기능을 바로 열어볼 수 있도록 <strong>관련 툴 내부 링크</strong>를 연결하고, 메인 페이지에서 모든 하위 툴과 아카이브로 막힘없이 이동할 수 있는 크롤링 동선을 만들었습니다. 애초에 코드 작성 전부터 검색 의도와 유입 동선을 먼저 잡는 구체적인 기준은 <a href="/ko/blog/distribution-over-idea" target="_blank" rel="noopener">배포 첫날부터 검색 유입과 유통 구조를 잡는 1인 개발 전략</a>에 따로 정리해 두었습니다.</p>
 
 <div class="tool-cta-card">
   <div class="tool-cta-info">
     <h4>ToolLab 실용 유틸리티 모음</h4>
     <p>회원가입 없이 3초 만에 쓰는 금융·생활 계산기와 웹 툴킷 전체 목록을 확인해 보세요.</p>
   </div>
-  <a class="tool-cta-btn" href="/ko">전체 툴 보기 →</a>
+  <a class="tool-cta-btn" href="/ko" target="_blank" rel="noopener">전체 툴 보기 →</a>
 </div>
 <h2 id="sec-4">왜 블로그보다 웹 툴이 먼저 통과됐을까?</h2>
 <p>보통 애드센스 승인을 준비할 때 블로그를 가장 먼저 떠올리는 이유는 글을 써서 분량을 채우기가 수월하기 때문입니다. 하지만 역설적으로 AI로 찍어낸 양산형 글이 인터넷에 쏟아지면서, 단순 텍스트 위주의 신규 블로그에 대한 구글의 품질 필터링은 과거보다 훨씬 깐깐해졌습니다.</p>
@@ -84,7 +84,7 @@
 <h3>Q. 툴 개수가 몇 개 이상이어야 애드센스 신청이 가능한가요?</h3>
 <p>정해진 최소 페이지 개수는 없지만, 빈약한 페이지 20개보다 실제 작동하는 핵심 툴 5~10개에 각각 충실한 설명과 FAQ, 그리고 약관·개인정보처리방침 페이지가 깔끔하게 연결된 상태가 훨씬 유리합니다.</p>
 <h3>Q. 클라이언트 연산(서버 없음) 웹 툴도 개인정보처리방침이 필요한가요?</h3>
-<p>네, 반드시 필요합니다. 자체 DB에 회원 정보를 저장하지 않더라도 구글 애드센스 광고 스크립트나 웹 애널리틱스가 브라우저 쿠키를 활용하기 때문에, 이에 대한 고지가 개인정보처리방침에 명시되어야 심사 요건을 충족합니다.</p>
+<p>네, 반드시 필요합니다. <a href="/ko/blog/avoid-login-and-db-trap" target="_blank" rel="noopener">회원가입과 서버 DB를 뺀 클라이언트 100% 연산 아키텍처</a>처럼 자체 DB에 회원 정보를 저장하지 않더라도 구글 애드센스 광고 스크립트나 웹 애널리틱스가 브라우저 쿠키를 활용하기 때문에, 이에 대한 고지가 개인정보처리방침에 명시되어야 심사 요건을 충족합니다.</p>
         </div>
       </article>
       <aside class="article-aside" data-tool="tools" aria-label="목차 및 추천 도구">
@@ -195,7 +195,7 @@
     </div>
   </div>
 </footer>
-  <script src="/ko/blog/blog.js?v=9"></script>
+  <script src="/ko/blog/blog.js?v=10"></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>

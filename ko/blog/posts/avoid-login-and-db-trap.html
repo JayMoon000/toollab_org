@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
-  <link rel="stylesheet" href="/ko/blog/blog.css?v=9">
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=10">
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계", "description": "핵심 기능도 검증하기 전에 회원가입과 서버 DB부터 붙였다가 보안·개인정보 리스크와 고정비에 발목 잡히는 패턴을 짚어봅니다.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "isPartOf": {"@type": "Blog", "name": "Toollab by RB", "url": "https://toollab.org/ko/blog"}, "mainEntityOfPage": "https://toollab.org/ko/blog/avoid-login-and-db-trap"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "브라우저 로컬 스토리지(localStorage)만 쓰면 캐시 삭제 시 데이터가 날아가지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "맞습니다. 그래서 기기 변경이나 캐시 삭제가 걱정되는 도구는 ‘JSON 백업 내보내기/불러오기’ 버튼 하나만 추가해 주면 서버 DB 없이도 사용자가 자신의 데이터를 안전하게 보관할 수 있습니다."}}, {"@type": "Question", "name": "나중에 유료 결제나 구독 기능을 붙일 때는 어떻게 확장하나요?", "acceptedAnswer": {"@type": "Answer", "text": "무료 핵심 기능은 그대로 클라이언트 연산으로 열어두고, 고급 분석 리포트나 클라우드 동기화가 필요한 시점에만 결제 게이트웨이와 최소한의 인증 모듈을 별도 서브 도메인으로 분리해 붙이는 것이 유지보수에 가장 유리합니다."}}]}]</script>
@@ -53,7 +53,7 @@
 <p>이메일이나 소셜 로그인을 붙이는 순간 서비스의 성격이 완전히 달라집니다. 코드를 몇 줄 더 짜는 문제가 아니라 법적·보안적 운영 책임의 영역으로 넘어가기 때문입니다.</p>
 <ul>
 <li><strong>초기 이탈률 급증:</strong> 3초 만에 계산 결과나 변환 파일을 얻으려 들어온 방문자는 로그인 창을 마주하는 즉시 뒤로가기를 누릅니다.</li>
-<li><strong>개인정보 법적 의무:</strong> 이메일이나 닉네임 하나라도 서버 DB에 저장하면 개인정보처리방침 고지, 파기 절차, 보안 사고 시 신고 의무가 따라붙습니다.</li>
+<li><strong>개인정보 법적 의무:</strong> 이메일이나 닉네임 하나라도 서버 DB에 저장하면 개인정보처리방침 고지, 파기 절차, 보안 사고 시 신고 의무가 따라붙습니다. 서버 DB를 뺀 상태에서도 어떤 정책 푸터와 설명 구조를 갖춰야 검색·수익화 심사를 매끄럽게 통과하는지는 <a href="/ko/blog/web-tool-adsense-approval-2days" target="_blank" rel="noopener">서버 DB 없는 웹 툴이 정책 푸터와 SEO로 애드센스를 이틀 만에 승인받은 구조</a>에서 구체적으로 확인할 수 있습니다.</li>
 <li><strong>인프라 고정비 발생:</strong> DB 인스턴스가 상시 가동되면서 트래픽이 0인 날에도 백업·보안 패치·월 요금 청구서를 신경 써야 합니다.</li>
 </ul>
 <blockquote>사용자가 내 서비스를 처음 만나는 30초 동안은 어떤 입력도 요구하지 않고 가치부터 건네야 합니다. 로그인은 사용자가 데이터를 여러 기기에서 동기화하고 싶다고 먼저 요청할 때 붙여도 늦지 않습니다.</blockquote>
@@ -68,13 +68,13 @@
     <h4>ToolLab 실용 유틸리티 모음</h4>
     <p>회원가입 없이 3초 만에 쓰는 금융·생활 계산기와 웹 툴킷 전체 목록을 확인해 보세요.</p>
   </div>
-  <a class="tool-cta-btn" href="/ko">전체 툴 보기 →</a>
+  <a class="tool-cta-btn" href="/ko" target="_blank" rel="noopener">전체 툴 보기 →</a>
 </div>
 <h2 id="sec-3">3. 1인 개발자의 무로그인 첫 배포 체크리스트</h2>
 <ol>
 <li><strong>첫 화면 즉시 실행:</strong> 랜딩 페이지 미사여구를 줄이고 접속하자마자 입력창이나 실행 화면이 바로 뜨게 배치합니다.</li>
 <li><strong>상태는 브라우저에 보관:</strong> 최근 입력값이나 게임 진행도는 로컬 스토리지에 저장해 재방문 편의만 가볍게 챙깁니다.</li>
-<li><strong>정적 호스팅 배포:</strong> HTML·CSS·JS 정적 파일 묶음으로 빌드해 CDN 엣지에 올리면 동시 접속자가 몰려도 서버가 다운될 일이 없습니다.</li>
+<li><strong>정적 호스팅 배포:</strong> HTML·CSS·JS 정적 파일 묶음으로 빌드해 CDN 엣지에 올리면 동시 접속자가 몰려도 서버가 다운될 일이 없습니다. 무로그인 첫 배포 이후 실제 검색 유입을 끌어오는 동선은 <a href="/ko/blog/distribution-over-idea" target="_blank" rel="noopener">무로그인 첫 배포 이후 검색 유입을 만드는 1인 개발 유통 설계 원칙</a>을 함께 참고해 보세요.</li>
 </ol>
 <div class="ad-slot" aria-label="광고 영역"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1512367949140208" data-ad-slot="9110707750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <h2 id="sec-4">자주 묻는 질문 (FAQ)</h2>
@@ -192,7 +192,7 @@
     </div>
   </div>
 </footer>
-  <script src="/ko/blog/blog.js?v=9"></script>
+  <script src="/ko/blog/blog.js?v=10"></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>
