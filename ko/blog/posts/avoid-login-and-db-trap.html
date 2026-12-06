@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
-  <link rel="stylesheet" href="/ko/blog/blog.css?v=10">
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=11">
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계", "description": "핵심 기능도 검증하기 전에 회원가입과 서버 DB부터 붙였다가 보안·개인정보 리스크와 고정비에 발목 잡히는 패턴을 짚어봅니다.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "isPartOf": {"@type": "Blog", "name": "Toollab by RB", "url": "https://toollab.org/ko/blog"}, "mainEntityOfPage": "https://toollab.org/ko/blog/avoid-login-and-db-trap"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "브라우저 로컬 스토리지(localStorage)만 쓰면 캐시 삭제 시 데이터가 날아가지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "맞습니다. 그래서 기기 변경이나 캐시 삭제가 걱정되는 도구는 ‘JSON 백업 내보내기/불러오기’ 버튼 하나만 추가해 주면 서버 DB 없이도 사용자가 자신의 데이터를 안전하게 보관할 수 있습니다."}}, {"@type": "Question", "name": "나중에 유료 결제나 구독 기능을 붙일 때는 어떻게 확장하나요?", "acceptedAnswer": {"@type": "Answer", "text": "무료 핵심 기능은 그대로 클라이언트 연산으로 열어두고, 고급 분석 리포트나 클라우드 동기화가 필요한 시점에만 결제 게이트웨이와 최소한의 인증 모듈을 별도 서브 도메인으로 분리해 붙이는 것이 유지보수에 가장 유리합니다."}}]}]</script>
@@ -178,10 +178,10 @@
     <nav class="footer-col" aria-label="사이트 안내">
       <h5>사이트 안내</h5>
       <ul>
-        <li><a href="/ko/about">서비스 소개</a></li>
-        <li><a href="/ko/contact">공식 문의</a></li>
-        <li><a href="/ko/privacy">개인정보처리방침</a></li>
-        <li><a href="/ko/terms">이용약관</a></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="about">서비스 소개</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="contact">공식 문의</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="privacy">개인정보처리방침</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="terms">이용약관</button></li>
       </ul>
     </nav>
   </div>
@@ -192,7 +192,8 @@
     </div>
   </div>
 </footer>
-  <script src="/ko/blog/blog.js?v=10"></script>
+  <script src="/ko/blog/blog.js?v=11"></script>
+  <script src="/js/ko-policy-modal.js?v=3" data-service-id="blog" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>

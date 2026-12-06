@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
-  <link rel="stylesheet" href="/ko/blog/blog.css?v=10">
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=11">
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)", "description": "양산형 블로그 글 대신 실제 작동하는 웹 툴킷을 만들어 신청 이틀 만에 구글 애드센스 승인을 통과한 페이지 구조와 SEO 세팅 과정을 정리합니다.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "isPartOf": {"@type": "Blog", "name": "Toollab by RB", "url": "https://toollab.org/ko/blog"}, "mainEntityOfPage": "https://toollab.org/ko/blog/web-tool-adsense-approval-2days"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "툴 개수가 몇 개 이상이어야 애드센스 신청이 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 최소 페이지 개수는 없지만, 빈약한 페이지 20개보다 실제 작동하는 핵심 툴 5~10개에 각각 충실한 설명과 FAQ, 그리고 약관·개인정보처리방침 페이지가 깔끔하게 연결된 상태가 훨씬 유리합니다."}}, {"@type": "Question", "name": "클라이언트 연산(서버 없음) 웹 툴도 개인정보처리방침이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 반드시 필요합니다. [회원가입과 서버 DB를 뺀 클라이언트 100% 연산 아키텍처](/ko/blog/avoid-login-and-db-trap)처럼 자체 DB에 회원 정보를 저장하지 않더라도 구글 애드센스 광고 스크립트나 웹 애널리틱스가 브라우저 쿠키를 활용하기 때문에, 이에 대한 고지가 개인정보처리방침에 명시되어야 심사 요건을 충족합니다."}}]}]</script>
@@ -181,10 +181,10 @@
     <nav class="footer-col" aria-label="사이트 안내">
       <h5>사이트 안내</h5>
       <ul>
-        <li><a href="/ko/about">서비스 소개</a></li>
-        <li><a href="/ko/contact">공식 문의</a></li>
-        <li><a href="/ko/privacy">개인정보처리방침</a></li>
-        <li><a href="/ko/terms">이용약관</a></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="about">서비스 소개</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="contact">공식 문의</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="privacy">개인정보처리방침</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="terms">이용약관</button></li>
       </ul>
     </nav>
   </div>
@@ -195,7 +195,8 @@
     </div>
   </div>
 </footer>
-  <script src="/ko/blog/blog.js?v=10"></script>
+  <script src="/ko/blog/blog.js?v=11"></script>
+  <script src="/js/ko-policy-modal.js?v=3" data-service-id="blog" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>

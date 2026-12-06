@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
-  <link rel="stylesheet" href="/ko/blog/blog.css?v=10">
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=11">
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ETF 장기 투자의 진짜 핵심: 주가 차익이 아닌 Total Return(총수익률)", "description": "단순 주가 등락이 아닌 배당금(분배금) 재투자와 배당락을 반영한 총수익률(Total Return)이 10년 뒤 복리 격차를 만드는 원리를 수치로 분석합니다.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "isPartOf": {"@type": "Blog", "name": "Toollab by RB", "url": "https://toollab.org/ko/blog"}, "mainEntityOfPage": "https://toollab.org/ko/blog/etf-total-return"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "배당락이 발생하면 결국 내 돈에서 떼어주는 것 아닌가요?", "acceptedAnswer": {"@type": "Answer", "text": "단기적으로는 주가에서 분배금만큼 빠지므로 자산 총액이 같습니다. 하지만 기업이 벌어들인 현금흐름이 분배금으로 지급되고, 그 돈으로 보유 좌수를 늘려가면 시간이 지날수록 배당을 받는 모수(수량) 자체가 커지면서 현금흐름과 총자산이 함께 불어납니다."}}, {"@type": "Question", "name": "일반 계좌와 ISA 계좌 중 어디서 배당 ETF를 모으는 게 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "분배금이 자주 나오는 고배당·배당성장 ETF는 과세이연과 비과세·저율분리과세 혜택이 있는 ISA 또는 연금저축 계좌에 우선 배치하는 것이 세후 총수익률 측면에서 압도적으로 유리합니다. 구체적인 계좌 개설과 전환 순서는 [ISA 3년 풍차돌리기와 연금저축 절세 계좌 전환 타이밍 가이드](/ko/blog/retirement-isa-pension-tax-pipeline)에서 자세히 확인할 수 있습니다."}}]}]</script>
@@ -179,10 +179,10 @@
     <nav class="footer-col" aria-label="사이트 안내">
       <h5>사이트 안내</h5>
       <ul>
-        <li><a href="/ko/about">서비스 소개</a></li>
-        <li><a href="/ko/contact">공식 문의</a></li>
-        <li><a href="/ko/privacy">개인정보처리방침</a></li>
-        <li><a href="/ko/terms">이용약관</a></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="about">서비스 소개</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="contact">공식 문의</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="privacy">개인정보처리방침</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="terms">이용약관</button></li>
       </ul>
     </nav>
   </div>
@@ -193,7 +193,8 @@
     </div>
   </div>
 </footer>
-  <script src="/ko/blog/blog.js?v=10"></script>
+  <script src="/ko/blog/blog.js?v=11"></script>
+  <script src="/js/ko-policy-modal.js?v=3" data-service-id="blog" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>

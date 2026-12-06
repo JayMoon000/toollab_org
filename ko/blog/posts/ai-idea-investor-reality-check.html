@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
-  <link rel="stylesheet" href="/ko/blog/blog.css?v=10">
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=11">
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <script type="application/ld+json">
@@ -83,6 +83,7 @@
 
 
 
+
         <p>요즘 스레드(Threads)나 인스타그램, 유튜브를 들여다보면 열기가 대단합니다. 밤새워 만든 AI 서비스를 소개하고, 링크를 공유하며 "곧 큰 반응이 올 것 같다"는 기대감에 부푼 1인 개발자와 창작자들을 쉽게 만날 수 있습니다.</p>
         <p>누구나 자기 자식 같은 결과물에는 애정이 생기고, 들인 시간만큼 잘 될 것이라 믿고 싶어집니다. 하지만 냉정하게 지갑을 열고 시간을 태우기 전에, 반드시 한 걸음 물러나 스스로에게 던져봐야 할 질문이 있습니다.</p>
 
@@ -118,6 +119,7 @@
           <a class="tool-cta-btn" href="/ko" target="_blank" rel="noopener">전체 툴 보기 →</a>
         </div>
       
+        
         
         
         
@@ -229,10 +231,10 @@
     <nav class="footer-col" aria-label="사이트 안내">
       <h5>사이트 안내</h5>
       <ul>
-        <li><a href="/ko/about">서비스 소개</a></li>
-        <li><a href="/ko/contact">공식 문의</a></li>
-        <li><a href="/ko/privacy">개인정보처리방침</a></li>
-        <li><a href="/ko/terms">이용약관</a></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="about">서비스 소개</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="contact">공식 문의</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="privacy">개인정보처리방침</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="terms">이용약관</button></li>
       </ul>
     </nav>
   </div>
@@ -243,7 +245,8 @@
     </div>
   </div>
 </footer>
-  <script src="/ko/blog/blog.js?v=10"></script>
+  <script src="/ko/blog/blog.js?v=11"></script>
+  <script src="/js/ko-policy-modal.js?v=3" data-service-id="blog" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>

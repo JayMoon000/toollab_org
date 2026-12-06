@@ -305,8 +305,77 @@ a:hover { color: var(--accent-green-hover); }
 .footer-col li { margin-bottom: .48rem; }
 .footer-col--tools ul { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.65rem; row-gap: .48rem; }
 .footer-col--tools li { margin-bottom: 0; }
-.footer-col a { color: var(--text-muted); font-size: .84rem; display: inline-block; white-space: nowrap; line-height: 1.45; }
-.footer-col a:hover { color: var(--accent-green); text-decoration: underline; text-underline-offset: 3px; }
+.footer-col a,
+.footer-col .footer-link-btn {
+  color: var(--text-muted); font-size: .84rem; display: inline-block; white-space: nowrap; line-height: 1.45;
+  background: transparent; border: none; padding: 0; font-family: inherit; cursor: pointer; text-align: left;
+  transition: color .15s ease;
+}
+.footer-col a:hover,
+.footer-col .footer-link-btn:hover { color: var(--accent-green); text-decoration: underline; text-underline-offset: 3px; }
+.footer-col .footer-link-btn:focus-visible { outline: 2px solid var(--accent-green); outline-offset: 2px; border-radius: 3px; }
+
+/* ───────── 라이트 모드 정책 모달 (ko-policy-modal.js 오버라이드) ───────── */
+body .tlkm-backdrop {
+  background: rgba(31, 31, 31, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+body .tlkm-dialog {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: 0 20px 45px -12px rgba(31, 31, 31, 0.18);
+}
+body .tlkm-header,
+body .tlkm-tabs,
+body .tlkm-footer {
+  border-color: var(--border);
+  background: var(--surface-alt);
+}
+body .tlkm-title,
+body .tlkm-panel h4,
+body .tlkm-panel strong,
+body .tlkm-box li strong {
+  color: var(--text);
+}
+body .tlkm-body {
+  color: var(--text-muted);
+}
+body .tlkm-tab {
+  color: var(--text-muted);
+}
+body .tlkm-tab:hover {
+  color: var(--text);
+}
+body .tlkm-tab.is-active {
+  color: var(--accent-green);
+  border-bottom-color: var(--accent-green);
+}
+body .tlkm-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+body .tlkm-box > strong,
+body .tlkm-box a {
+  color: var(--accent-green-hover);
+}
+body .tlkm-box ul,
+body .tlkm-note,
+body .tlkm-close {
+  color: var(--text-muted);
+}
+body .tlkm-close:hover {
+  background: var(--border);
+  color: var(--text);
+}
+body .tlkm-confirm-btn {
+  background: var(--accent-green);
+  color: var(--on-accent);
+}
+body .tlkm-confirm-btn:hover {
+  background: var(--accent-green-hover);
+}
 .footer-legal-wrap { max-width: var(--wrap); margin: 0 auto; padding: 1.2rem 1.25rem 2.2rem; border-top: 1px solid var(--border); }
 .footer-disclaimer { font-size: .78rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 1rem; word-break: keep-all; }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; font-size: .8rem; }

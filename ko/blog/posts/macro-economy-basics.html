@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
-  <link rel="stylesheet" href="/ko/blog/blog.css?v=10">
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=11">
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "경제 뉴스 해독 기본기: 금리·환율·유동성이 내 계좌에 닿는 순서", "description": "매일 쏟아지는 금리·환율·물가 뉴스를 파편이 아닌 하나의 연결 고리로 읽고, 내 ETF 포트폴리오 대응 기준을 세우는 법을 정리합니다.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "로드빌더"}, "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"}, "isPartOf": {"@type": "Blog", "name": "Toollab by RB", "url": "https://toollab.org/ko/blog"}, "mainEntityOfPage": "https://toollab.org/ko/blog/macro-economy-basics"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "금리가 내리면 무조건 주식 시장이 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "물가가 잡히면서 선제적으로 금리를 내리는 ‘보험성 인하’ 구간에서는 증시가 강세를 보이지만, 이미 경기 침체가 시작되어 뒤늦게 금리를 내리는 구간에서는 기업 실적 둔화로 단기 조정이 동반될 수 있습니다. 그래서 [거시경제 예측 대신 글로벌 우량 지수 ETF 장기 보유로 생존하는 투자 전략](/ko/blog/capitalism-survival-long-term-etf)처럼 분할 적립식으로 시장에 오래 머무르는 원칙이 중요합니다."}}, {"@type": "Question", "name": "해외 ETF 투자 시 환헤지(H) 상품은 언제 선택하나요?", "acceptedAnswer": {"@type": "Answer", "text": "원·달러 환율이 이례적으로 치솟은 고점 구간에서 단기(1~2년 내) 자금을 운용할 때는 환차손 방어를 위해 환헤지 상품이 유리할 수 있으나, 5년 이상 장기 연금 투자에서는 헤지 비용이 누적되므로 환노출형이 일반적입니다."}}]}]</script>
@@ -178,10 +178,10 @@
     <nav class="footer-col" aria-label="사이트 안내">
       <h5>사이트 안내</h5>
       <ul>
-        <li><a href="/ko/about">서비스 소개</a></li>
-        <li><a href="/ko/contact">공식 문의</a></li>
-        <li><a href="/ko/privacy">개인정보처리방침</a></li>
-        <li><a href="/ko/terms">이용약관</a></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="about">서비스 소개</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="contact">공식 문의</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="privacy">개인정보처리방침</button></li>
+        <li><button type="button" class="footer-link-btn" data-policy-tab="terms">이용약관</button></li>
       </ul>
     </nav>
   </div>
@@ -192,7 +192,8 @@
     </div>
   </div>
 </footer>
-  <script src="/ko/blog/blog.js?v=10"></script>
+  <script src="/ko/blog/blog.js?v=11"></script>
+  <script src="/js/ko-policy-modal.js?v=3" data-service-id="blog" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>

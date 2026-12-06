@@ -19,9 +19,9 @@
   const SERVICE_CONTENTS = {
     ko: {
       about: `
-        <h4>ToolLab 한국어 웹 유틸리티 허브 소개</h4>
-        <p><strong>ToolLab.org</strong>는 회원가입이나 서버 전송 대기시간 없이 브라우저 메모리에서 즉시 동작하는 <strong>서버비 $0 기반의 초경량 웹 유틸리티 툴킷</strong>입니다.</p>
-        <p>전국 5일장 검색기, ETF 실전 배당·절세 계산기, 고속도로 휴게소 뷰어, 모임·회비 N빵 정산기, 층간소음 측정기 등 한국 실생활과 재테크·업무에 꼭 필요한 도구들을 설치 없이 즉시 사용할 수 있도록 설계되었습니다.</p>
+        <h4>ToolLab 한국어 웹 유틸리티 허브 &amp; 블로그 아카이브 소개</h4>
+        <p><strong>Toollab by RB (ToolLab.org)</strong>는 회원가입이나 서버 전송 없이 브라우저에서 즉시 동작하는 <strong>서버비 $0 기반의 초경량 웹 유틸리티 툴킷</strong>이자, 거시경제·ETF 장기투자 원리와 1인 개발 생존 노트를 기록하는 <strong>Toollab by RB 아카이브(블로그)</strong>를 함께 운영합니다.</p>
+        <p>미국 배당 ETF 계산기, 전국 5일장 지도, 고속도로 휴게소 뷰어, 모임/회비 정산기, 층간소음 측정기 등 실생활·재테크 도구와 깊이 있는 에버그린 칼럼을 설치 없이 한곳에서 이용하실 수 있습니다.</p>
         <div class="tlkm-box">
           <strong>핵심 개발 원칙</strong>
           <ul>
@@ -382,6 +382,55 @@
           </ul>
         </div>
       `
+    },
+    blog: {
+      about: `
+        <h4>Toollab by RB (ToolLab.org) 블로그 &amp; 웹 툴킷 소개</h4>
+        <p><strong>Toollab by RB (ToolLab.org)</strong>는 <strong>거시경제·ETF 장기투자 원리</strong>와 <strong>서버비 $0 1인 개발 현실 생존 노트</strong>를 기록하는 에버그린 아카이브이자, 회원가입 없이 브라우저에서 즉시 실행되는 무료 실용 웹 유틸리티 허브입니다.</p>
+        <p>블로그 칼럼에서 다룬 복리·절세·유동성 개념과 1인 개발 설계 원칙을 미국 배당 ETF 계산기, 툴랩 금융계산기, 전국 5일장 지도, 모임/회비 정산기 등 실제 도구와 연결해 바로 검증하고 활용할 수 있도록 구성되어 있습니다.</p>
+        <div class="tlkm-box">
+          <strong>핵심 운영 원칙</strong>
+          <ul>
+            <li><strong>에버그린 아카이브:</strong> 일시적 유행보다 오래 남는 경제 원리와 실전 1인 개발 아키텍처 기록</li>
+            <li><strong>툴과 콘텐츠의 결합:</strong> 칼럼 속 수치를 브라우저 단독 연산 계산기·시뮬레이터로 즉시 확인</li>
+            <li><strong>Zero-Server-Cost &amp; Privacy:</strong> 회원 가입·로그인 없이 누구나 자유롭게 열람 및 도구 이용</li>
+          </ul>
+        </div>
+      `,
+      privacy: `
+        <h4>개인정보처리방침 (Zero Data Storage 정책)</h4>
+        <p><strong>Toollab by RB (ToolLab.org)</strong>는 이용자의 개인정보 보호를 최우선으로 하며, 블로그 열람 및 유틸리티 이용을 위한 회원가입이나 사용자 DB를 운영하지 않습니다.</p>
+        <div class="tlkm-box">
+          <strong>1. 개인정보 수집 및 서버 저장 없음</strong>
+          <ul>
+            <li>블로그 콘텐츠 열람과 연결된 웹 도구에서 입력하는 계산·시뮬레이션 데이터는 <strong>오직 사용자의 웹 브라우저 내부(Client-Side)</strong>에서만 처리되며 외부 서버로 전송·저장되지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="tlkm-box">
+          <strong>2. 방문 통계 및 광고 게재 쿠키 안내</strong>
+          <ul>
+            <li>서비스 품질 개선을 위해 개인을 식별하지 않는 익명화된 트래픽 통계(Cloudflare Web Analytics 등)가 활용될 수 있습니다.</li>
+            <li>무료 콘텐츠 및 도구 운영 유지를 위해 Google AdSense 등 제3자 광고 서비스가 게재될 수 있으며, 광고 사업자는 맞춤형 광고 제공을 위해 브라우저 쿠키를 사용할 수 있습니다. 이용자는 브라우저 설정을 통해 쿠키 저장을 거부할 수 있습니다.</li>
+          </ul>
+        </div>
+      `,
+      terms: `
+        <h4>이용약관 및 투자·데이터 면책 고지</h4>
+        <p>본 약관은 <strong>Toollab by RB (ToolLab.org)</strong>가 제공하는 블로그 아카이브 및 웹 유틸리티 서비스의 이용 조건과 책임 범위를 규정합니다.</p>
+        <div class="tlkm-box">
+          <strong>1. 정보 제공 목적 및 투자 면책 조항</strong>
+          <ul>
+            <li>본 블로그에 수록된 모든 금융·경제 칼럼과 연결된 시뮬레이터 계산 결과는 학습 및 정보 제공을 목적으로 하며, 특정 금융상품에 대한 매수·매도 권유가 아닙니다.</li>
+            <li>세법·보수·배당률·정책 기준은 시점에 따라 변동될 수 있으므로 최종 투자 및 재무 의사결정과 그에 따른 책임은 이용자 본인에게 있습니다.</li>
+          </ul>
+        </div>
+        <div class="tlkm-box">
+          <strong>2. 저작권 및 외부 링크</strong>
+          <ul>
+            <li>본 사이트에 게시된 원고, 인포그래픽 및 웹 도구 UI/로직에 대한 저작권은 Toollab by RB (ToolLab.org)에 있습니다.</li>
+          </ul>
+        </div>
+      `
     }
   };
 
@@ -429,6 +478,7 @@
     if (path.startsWith('/noise')) return 'noise';
     if (path.startsWith('/ko/keyword')) return 'keyword';
     if (path.startsWith('/calc-toolkit')) return 'calc-toolkit';
+    if (path.startsWith('/ko/blog')) return 'blog';
     return 'ko';
   }
 
