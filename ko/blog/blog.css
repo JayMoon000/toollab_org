@@ -197,17 +197,51 @@ button {
 .footer-inner {
   max-width: var(--container-blog);
   margin: 0 auto;
-  padding: 24px;
-  text-align: center;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  text-align: left;
 }
 
 .footer-notice {
   font-family: var(--font-body);
   font-weight: var(--body-weight);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: #64748B;
   word-break: keep-all;
+  margin: 0;
+}
+
+.footer-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #64748B;
+}
+
+.footer-links a {
+  color: #64748B;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--text-primary, #191F28);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-sep {
+  color: #94A3B8;
+  user-select: none;
 }
 
 /* ==========================================================================

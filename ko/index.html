@@ -169,16 +169,6 @@
         gap: 10px;
       }
     }
-    .site-footer .footer-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 24px 20px;
-      text-align: left;
-    }
-    .site-footer .footer-notice {
-      font-size: 0.75rem;
-      color: #64748B !important;
-    }
   </style>
 </head>
 <body data-ci-theme="utility" class="min-h-screen flex flex-col">
@@ -194,9 +184,8 @@
         <a href="/ko" class="is-active" aria-current="page">실용 툴</a>
         <a href="/etf">ETF 시뮬레이터</a>
         <a href="/calc-toolkit">금융계산기</a>
-        <a href="/arcade">아케이드</a>
+        <a href="/arcade">퍼즐게임</a>
         <a href="/ko/blog">블로그</a>
-        <a href="/" class="hub-nav-pill">English</a>
       </nav>
     </div>
   </header>
@@ -442,10 +431,19 @@
   </main>
 
   <footer class="site-footer" role="contentinfo">
-    <div class="footer-inner max-w-[1080px] mx-auto px-5 py-6 text-left">
-      <p class="footer-notice text-xs text-[#64748B]">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
-    </div>
-  </footer>
+  <div class="footer-inner">
+    <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
+    <nav class="footer-links" aria-label="서비스 안내 및 정책">
+      <a href="/ko/about.html">소개</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="/ko/contact.html">문의</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="/ko/privacy.html">개인정보처리방침</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="/ko/terms.html">이용약관</a>
+    </nav>
+  </div>
+</footer>
 
   <script>
     const TOOLS = [
