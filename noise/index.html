@@ -32,8 +32,8 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="/css/tokens.css?v=1" />
-  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
+  <link rel="stylesheet" href="/css/tokens.css?v=2" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=2" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -137,7 +137,7 @@
       </div>
 
       <!-- 우측: 주/야간 법정 기준 배지 -->
-      <div id="timeModeBadge" class="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 text-[11px] sm:text-xs text-slate-200 shrink-0">
+      <div id="timeModeBadge" class="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-1.5 rounded-full bg-slate-950 border border-slate-700/80 text-[11px] sm:text-xs text-slate-200 shrink-0">
         <span id="timeModeDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
         <span id="timeModeText" class="whitespace-nowrap font-medium">기준 계산 중...</span>
       </div>
@@ -153,16 +153,16 @@
 
     <!-- 3단계 진행 탭 (모바일 360px 말줄임 방지) -->
     <nav class="grid grid-cols-3 gap-1.5 sm:gap-2 mt-4" aria-label="진행 단계">
-      <div id="stepTab1" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 text-xs sm:text-sm font-semibold transition-colors">
-        <span id="stepNum1" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+      <div id="stepTab1" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-slate-950 border border-[#0E9F6E] text-emerald-400 text-xs sm:text-sm font-semibold transition-colors">
+        <span id="stepNum1" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
         <span class="whitespace-nowrap">환경 체크</span>
       </div>
-      <div id="stepTab2" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400 text-xs sm:text-sm font-medium transition-colors">
-        <span id="stepNum2" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-slate-800 text-slate-400 text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+      <div id="stepTab2" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-white border border-[#D1D5DB] text-slate-400 text-xs sm:text-sm font-medium transition-colors">
+        <span id="stepNum2" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-slate-800 border border-[#D1D5DB] text-slate-400 text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
         <span class="whitespace-nowrap">영점·측정</span>
       </div>
-      <div id="stepTab3" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400 text-xs sm:text-sm font-medium transition-colors">
-        <span id="stepNum3" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-slate-800 text-slate-400 text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
+      <div id="stepTab3" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-white border border-[#D1D5DB] text-slate-400 text-xs sm:text-sm font-medium transition-colors">
+        <span id="stepNum3" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-slate-800 border border-[#D1D5DB] text-slate-400 text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
         <span class="whitespace-nowrap">A4 리포트</span>
       </div>
     </nav>
@@ -199,7 +199,7 @@
           </select>
         </div>
 
-        <div id="micStatusBox" class="rounded-xl bg-slate-950/90 border border-slate-800 px-3.5 py-2.5">
+        <div id="micStatusBox" class="rounded-xl bg-white border border-[#D1D5DB] px-3.5 py-2.5">
           <div class="text-[11px] text-slate-400">현재 마이크 상태</div>
           <div id="micStatusText" class="text-xs sm:text-sm font-semibold text-emerald-400 mt-0.5">
             기본 내장 마이크 준비 완료
@@ -226,32 +226,32 @@
         </div>
 
         <div class="space-y-2.5">
-          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 hover:border-slate-700 cursor-pointer transition">
-            <input type="checkbox" class="env-check mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#D1D5DB] hover:border-[#0E9F6E] cursor-pointer transition">
+            <input type="checkbox" class="env-check mt-0.5 w-4 h-4 rounded accent-[#0E9F6E] shrink-0" />
             <div class="text-xs leading-relaxed">
               <div class="font-bold text-slate-100">1. 소음이 가장 잘 들리는 거실 또는 방의 정중앙 배치</div>
               <div class="text-slate-400 mt-0.5">벽면이나 천장에 스마트폰을 직접 밀착하면 반사음으로 왜곡되므로 공간 중앙에 둡니다.</div>
             </div>
           </label>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 hover:border-slate-700 cursor-pointer transition">
-            <input type="checkbox" class="env-check mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#D1D5DB] hover:border-[#0E9F6E] cursor-pointer transition">
+            <input type="checkbox" class="env-check mt-0.5 w-4 h-4 rounded accent-[#0E9F6E] shrink-0" />
             <div class="text-xs leading-relaxed">
               <div class="font-bold text-slate-100">2. 바닥에서 1.2m ~ 1.5m 높이 유지 및 수건 받침 사용</div>
               <div class="text-slate-400 mt-0.5">식탁이나 책상 위에 접은 수건을 깔고 올려두면 가구 공진(떨림)을 방지할 수 있습니다.</div>
             </div>
           </label>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 hover:border-slate-700 cursor-pointer transition">
-            <input type="checkbox" class="env-check mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#D1D5DB] hover:border-[#0E9F6E] cursor-pointer transition">
+            <input type="checkbox" class="env-check mt-0.5 w-4 h-4 rounded accent-[#0E9F6E] shrink-0" />
             <div class="text-xs leading-relaxed">
               <div class="font-bold text-slate-100">3. TV, 선풍기, 공기청정기, 창문 등 주변 생활 소음 차단</div>
               <div class="text-slate-400 mt-0.5">측정 공간 내부의 가전제품을 끄고 외부 차량 소음이 유입되지 않도록 창문을 닫아 주세요.</div>
             </div>
           </label>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 hover:border-slate-700 cursor-pointer transition">
-            <input type="checkbox" class="env-check mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#D1D5DB] hover:border-[#0E9F6E] cursor-pointer transition">
+            <input type="checkbox" class="env-check mt-0.5 w-4 h-4 rounded accent-[#0E9F6E] shrink-0" />
             <div class="text-xs leading-relaxed">
               <div class="font-bold text-slate-100">4. 블루투스 이어폰 해제 및 스마트폰 기본 내장 마이크 사용</div>
               <div class="text-slate-400 mt-0.5">이어폰 마이크는 감도 규격이 달라 측정값이 왜곡되므로 반드시 본체 마이크를 사용합니다.</div>
@@ -286,15 +286,15 @@
           </div>
         </div>
 
-        <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer">
-          <input id="recordAudioCheck" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#D1D5DB] cursor-pointer">
+          <input id="recordAudioCheck" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-[#0E9F6E] shrink-0" />
           <div class="text-xs leading-relaxed">
             <div class="font-semibold text-slate-100">증거용 현장음 파일 함께 저장하기 (선택 · 기본 OFF)</div>
             <div class="text-slate-400 mt-0.5">체크 시 측정 중 소리를 브라우저 메모리에 임시 녹음하여 종료 후 음성 파일로 내려받을 수 있습니다.</div>
           </div>
         </label>
 
-        <button id="btnStartMeasure" type="button" disabled class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-bold text-sm transition   disabled: cursor-pointer disabled:cursor-not-allowed">
+        <button id="btnStartMeasure" type="button" disabled class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-sm transition cursor-pointer disabled:cursor-not-allowed">
           체크리스트 4항목 확인 후 측정 시작
         </button>
       </div>
@@ -314,7 +314,7 @@
       </div>
 
       <!-- 메인 데시벨 게이지 카드 -->
-      <div class="rounded-2xl bg-slate-900/85 border border-slate-800 p-5 text-center space-y-4">
+      <div class="tl-result-card rounded-2xl bg-slate-900/85 border border-slate-800 p-5 text-center space-y-4">
         <div class="flex items-center justify-between text-xs text-slate-400">
           <span id="liveTimerLabel" class="font-mono font-semibold text-slate-200">00:00 / 05:00</span>
           <span id="liveRecBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-950 border border-rose-500/50 text-rose-300 font-semibold">
@@ -322,28 +322,28 @@
           </span>
         </div>
 
-        <div class="py-2">
+        <div class="py-3 rounded-xl bg-white border border-[#D1D5DB]">
           <div class="text-xs uppercase tracking-wider text-slate-400">현재 순간 소음도</div>
           <div class="mt-1 flex items-baseline justify-center gap-1.5">
             <span id="currentDbaDisplay" class="font-mono text-5xl sm:text-6xl font-extrabold text-emerald-400 tracking-tight">0.0</span>
             <span class="text-base sm:text-lg font-semibold text-slate-400">dBA</span>
           </div>
-          <div id="liveJudgeBadge" class="inline-block mt-2.5 px-3 py-1 rounded-full bg-slate-800 text-xs font-semibold text-slate-300">
+          <div id="liveJudgeBadge" class="inline-block mt-2.5 px-3 py-1 rounded-full bg-slate-800 border border-[#D1D5DB] text-xs font-semibold text-slate-300">
             영점 기준 수집 중...
           </div>
         </div>
 
         <!-- 3단 요약 지표 -->
-        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/90 text-center">
-          <div class="rounded-xl bg-slate-950/90 p-2.5 border border-slate-800/80">
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+          <div class="rounded-xl bg-white p-2.5 border border-[#D1D5DB]">
             <div class="text-[11px] text-slate-400">영점 배경소음</div>
             <div id="baseDbaDisplay" class="font-mono text-sm sm:text-base font-bold text-slate-200 mt-0.5">-- dBA</div>
           </div>
-          <div class="rounded-xl bg-slate-950/90 p-2.5 border border-slate-800/80">
+          <div class="rounded-xl bg-white p-2.5 border border-[#D1D5DB]">
             <div class="text-[11px] text-slate-400">평균 (Leq)</div>
             <div id="leqDbaDisplay" class="font-mono text-sm sm:text-base font-bold text-sky-300 mt-0.5">-- dBA</div>
           </div>
-          <div class="rounded-xl bg-slate-950/90 p-2.5 border border-slate-800/80">
+          <div class="rounded-xl bg-white p-2.5 border border-[#D1D5DB]">
             <div class="text-[11px] text-slate-400">최고 (Lmax)</div>
             <div id="lmaxDbaDisplay" class="font-mono text-sm sm:text-base font-bold text-amber-300 mt-0.5">-- dBA</div>
           </div>
@@ -353,9 +353,9 @@
         <div class="space-y-1.5 text-left">
           <div class="flex items-center justify-between text-[11px] text-slate-400">
             <span>실시간 소음 추이 (붉은 점선: 법정 최고소음 기준)</span>
-            <span id="limitLineLegend" class="font-mono text-rose-400">기준 52 dBA</span>
+            <span id="limitLineLegend" class="font-mono text-rose-400 font-semibold">기준 52 dBA</span>
           </div>
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2">
+          <div class="rounded-xl bg-white border border-[#D1D5DB] p-2">
             <canvas id="liveChartCanvas" width="600" height="170" class="w-full h-36 sm:h-44 block"></canvas>
           </div>
         </div>
@@ -385,7 +385,7 @@
           <p class="text-xs text-slate-200 leading-relaxed">
             현장 녹음 파일이 생성되었습니다. 저주파 충격음(발망치 등)은 스마트폰 스피커로 잘 들리지 않으므로 <strong>이어폰 또는 헤드폰 착용 후 청취</strong>를 권장합니다.
           </p>
-          <a id="btnDownloadAudio" href="#" download="층간소음_현장녹음.webm" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+          <a id="btnDownloadAudio" href="#" download="층간소음_현장녹음.webm" class="tl-btn-primary inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
@@ -414,7 +414,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-          <button id="btnPrintPdf" type="button" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+          <button id="btnPrintPdf" type="button" class="tl-btn-primary flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition cursor-pointer">
             A4 PDF 소명 리포트 인쇄 / PDF 저장
           </button>
           <button id="btnRestart" type="button" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition cursor-pointer">
@@ -691,11 +691,11 @@
         const tab = document.getElementById(`stepTab${n}`);
         const badge = document.getElementById(`stepNum${n}`);
         if (n === stepNum) {
-          tab.className = 'flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 text-xs sm:text-sm font-semibold transition-colors';
-          badge.className = 'w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-bold flex items-center justify-center shrink-0';
+          tab.className = 'flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-slate-950 border border-[#0E9F6E] text-emerald-400 text-xs sm:text-sm font-semibold transition-colors';
+          badge.className = 'w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0';
         } else {
-          tab.className = 'flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400 text-xs sm:text-sm font-medium transition-colors';
-          badge.className = 'w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-slate-800 text-slate-400 text-[11px] font-bold flex items-center justify-center shrink-0';
+          tab.className = 'flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-white border border-[#D1D5DB] text-slate-400 text-xs sm:text-sm font-medium transition-colors';
+          badge.className = 'w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-slate-800 border border-[#D1D5DB] text-slate-400 text-[11px] font-bold flex items-center justify-center shrink-0';
         }
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -789,8 +789,8 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // 배경
-      ctx.fillStyle = isPrintMode ? '#ffffff' : '#020617';
+      // 배경 (Master CI 순백 라이트 차트)
+      ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, w, h);
 
       const padLeft = 36;
@@ -814,21 +814,21 @@
 
       [30, 40, 50, 60, 70, 80].forEach((tick) => {
         const y = dbToY(tick);
-        ctx.strokeStyle = isPrintMode ? '#e2e8f0' : '#1e293b';
+        ctx.strokeStyle = '#E5E7EB';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(padLeft, y);
         ctx.lineTo(w - padRight, y);
         ctx.stroke();
 
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = '#6B7280';
         ctx.fillText(`${tick}`, padLeft - 6, y);
       });
 
       // 법정 기준선 (붉은 점선)
       const limitY = dbToY(limitLine);
       ctx.save();
-      ctx.strokeStyle = '#ef4444';
+      ctx.strokeStyle = '#DC2626';
       ctx.lineWidth = 1.5;
       ctx.setLineDash([5, 4]);
       ctx.beginPath();
@@ -839,8 +839,8 @@
 
       // 데이터 꺾은선
       if (history.length > 1) {
-        ctx.strokeStyle = isPrintMode ? '#0f172a' : '#10b981';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = isPrintMode ? '#191F28' : '#0E9F6E';
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
 
         history.forEach((pt, idx) => {
@@ -856,9 +856,9 @@
           if (pt.dba > limitLine) {
             const x = padLeft + (idx / Math.max(1, history.length - 1)) * plotW;
             const y = dbToY(pt.dba);
-            ctx.fillStyle = '#ef4444';
+            ctx.fillStyle = '#DC2626';
             ctx.beginPath();
-            ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+            ctx.arc(x, y, 2.8, 0, Math.PI * 2);
             ctx.fill();
           }
         });

@@ -3,21 +3,51 @@
 
 /* ToolLab Master CI Finance Theme Overrides */
 :root{
-  --color-indigo-50:#F9FAFB;--color-indigo-100:#F9FAFB;--color-indigo-200:#E5E7EB;--color-indigo-300:#D1D5DB;
-  --color-indigo-400:#00C853;--color-indigo-500:#00C853;--color-indigo-600:#008236;--color-indigo-700:#008236;
-  --color-indigo-800:#008236;--color-indigo-900:#191F28;--color-indigo-950:#191F28;
-  --color-blue-50:#F9FAFB;--color-blue-100:#F9FAFB;--color-blue-500:#00C853;--color-blue-600:#008236;--color-blue-700:#008236;
-  --color-emerald-50:#F9FAFB;--color-emerald-100:#F9FAFB;--color-emerald-200:#E5E7EB;--color-emerald-300:#D1D5DB;
-  --color-emerald-400:#00C853;--color-emerald-500:#00C853;--color-emerald-600:#008236;--color-emerald-700:#008236;
-  --color-emerald-800:#008236;--color-emerald-900:#191F28;--color-emerald-950:#191F28;
-  --color-rose-50:#FEF2F2;--color-rose-100:#FEF2F2;--color-rose-200:#E5E7EB;--color-rose-300:#DC2626;
+  --color-indigo-50:#F9FAFB;--color-indigo-100:#F3F4F6;--color-indigo-200:#D1D5DB;--color-indigo-300:#008236;
+  --color-indigo-400:#00C853;--color-indigo-500:#008236;--color-indigo-600:#008236;--color-indigo-700:#006B2C;
+  --color-indigo-800:#006B2C;--color-indigo-900:#191F28;--color-indigo-950:#191F28;
+  --color-blue-50:#F9FAFB;--color-blue-100:#F3F4F6;--color-blue-500:#008236;--color-blue-600:#008236;--color-blue-700:#006B2C;
+  --color-emerald-50:#F9FAFB;--color-emerald-100:#ECFDF5;--color-emerald-200:#D1D5DB;--color-emerald-300:#008236;
+  --color-emerald-400:#00C853;--color-emerald-500:#008236;--color-emerald-600:#008236;--color-emerald-700:#006B2C;
+  --color-emerald-800:#006B2C;--color-emerald-900:#191F28;--color-emerald-950:#191F28;
+  --color-rose-50:#FEF2F2;--color-rose-100:#FEF2F2;--color-rose-200:#FCA5A5;--color-rose-300:#DC2626;
   --color-rose-500:#DC2626;--color-rose-600:#DC2626;--color-rose-700:#DC2626;
-  --color-slate-50:#FFFFFF;--color-slate-100:#F9FAFB;--color-slate-200:#E5E7EB;--color-slate-300:#D1D5DB;
+  --color-slate-50:#F9FAFB;--color-slate-100:#F3F4F6;--color-slate-200:#D1D5DB;--color-slate-300:#CBD5E1;
   --color-slate-500:#6B7280;--color-slate-600:#6B7280;--color-slate-700:#191F28;--color-slate-800:#191F28;--color-slate-900:#191F28;
 }
-body[data-ci-theme="finance"] .bg-slate-50{background-color:var(--bg-base,#FFFFFF) !important;}
-body[data-ci-theme="finance"] .bg-indigo-600,
-body[data-ci-theme="finance"] .bg-emerald-600{background-color:var(--fin-gain-text,#008236) !important;color:#FFFFFF !important;}
+/* Pure white outer page canvas; surface panels & chart boxes pop in #F9FAFB + #D1D5DB border */
+body[data-ci-theme="finance"] #root > .min-h-screen.bg-slate-50{background-color:var(--bg-base,#FFFFFF) !important;}
+body[data-ci-theme="finance"] #root header{background-color:#FFFFFF !important;border-bottom-color:#D1D5DB !important;}
+body[data-ci-theme="finance"] #root main section.bg-white.rounded-2xl,
+body[data-ci-theme="finance"] #root main div.no-print.bg-white.rounded-2xl,
+body[data-ci-theme="finance"] #root main div.print\:hidden.bg-white.rounded-2xl,
+body[data-ci-theme="finance"] #root .print-receipt-container > div.bg-white{
+  background-color:#F9FAFB !important;
+  border:1px solid #D1D5DB !important;
+}
+body[data-ci-theme="finance"] #root main section.bg-white.rounded-2xl .bg-slate-50,
+body[data-ci-theme="finance"] #root main section.bg-white.rounded-2xl .bg-slate-50\/50,
+body[data-ci-theme="finance"] #root main section.bg-white.rounded-2xl .bg-slate-50\/40,
+body[data-ci-theme="finance"] #root main section.bg-white.rounded-2xl .bg-slate-50\/60,
+body[data-ci-theme="finance"] #root .print-receipt-container .bg-slate-50,
+body[data-ci-theme="finance"] #root .print-receipt-container .bg-slate-50\/40,
+body[data-ci-theme="finance"] #root .print-receipt-container .bg-slate-50\/60{
+  background-color:#FFFFFF !important;
+  border-color:#D1D5DB !important;
+}
+body[data-ci-theme="finance"] #root main .border-slate-200,
+body[data-ci-theme="finance"] #root main .border-slate-200\/80,
+body[data-ci-theme="finance"] #root main .border-slate-100{
+  border-color:#D1D5DB !important;
+}
+body[data-ci-theme="finance"] #root main [role="button"].border-indigo-600{
+  border-color:#008236 !important;
+  background-color:#FFFFFF !important;
+}
+body[data-ci-theme="finance"] #root .bg-indigo-600,
+body[data-ci-theme="finance"] #root .bg-emerald-600{background-color:var(--fin-gain-text,#008236) !important;border-color:var(--fin-gain-text,#008236) !important;color:#FFFFFF !important;}
+body[data-ci-theme="finance"] #root button.bg-slate-900,
+body[data-ci-theme="finance"] #root .bg-slate-900.text-white{background-color:#191F28 !important;border-color:#191F28 !important;color:#FFFFFF !important;}
 body[data-ci-theme="finance"] .text-indigo-600,
 body[data-ci-theme="finance"] .text-emerald-600,
 body[data-ci-theme="finance"] .text-emerald-700,

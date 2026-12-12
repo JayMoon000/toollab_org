@@ -26,8 +26,8 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="/css/tokens.css?v=1" />
-  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
+  <link rel="stylesheet" href="/css/tokens.css?v=2" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=2" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -84,7 +84,7 @@
       </div>
 
       <!-- Compression Options Control Bar -->
-      <div class="p-4 bg-slate-950/70 border border-slate-800 rounded-xl space-y-4 mb-5">
+      <div class="tl-panel p-4 bg-slate-950/70 border border-slate-800 rounded-xl space-y-4 mb-5">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           
           <!-- Quality Slider -->
@@ -94,7 +94,7 @@
               <span id="qualityVal" class="text-blue-400 font-mono">80%</span>
             </div>
             <input type="range" id="qualityRange" min="10" max="100" value="80" step="5"
-              class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500" />
+              class="w-full cursor-pointer" />
             <span id="qualityGuideTextEn" class="text-[10px] text-slate-500 block mt-1">Recommended 80%: Strips 50–70% size with no visible loss</span>
           </div>
 
@@ -140,7 +140,7 @@
           <span id="batchCount" class="font-bold text-slate-200">0 files processed</span>
           <span id="batchSavings" class="text-emerald-400 font-mono ml-2">Total saved: 0 B (0%)</span>
         </div>
-        <button id="downloadAllBtn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors">
+        <button id="downloadAllBtn" class="tl-btn-primary px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors cursor-pointer">
           Download All
         </button>
       </div>
@@ -425,7 +425,7 @@
             </div>
           </div>
         </div>
-        <a href="${item.blobUrl}" download="${item.downloadName}" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-blue-400 font-bold flex-shrink-0 transition border border-slate-700 cursor-pointer">
+        <a href="${item.blobUrl}" download="${item.downloadName}" class="tl-btn-dark px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-bold flex-shrink-0 transition cursor-pointer">
           Download
         </a>
       `;
