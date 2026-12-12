@@ -187,7 +187,7 @@
       background: var(--bg-subtle);
     }
     .hub-card--orange:hover {
-      border-color: var(--accent-orange);
+      border-color: var(--theme-utility-main, #DB2777);
     }
     .hub-badge {
       display: inline-flex;
@@ -201,7 +201,7 @@
       font-size: 0.75rem;
     }
     .hub-badge--orange {
-      color: var(--accent-orange-text);
+      color: var(--theme-utility-dark, #BE185D);
     }
   </style>
 </head>
@@ -509,7 +509,7 @@
           card.href = tool.path;
           const isOrange = tool.category === "media" || tool.category === "games";
           const badgeClass = isOrange ? "hub-badge hub-badge--orange" : "hub-badge";
-          const arrowColor = isOrange ? "text-[#C2410C]" : "text-[#047857]";
+          const arrowColor = isOrange ? "text-[#BE185D]" : "text-[#047857]";
 
           card.className = `hub-card group ${isOrange ? "hub-card--orange" : ""}`;
           card.innerHTML = `

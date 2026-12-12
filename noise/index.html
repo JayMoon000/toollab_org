@@ -116,13 +116,13 @@
 </head>
 <body data-ci-theme="utility" class="min-h-screen flex flex-col antialiased">
 
-  <!-- 상단 헤더 (360px 모바일 대응 반응형 · Utility 테마 틴트 #FFF7ED) -->
+  <!-- 상단 헤더 (360px 모바일 대응 반응형 · Utility 테마 틴트 #FDF2F8) -->
   <header class="w-full max-w-2xl mx-auto pt-4 pb-3 px-4 no-print">
-    <div class="tl-hero-tint bg-[#FFF7ED] border border-[#FED7AA] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+    <div class="tl-hero-tint bg-[#FDF2F8] border border-[#FBCFE8] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
       <!-- 좌측: 아이콘 + 타이틀 -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-white border border-[#FED7AA] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 text-[#EA580C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="w-10 h-10 rounded-xl bg-white border border-[#FBCFE8] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-[#DB2777]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
           </svg>
         </div>
@@ -137,8 +137,8 @@
       </div>
 
       <!-- 우측: 주/야간 법정 기준 배지 -->
-      <div id="timeModeBadge" class="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-1.5 rounded-full bg-white border border-[#FED7AA] text-[11px] sm:text-xs text-[#C2410C] shrink-0">
-        <span id="timeModeDot" class="w-2 h-2 rounded-full bg-[#EA580C] animate-pulse shrink-0"></span>
+      <div id="timeModeBadge" class="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-1.5 rounded-full bg-white border border-[#FBCFE8] text-[11px] sm:text-xs text-[#BE185D] shrink-0">
+        <span id="timeModeDot" class="w-2 h-2 rounded-full bg-[#DB2777] animate-pulse shrink-0"></span>
         <span id="timeModeText" class="whitespace-nowrap font-medium">기준 계산 중...</span>
       </div>
     </div>
@@ -147,14 +147,14 @@
     <div class="mt-3 rounded-xl bg-white border border-[#CBD5E1] px-3.5 py-2.5 text-[11px] sm:text-xs text-[#64748B] leading-relaxed">
       <p>
         본 도구는 비개발자 AI 코딩 학습용 샘플로 제작된 참고용 측정기이며, 공인 소음계를 대체하지 않습니다.<br class="hidden sm:inline" />
-        제작 과정 및 전체 코드 가이드는 <a href="https://cafe.naver.com/f-e/cafes/31814740/menus/15" target="_blank" rel="noopener noreferrer" class="text-[#C2410C] hover:underline font-semibold transition-colors">네이버 카페 '로드빌더 툴랩'</a>에서 확인하실 수 있습니다.
+        제작 과정 및 전체 코드 가이드는 <a href="https://cafe.naver.com/f-e/cafes/31814740/menus/15" target="_blank" rel="noopener noreferrer" class="text-[#BE185D] hover:underline font-semibold transition-colors">네이버 카페 '로드빌더 툴랩'</a>에서 확인하실 수 있습니다.
       </p>
     </div>
 
     <!-- 3단계 진행 탭 (모바일 360px 말줄임 방지) -->
     <nav class="grid grid-cols-3 gap-1.5 sm:gap-2 mt-4" aria-label="진행 단계">
-      <div id="stepTab1" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-[#FFF7ED] border border-[#EA580C] text-[#C2410C] text-xs sm:text-sm font-semibold transition-colors">
-        <span id="stepNum1" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#EA580C] text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+      <div id="stepTab1" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-[#FDF2F8] border border-[#DB2777] text-[#BE185D] text-xs sm:text-sm font-semibold transition-colors">
+        <span id="stepNum1" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#DB2777] text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
         <span class="whitespace-nowrap">환경 체크</span>
       </div>
       <div id="stepTab2" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-white border border-[#CBD5E1] text-[#64748B] text-xs sm:text-sm font-medium transition-colors">

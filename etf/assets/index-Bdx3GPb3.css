@@ -45,13 +45,22 @@ body[data-ci-theme="finance"] #root main [role="button"].border-indigo-600{
   background-color:#FFFFFF !important;
 }
 body[data-ci-theme="finance"] #root .bg-indigo-600,
-body[data-ci-theme="finance"] #root .bg-emerald-600{background-color:var(--fin-gain-text,#008236) !important;border-color:var(--fin-gain-text,#008236) !important;color:#FFFFFF !important;}
-body[data-ci-theme="finance"] #root button.bg-slate-900,
-body[data-ci-theme="finance"] #root .bg-slate-900.text-white{background-color:#191F28 !important;border-color:#191F28 !important;color:#FFFFFF !important;}
+body[data-ci-theme="finance"] #root .bg-emerald-600{background-color:#059669 !important;border-color:#059669 !important;color:#FFFFFF !important;}
+body[data-ci-theme="finance"] #root .hover\:bg-emerald-700:hover,
+body[data-ci-theme="finance"] #root .hover\:bg-indigo-700:hover{background-color:#047857 !important;border-color:#047857 !important;color:#FFFFFF !important;}
+body[data-ci-theme="finance"] #root .tl-etf-summary-box{background-color:#ECFDF5 !important;border:1.5px solid #059669 !important;color:#191F28 !important;}
+body[data-ci-theme="finance"] #root .tl-etf-label{color:#374151 !important;}
+body[data-ci-theme="finance"] #root .tl-etf-amount{color:#047857 !important;}
+body[data-ci-theme="finance"] #root .tl-etf-amount-ink{color:#191F28 !important;}
+body[data-ci-theme="finance"] #root .tl-etf-icon-badge{background-color:#ECFDF5 !important;border:1.5px solid #059669 !important;color:#047857 !important;}
+body[data-ci-theme="finance"] #root .tl-etf-toast{background-color:#ECFDF5 !important;border:1.5px solid #059669 !important;color:#191F28 !important;}
+body[data-ci-theme="finance"] #root .tl-modal-backdrop{background-color:rgba(25,31,40,0.45) !important;}
+body[data-ci-theme="finance"] #root .border-emerald-600{border-color:#059669 !important;}
+body[data-ci-theme="finance"] #root .border-t-emerald-600{border-top-color:#059669 !important;}
 body[data-ci-theme="finance"] .text-indigo-600,
 body[data-ci-theme="finance"] .text-emerald-600,
 body[data-ci-theme="finance"] .text-emerald-700,
-body[data-ci-theme="finance"] .text-blue-600{color:var(--fin-gain-text,#008236) !important;}
+body[data-ci-theme="finance"] .text-blue-600{color:#047857 !important;}
 body[data-ci-theme="finance"] .text-rose-500,
 body[data-ci-theme="finance"] .text-rose-600,
 body[data-ci-theme="finance"] .text-rose-700{color:var(--fin-risk,#DC2626) !important;}

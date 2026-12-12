@@ -142,7 +142,7 @@
       background: var(--bg-subtle);
     }
     .hub-card--orange:hover {
-      border-color: var(--accent-orange);
+      border-color: var(--theme-utility-main, #DB2777);
     }
     .hub-badge {
       display: inline-flex;
@@ -157,7 +157,7 @@
       font-size: 0.75rem;
     }
     .hub-badge--orange {
-      color: var(--accent-orange-text);
+      color: var(--theme-utility-dark, #BE185D);
     }
     .hub-badge--neutral {
       color: var(--text-secondary);
@@ -307,7 +307,7 @@
           <div class="mt-4 pt-3 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
             <span class="text-[11px] font-mono text-[#6B7280] truncate">v1.0.0 · 단독 실행 파일</span>
             <a href="https://github.com/JayMoon000/toollab_org/releases/download/v0.1.0/easy-folder-organizer.exe"
-               class="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-white bg-[#F06418] hover:bg-[#C2410C] rounded transition-colors shrink-0"
+               class="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-white bg-[#DB2777] hover:bg-[#BE185D] rounded transition-colors shrink-0"
                download>
               <span>다운로드 (.exe)</span>
               <span>↓</span>
@@ -636,7 +636,7 @@
 
           const isOrange = tool.isArcade || tool.category === "media" || tool.category === "games";
           const badgeClass = isOrange ? "hub-badge hub-badge--orange" : "hub-badge";
-          const arrowColor = isOrange ? "text-[#C2410C]" : "text-[#047857]";
+          const arrowColor = isOrange ? "text-[#BE185D]" : "text-[#047857]";
           const subBadgeHtml = tool.subBadge
             ? `<span class="hub-badge hub-badge--orange">${tool.subBadge}</span>`
             : "";

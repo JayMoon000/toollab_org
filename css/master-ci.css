@@ -12,17 +12,20 @@
  *     Typography: Wanted Sans (headings/UI, 400, 0em) + Pretendard (body, 400)
  * - 3-Theme Color System:
  *     body[data-ci-theme="finance"] -> Main #059669 / Text #047857 / Tint #ECFDF5
- *     body[data-ci-theme="utility"] -> Main #EA580C / Text #C2410C / Tint #FFF7ED
+ *     body[data-ci-theme="utility"] -> Main #DB2777 / Text #BE185D / Tint #FDF2F8
  *     body[data-ci-theme="studio"]  -> Main #2563EB / Text #1D4ED8 / Tint #EFF6FF
  * ========================================================================== */
 
 :root {
   --ci-accent: var(--theme-finance-main, #059669);
+  --ci-accent-hover: var(--theme-finance-dark, #047857);
   --ci-accent-text: var(--theme-finance-dark, #047857);
-  --ci-accent-tint: var(--theme-finance-tint, #ECFDF5);
-  --ci-accent-tint-border: var(--theme-finance-border, #A7F3D0);
-  --ci-accent-alt: var(--theme-utility-main, #EA580C);
-  --ci-accent-alt-text: var(--theme-utility-dark, #C2410C);
+  --ci-tint: var(--theme-finance-tint, #ECFDF5);
+  --ci-tint-border: var(--theme-finance-border, #A7F3D0);
+  --ci-accent-tint: var(--ci-tint, #ECFDF5);
+  --ci-accent-tint-border: var(--ci-tint-border, #A7F3D0);
+  --ci-accent-alt: var(--theme-utility-main, #DB2777);
+  --ci-accent-alt-text: var(--theme-utility-dark, #BE185D);
   --ci-risk: var(--fin-risk, #DC2626);
   --ci-control-accent: #059669;
   --ci-control-accent-hover: #047857;
@@ -42,9 +45,12 @@
 /* 1) Finance Theme (ETF, 금융계산기) */
 body[data-ci-theme="finance"] {
   --ci-accent: var(--theme-finance-main, #059669);
+  --ci-accent-hover: var(--theme-finance-dark, #047857);
   --ci-accent-text: var(--theme-finance-dark, #047857);
-  --ci-accent-tint: var(--theme-finance-tint, #ECFDF5);
-  --ci-accent-tint-border: var(--theme-finance-border, #A7F3D0);
+  --ci-tint: var(--theme-finance-tint, #ECFDF5);
+  --ci-tint-border: var(--theme-finance-border, #A7F3D0);
+  --ci-accent-tint: var(--ci-tint, #ECFDF5);
+  --ci-accent-tint-border: var(--ci-tint-border, #A7F3D0);
   --ci-accent-alt: var(--fin-risk, #DC2626);
   --ci-accent-alt-text: var(--fin-risk, #DC2626);
   --ci-risk: var(--fin-risk, #DC2626);
@@ -56,25 +62,31 @@ body[data-ci-theme="finance"] {
 
 /* 2) Utility Theme (5일장, 휴게소, N빵 정산기, 층간소음) */
 body[data-ci-theme="utility"] {
-  --ci-accent: var(--theme-utility-main, #EA580C);
-  --ci-accent-text: var(--theme-utility-dark, #C2410C);
-  --ci-accent-tint: var(--theme-utility-tint, #FFF7ED);
-  --ci-accent-tint-border: var(--theme-utility-border, #FED7AA);
-  --ci-accent-alt: var(--theme-utility-main, #EA580C);
-  --ci-accent-alt-text: var(--theme-utility-dark, #C2410C);
+  --ci-accent: var(--theme-utility-main, #DB2777);
+  --ci-accent-hover: var(--theme-utility-dark, #BE185D);
+  --ci-accent-text: var(--theme-utility-dark, #BE185D);
+  --ci-tint: var(--theme-utility-tint, #FDF2F8);
+  --ci-tint-border: var(--theme-utility-border, #FBCFE8);
+  --ci-accent-tint: var(--ci-tint, #FDF2F8);
+  --ci-accent-tint-border: var(--ci-tint-border, #FBCFE8);
+  --ci-accent-alt: var(--theme-utility-main, #DB2777);
+  --ci-accent-alt-text: var(--theme-utility-dark, #BE185D);
   --ci-risk: var(--fin-risk, #DC2626);
-  --ci-control-accent: #EA580C;
-  --ci-control-accent-hover: #C2410C;
-  --ci-cta-bg: #EA580C;
-  --ci-cta-hover: #C2410C;
+  --ci-control-accent: #DB2777;
+  --ci-control-accent-hover: #BE185D;
+  --ci-cta-bg: #DB2777;
+  --ci-cta-hover: #BE185D;
 }
 
 /* 3) Studio Theme (키워드 스튜디오, 이미지 압축·리사이저, 변환·개발 툴) */
 body[data-ci-theme="studio"] {
   --ci-accent: var(--theme-studio-main, #2563EB);
+  --ci-accent-hover: var(--theme-studio-dark, #1D4ED8);
   --ci-accent-text: var(--theme-studio-dark, #1D4ED8);
-  --ci-accent-tint: var(--theme-studio-tint, #EFF6FF);
-  --ci-accent-tint-border: var(--theme-studio-border, #BFDBFE);
+  --ci-tint: var(--theme-studio-tint, #EFF6FF);
+  --ci-tint-border: var(--theme-studio-border, #BFDBFE);
+  --ci-accent-tint: var(--ci-tint, #EFF6FF);
+  --ci-accent-tint-border: var(--ci-tint-border, #BFDBFE);
   --ci-accent-alt: var(--theme-studio-main, #2563EB);
   --ci-accent-alt-text: var(--theme-studio-dark, #1D4ED8);
   --ci-risk: var(--fin-risk, #DC2626);
@@ -382,8 +394,8 @@ body[data-ci-theme="finance"] .tl-light-box [class*="text-green"] {
 }
 
 body[data-ci-theme="utility"] .tl-light-box {
-  background-color: #FFF7ED !important;
-  border: 1px solid #FED7AA !important;
+  background-color: #FDF2F8 !important;
+  border: 1px solid #FBCFE8 !important;
 }
 
 body[data-ci-theme="studio"] .tl-light-box {
@@ -392,9 +404,9 @@ body[data-ci-theme="studio"] .tl-light-box {
 }
 
 .tl-cycle-badge {
-  background-color: #FFF7ED !important;
-  color: #C2410C !important;
-  border: 1px solid #FED7AA !important;
+  background-color: #FDF2F8 !important;
+  color: #BE185D !important;
+  border: 1px solid #FBCFE8 !important;
 }
 
 /* ───────── Shared Collapsible Guide Accordion (UX + SEO) ───────── */
@@ -770,7 +782,7 @@ body[data-ci-theme="finance"] .text-amber-400 {
   color: var(--fin-risk, #DC2626) !important;
 }
 
-/* ── Utility Theme Accent Enforcement (#EA580C / #C2410C / #FFF7ED) ── */
+/* ── Utility Theme Accent Enforcement (#DB2777 / #BE185D / #FDF2F8) ── */
 body[data-ci-theme="utility"] .bg-indigo-600:not(:disabled),
 body[data-ci-theme="utility"] .bg-indigo-500:not(:disabled),
 body[data-ci-theme="utility"] .bg-blue-600:not(:disabled),
@@ -782,10 +794,12 @@ body[data-ci-theme="utility"] .bg-purple-600:not(:disabled),
 body[data-ci-theme="utility"] .bg-amber-600:not(:disabled),
 body[data-ci-theme="utility"] .bg-orange-600:not(:disabled),
 body[data-ci-theme="utility"] .bg-orange-500:not(:disabled),
+body[data-ci-theme="utility"] .bg-pink-600:not(:disabled),
+body[data-ci-theme="utility"] .bg-pink-500:not(:disabled),
 body[data-ci-theme="utility"] .bg-emerald-600:not(:disabled):not(.tl-brand-naver),
 body[data-ci-theme="utility"] .bg-emerald-500:not(:disabled):not(.tl-brand-naver) {
-  background-color: #EA580C !important;
-  border-color: #EA580C !important;
+  background-color: #DB2777 !important;
+  border-color: #DB2777 !important;
   color: #FFFFFF !important;
 }
 
@@ -795,12 +809,15 @@ body[data-ci-theme="utility"] button.bg-sky-600:hover:not(:disabled),
 body[data-ci-theme="utility"] button.bg-sky-500:hover:not(:disabled),
 body[data-ci-theme="utility"] button.bg-orange-600:hover:not(:disabled),
 body[data-ci-theme="utility"] button.bg-orange-500:hover:not(:disabled),
+body[data-ci-theme="utility"] button.bg-pink-600:hover:not(:disabled),
+body[data-ci-theme="utility"] button.bg-pink-500:hover:not(:disabled),
 body[data-ci-theme="utility"] button.bg-emerald-600:hover:not(:disabled):not(.tl-brand-naver),
 body[data-ci-theme="utility"] button.bg-emerald-500:hover:not(:disabled):not(.tl-brand-naver),
 body[data-ci-theme="utility"] a.bg-orange-600:hover,
+body[data-ci-theme="utility"] a.bg-pink-600:hover,
 body[data-ci-theme="utility"] a.bg-emerald-600:hover:not(.tl-brand-naver) {
-  background-color: #C2410C !important;
-  border-color: #C2410C !important;
+  background-color: #BE185D !important;
+  border-color: #BE185D !important;
   color: #FFFFFF !important;
 }
 
@@ -825,10 +842,12 @@ body[data-ci-theme="utility"] .text-amber-300,
 body[data-ci-theme="utility"] .text-orange-400,
 body[data-ci-theme="utility"] .text-orange-500,
 body[data-ci-theme="utility"] .text-orange-600,
+body[data-ci-theme="utility"] .text-pink-500,
+body[data-ci-theme="utility"] .text-pink-600,
 body[data-ci-theme="utility"] .text-violet-400,
 body[data-ci-theme="utility"] .text-violet-300,
 body[data-ci-theme="utility"] .text-purple-400 {
-  color: #C2410C !important;
+  color: #BE185D !important;
 }
 
 body[data-ci-theme="utility"] .text-amber-100\/80,
@@ -982,7 +1001,7 @@ body[data-ci-theme] a[download].bg-slate-800:hover {
   color: #FFFFFF !important;
 }
 
-/* Rest-area active tabs / chips -> Utility Theme Orange */
+/* Rest-area active tabs / chips -> Utility Theme Vivid Magenta */
 body[data-ci-theme="utility"] .route-tab.is-active,
 body[data-ci-theme="utility"] .route-tab.is-active *,
 body[data-ci-theme="utility"] .persona-chip.is-active,
@@ -996,8 +1015,8 @@ body[data-ci-theme="utility"] .legal-tab-btn.is-active {
 body[data-ci-theme="utility"] .route-tab.is-active,
 body[data-ci-theme="utility"] .persona-chip.is-active,
 body[data-ci-theme="utility"] .gps-btn.is-active {
-  background: #EA580C !important;
-  border-color: #EA580C !important;
+  background: #DB2777 !important;
+  border-color: #DB2777 !important;
 }
 
 @media print {
@@ -1109,8 +1128,214 @@ body[data-ci-theme] .tl-hero-tint,
 body[data-ci-theme] main > div[class*="rounded-3xl"] > div:first-child[class*="border-b"],
 body[data-ci-theme] main > div[class*="rounded-2xl"] > div:first-child[class*="border-b"],
 body[data-ci-theme] > div[class*="max-w-"] > div[class*="rounded-2xl"] > div:first-child[class*="border-b"] {
-  background-color: var(--ci-accent-tint, #ECFDF5) !important;
-  border: 1px solid var(--ci-accent-tint-border, #A7F3D0) !important;
+  background-color: var(--ci-tint, var(--ci-accent-tint, #ECFDF5)) !important;
+  border: 1px solid var(--ci-tint-border, var(--ci-accent-tint-border, #A7F3D0)) !important;
   color: #191F28 !important;
+}
+
+/* ==========================================================================
+ * Single-Spec Unified PWA Install Button (!important Lock)
+ * ========================================================================== */
+html body button.tl-pwa-install-btn,
+html body button.pwa-install-btn,
+html body [data-pwa-install-btn],
+html body[data-ci-theme] button.tl-pwa-install-btn,
+html body[data-ci-theme] button.pwa-install-btn,
+html body[data-ci-theme] [data-pwa-install-btn],
+html body #root header button.tl-pwa-install-btn,
+html body #root header button.pwa-install-btn,
+html body #root header [data-pwa-install-btn] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 9999px !important;
+  color: #191F28 !important;
+  font-family: 'Wanted Sans Variable', 'Wanted Sans', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0em !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+  min-width: auto !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+html body button.tl-pwa-install-btn:hover,
+html body button.pwa-install-btn:hover,
+html body [data-pwa-install-btn]:hover,
+html body[data-ci-theme] button.tl-pwa-install-btn:hover,
+html body[data-ci-theme] button.pwa-install-btn:hover,
+html body[data-ci-theme] [data-pwa-install-btn]:hover,
+html body #root header button.tl-pwa-install-btn:hover,
+html body #root header button.pwa-install-btn:hover,
+html body #root header [data-pwa-install-btn]:hover {
+  background: #F8FAFC !important;
+  background-color: #F8FAFC !important;
+  border-color: #94A3B8 !important;
+  color: #191F28 !important;
+}
+
+html body button.tl-pwa-install-btn[hidden],
+html body button.pwa-install-btn[hidden],
+html body [data-pwa-install-btn][hidden] {
+  display: none !important;
+}
+
+html body .tl-pwa-install-btn span,
+html body .pwa-install-btn span,
+html body [data-pwa-install-btn] span {
+  color: #191F28 !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0em !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+html body .tl-pwa-install-btn__icon,
+html body .tl-pwa-install-btn svg,
+html body .pwa-install-btn svg,
+html body [data-pwa-install-btn] svg {
+  width: 14px !important;
+  height: 14px !important;
+  color: #191F28 !important;
+  stroke: #191F28 !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+}
+
+/* ==========================================================================
+ * Single-Spec Unified Bottom Engagement Bar (!important Lock)
+ * ========================================================================== */
+html body tool-engagement-bar,
+html body[data-ci-theme] tool-engagement-bar {
+  display: block !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+html body div.teb-host-wrap,
+html body[data-ci-theme] div.teb-host-wrap {
+  display: block !important;
+  width: 100% !important;
+  max-width: 960px !important;
+  margin: 28px auto 16px !important;
+  padding: 0 16px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+
+html body .container > div.teb-host-wrap,
+html body .app-shell > div.teb-host-wrap,
+html body main > div.teb-host-wrap {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+html body div.teb-host-wrap div.teb-card,
+html body[data-ci-theme] div.teb-host-wrap div.teb-card {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  padding: 16px 20px !important;
+  margin: 0 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 12px !important;
+  color: #191F28 !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+}
+
+html body div.teb-host-wrap button.teb-btn,
+html body[data-ci-theme] div.teb-host-wrap button.teb-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 10px 18px !important;
+  border-radius: 8px !important;
+  font-family: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', sans-serif) !important;
+  font-size: 13.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0em !important;
+  white-space: nowrap !important;
+  flex: 1 1 200px !important;
+  max-width: 280px !important;
+  width: auto !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+html body div.teb-host-wrap button.teb-btn-like,
+html body[data-ci-theme] div.teb-host-wrap button.teb-btn-like {
+  background: #F8FAFC !important;
+  background-color: #F8FAFC !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #191F28 !important;
+}
+
+html body div.teb-host-wrap button.teb-btn-like:hover:not(.is-liked),
+html body[data-ci-theme] div.teb-host-wrap button.teb-btn-like:hover:not(.is-liked),
+html body div.teb-host-wrap button.teb-btn-like.is-liked,
+html body[data-ci-theme] div.teb-host-wrap button.teb-btn-like.is-liked {
+  background: var(--ci-tint, #ECFDF5) !important;
+  background-color: var(--ci-tint, #ECFDF5) !important;
+  border: 1px solid var(--ci-accent, #059669) !important;
+  color: var(--ci-accent-text, #047857) !important;
+}
+
+html body div.teb-host-wrap button.teb-btn-share,
+html body[data-ci-theme] div.teb-host-wrap button.teb-btn-share {
+  background: var(--ci-accent, #059669) !important;
+  background-color: var(--ci-accent, #059669) !important;
+  border: none !important;
+  color: #FFFFFF !important;
+}
+
+html body div.teb-host-wrap button.teb-btn-share:hover,
+html body[data-ci-theme] div.teb-host-wrap button.teb-btn-share:hover {
+  background: var(--ci-accent-hover, var(--ci-accent-text, #047857)) !important;
+  background-color: var(--ci-accent-hover, var(--ci-accent-text, #047857)) !important;
+  border: none !important;
+  color: #FFFFFF !important;
 }
 

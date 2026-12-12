@@ -183,7 +183,7 @@
       ? [
           { label: "총 선납 회비", val: fmt(summary.totalPrepaid), color: "#1F1F1F", highlight: false },
           { label: "총 지출 금액", val: fmt(summary.totalSpent), color: "#1F1F1F", highlight: false },
-          { label: "추가 징수 합계", val: `+${fmt(summary.totalCollect)}`, color: "#F06418", highlight: true },
+          { label: "추가 징수 합계", val: `+${fmt(summary.totalCollect)}`, color: "#DB2777", highlight: true },
           {
             label: surplusMode === "carryover" ? "차기 공금 이월" : "환급 후 잔액",
             val: fmt(summary.netCashInHand),
@@ -193,7 +193,7 @@
         ]
       : [
           { label: "총 지출 금액", val: fmt(summary.totalSpent), color: "#1F1F1F", highlight: false },
-          { label: "총 걷을 금액", val: fmt(summary.totalCollect), color: "#F06418", highlight: true },
+          { label: "총 걷을 금액", val: fmt(summary.totalCollect), color: "#DB2777", highlight: true },
           { label: "절사/반올림 차액", val: fmt(summary.netCashInHand), color: "#52525B", highlight: false },
         ];
 
@@ -202,7 +202,7 @@
       const bx = padX + i * (boxW + boxGap);
       ctx.fillStyle = st.highlight ? "#FFFFFF" : "#FCFCFA";
       roundRect(ctx, bx, y, boxW, 68, 8, true, false);
-      ctx.strokeStyle = st.highlight ? "#F06418" : "#E5E7EB";
+      ctx.strokeStyle = st.highlight ? "#DB2777" : "#E5E7EB";
       ctx.lineWidth = st.highlight ? 1.5 : 1;
       roundRect(ctx, bx, y, boxW, 68, 8, false, true);
 
@@ -288,7 +288,7 @@
 
       const statusColor =
         row.status === "collect"
-          ? "#F06418"
+          ? "#DB2777"
           : row.status === "refund"
           ? "#0E9F6E"
           : row.status === "carry"

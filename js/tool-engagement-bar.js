@@ -41,33 +41,58 @@
     const style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = `
-      div.teb-host-wrap {
+      html body tool-engagement-bar,
+      html body[data-ci-theme] tool-engagement-bar {
+        display: block !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      html body div.teb-host-wrap,
+      html body[data-ci-theme] div.teb-host-wrap {
         display: block !important;
         width: 100% !important;
-        max-width: 680px !important;
+        max-width: 960px !important;
         margin: 28px auto 16px !important;
         padding: 0 16px !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
         box-sizing: border-box !important;
         font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif) !important;
         -webkit-font-smoothing: antialiased;
       }
-      div.teb-host-wrap div.teb-card {
+      html body .container > div.teb-host-wrap,
+      html body .app-shell > div.teb-host-wrap,
+      html body main > div.teb-host-wrap {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      html body div.teb-host-wrap div.teb-card,
+      html body[data-ci-theme] div.teb-host-wrap div.teb-card {
         display: flex !important;
         flex-wrap: wrap !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 10px !important;
+        gap: 12px !important;
         width: 100% !important;
-        padding: 14px 16px !important;
+        padding: 16px 20px !important;
+        margin: 0 !important;
         background: #FFFFFF !important;
         background-color: #FFFFFF !important;
+        background-image: none !important;
         border: 1.5px solid #CBD5E1 !important;
         color: #191F28 !important;
-        border-radius: 10px !important;
+        border-radius: 12px !important;
         box-sizing: border-box !important;
         box-shadow: none !important;
       }
-      div.teb-host-wrap button.teb-btn {
+      html body div.teb-host-wrap button.teb-btn,
+      html body[data-ci-theme] div.teb-host-wrap button.teb-btn {
         appearance: none !important;
         -webkit-appearance: none !important;
         display: inline-flex !important;
@@ -87,47 +112,54 @@
         user-select: none !important;
         transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease !important;
         box-sizing: border-box !important;
+        box-shadow: none !important;
         white-space: nowrap !important;
         flex: 1 1 200px !important;
         max-width: 280px !important;
         width: auto !important;
       }
-      div.teb-host-wrap button.teb-btn:focus-visible {
+      html body div.teb-host-wrap button.teb-btn:focus-visible,
+      html body[data-ci-theme] div.teb-host-wrap button.teb-btn:focus-visible {
         outline: 2px solid var(--ci-accent, #059669) !important;
         outline-offset: 2px !important;
       }
-      div.teb-host-wrap button.teb-btn-like {
-        background: #FFFFFF !important;
-        background-color: #FFFFFF !important;
-        border: 1.5px solid #CBD5E1 !important;
+      html body div.teb-host-wrap button.teb-btn-like,
+      html body[data-ci-theme] div.teb-host-wrap button.teb-btn-like {
+        background: #F8FAFC !important;
+        background-color: #F8FAFC !important;
+        border: 1px solid #CBD5E1 !important;
         color: #191F28 !important;
       }
-      div.teb-host-wrap button.teb-btn-like:hover:not(.is-liked) {
-        background: var(--ci-accent-tint, #ECFDF5) !important;
-        background-color: var(--ci-accent-tint, #ECFDF5) !important;
-        border-color: var(--ci-accent, #059669) !important;
+      html body div.teb-host-wrap button.teb-btn-like:hover:not(.is-liked),
+      html body[data-ci-theme] div.teb-host-wrap button.teb-btn-like:hover:not(.is-liked) {
+        background: var(--ci-tint, var(--ci-accent-tint, #ECFDF5)) !important;
+        background-color: var(--ci-tint, var(--ci-accent-tint, #ECFDF5)) !important;
+        border: 1px solid var(--ci-accent, #059669) !important;
         color: var(--ci-accent-text, #047857) !important;
       }
-      div.teb-host-wrap button.teb-btn-like.is-liked {
-        background: var(--ci-accent-tint, #ECFDF5) !important;
-        background-color: var(--ci-accent-tint, #ECFDF5) !important;
-        border-color: var(--ci-accent, #059669) !important;
+      html body div.teb-host-wrap button.teb-btn-like.is-liked,
+      html body[data-ci-theme] div.teb-host-wrap button.teb-btn-like.is-liked {
+        background: var(--ci-tint, var(--ci-accent-tint, #ECFDF5)) !important;
+        background-color: var(--ci-tint, var(--ci-accent-tint, #ECFDF5)) !important;
+        border: 1px solid var(--ci-accent, #059669) !important;
         color: var(--ci-accent-text, #047857) !important;
         cursor: default !important;
       }
-      div.teb-host-wrap .teb-like-count {
+      html body div.teb-host-wrap .teb-like-count {
         font-variant-numeric: tabular-nums !important;
       }
-      div.teb-host-wrap button.teb-btn-share {
+      html body div.teb-host-wrap button.teb-btn-share,
+      html body[data-ci-theme] div.teb-host-wrap button.teb-btn-share {
         background: var(--ci-accent, #059669) !important;
         background-color: var(--ci-accent, #059669) !important;
-        border: 1.5px solid var(--ci-accent, #059669) !important;
+        border: none !important;
         color: #FFFFFF !important;
       }
-      div.teb-host-wrap button.teb-btn-share:hover {
-        background: var(--ci-accent-text, #047857) !important;
-        background-color: var(--ci-accent-text, #047857) !important;
-        border-color: var(--ci-accent-text, #047857) !important;
+      html body div.teb-host-wrap button.teb-btn-share:hover,
+      html body[data-ci-theme] div.teb-host-wrap button.teb-btn-share:hover {
+        background: var(--ci-accent-hover, var(--ci-accent-text, #047857)) !important;
+        background-color: var(--ci-accent-hover, var(--ci-accent-text, #047857)) !important;
+        border: none !important;
         color: #FFFFFF !important;
       }
       @keyframes tebHeartPop {
@@ -483,12 +515,70 @@
     return wrapper;
   }
 
+  const DARK_CLASS_RE = /^(?:bg-(?:slate|gray|zinc|neutral|stone)-(?:700|800|900|950)(?:\/\d+)?|bg-black(?:\/\d+)?|bg-gradient-\S+|from-\S+|via-\S+|to-\S+|border-(?:slate|gray|zinc|neutral)-(?:700|800|900|950)(?:\/\d+)?|text-(?:white|slate-100|slate-200|slate-300|gray-100|gray-200|gray-300)|shadow(?:-\S+)?|dark:\S+)$/i;
+
+  function sanitizeHostContainer(el) {
+    if (!el || el.nodeType !== 1) return;
+    if (el.classList && el.classList.length) {
+      const toRemove = [];
+      for (let i = 0; i < el.classList.length; i++) {
+        if (DARK_CLASS_RE.test(el.classList[i])) {
+          toRemove.push(el.classList[i]);
+        }
+      }
+      toRemove.forEach(function (cls) {
+        el.classList.remove(cls);
+      });
+    }
+    if (el.style) {
+      el.style.removeProperty('background');
+      el.style.removeProperty('background-color');
+      el.style.removeProperty('background-image');
+      el.style.removeProperty('border');
+      el.style.removeProperty('border-color');
+      el.style.removeProperty('color');
+      el.style.removeProperty('box-shadow');
+    }
+  }
+
+  function replaceLegacyContainers(toolId, newBar) {
+    const selectors = [
+      '[data-tool-engagement-bar="' + toolId + '"]',
+      '[data-engagement-bar]',
+      '#tool-engagement-bar',
+      '#engagement-bar',
+      '.engagement-bar'
+    ];
+    let replaced = false;
+    selectors.forEach(function (sel) {
+      let nodes;
+      try {
+        nodes = document.querySelectorAll(sel);
+      } catch (_) {
+        return;
+      }
+      nodes.forEach(function (node) {
+        if (node === newBar) return;
+        if (!replaced && node.parentNode) {
+          sanitizeHostContainer(node);
+          node.parentNode.replaceChild(newBar, node);
+          replaced = true;
+        } else if (node.parentNode) {
+          node.parentNode.removeChild(node);
+        }
+      });
+    });
+    return replaced;
+  }
+
   // Define Custom Element <tool-engagement-bar> for 1-line declarative HTML usage
   if (typeof window !== 'undefined' && window.customElements && !window.customElements.get('tool-engagement-bar')) {
     class ToolEngagementBarElement extends HTMLElement {
       connectedCallback() {
         if (this._mounted) return;
         this._mounted = true;
+        sanitizeHostContainer(this);
+        this.innerHTML = '';
         const bar = createEngagementBarDOM({
           toolId: this.getAttribute('tool-id') || this.getAttribute('data-tool-id'),
           title: this.getAttribute('title') || this.getAttribute('data-title'),
@@ -505,27 +595,44 @@
   function mountBar(options) {
     const opts = options || {};
     const bar = createEngagementBarDOM(opts);
+    const toolId = bar.getAttribute('data-tool-engagement-bar') || '';
 
     if (opts.target) {
       const targetEl = typeof opts.target === 'string' ? document.querySelector(opts.target) : opts.target;
       if (targetEl) {
+        sanitizeHostContainer(targetEl);
+        targetEl.innerHTML = '';
         targetEl.appendChild(bar);
         return bar;
       }
+    }
+
+    if (toolId && replaceLegacyContainers(toolId, bar)) {
+      return bar;
     }
 
     if (opts.scriptElement && opts.scriptElement.parentNode && opts.scriptElement.parentNode !== document.head) {
       const parent = opts.scriptElement.parentNode;
       // If script tag is placed directly inside a layout container (or right before footer), insert right before script tag
       if (parent !== document.body || !document.getElementById('root')) {
+        if (parent !== document.body && parent.tagName !== 'MAIN') {
+          sanitizeHostContainer(parent);
+        }
         parent.insertBefore(bar, opts.scriptElement);
         return bar;
       }
     }
 
     const insertBeforeFooter = function () {
-      const existing = document.querySelector('[data-tool-engagement-bar="' + bar.getAttribute('data-tool-engagement-bar') + '"]');
-      if (existing && existing.isConnected) return true;
+      const existing = document.querySelector('[data-tool-engagement-bar="' + toolId + '"]');
+      if (existing && existing !== bar && existing.isConnected) {
+        sanitizeHostContainer(existing);
+        if (existing.parentNode) {
+          existing.parentNode.replaceChild(bar, existing);
+          return true;
+        }
+      }
+      if (bar.isConnected) return true;
 
       const footer = document.querySelector('footer');
       if (footer && footer.parentNode) {

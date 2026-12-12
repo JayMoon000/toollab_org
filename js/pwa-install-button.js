@@ -92,50 +92,95 @@
       [data-pwa-install-slot] {
         display: contents;
       }
-      .${BUTTON_CLASS} {
-        appearance: none;
-        -webkit-appearance: none;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-        height: 30px;
-        padding: 0 10px;
-        border-radius: var(--radius-md, 4px);
-        border: 1px solid var(--border-strong, #D1D5DB);
-        background: var(--bg-base, #FFFFFF);
-        color: var(--text-primary, #191F28);
-        font-family: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', sans-serif);
-        font-size: 11.5px;
-        font-weight: 400;
-        line-height: 1;
-        letter-spacing: 0em;
-        white-space: nowrap;
-        flex-shrink: 0;
-        cursor: pointer;
-        user-select: none;
-        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-        -webkit-tap-highlight-color: transparent;
-        box-sizing: border-box;
+      html body button.${BUTTON_CLASS},
+      html body button.pwa-install-btn,
+      html body [data-pwa-install-btn],
+      html body[data-ci-theme] button.${BUTTON_CLASS},
+      html body[data-ci-theme] button.pwa-install-btn,
+      html body[data-ci-theme] [data-pwa-install-btn],
+      html body #root header button.${BUTTON_CLASS},
+      html body #root header button.pwa-install-btn,
+      html body #root header [data-pwa-install-btn] {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        height: 32px !important;
+        min-height: 32px !important;
+        max-height: 32px !important;
+        padding: 0 12px !important;
+        margin: 0 !important;
+        border-radius: 9999px !important;
+        border: 1px solid #CBD5E1 !important;
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        background-image: none !important;
+        color: #191F28 !important;
+        font-family: 'Wanted Sans Variable', 'Wanted Sans', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 1 !important;
+        letter-spacing: 0em !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        width: auto !important;
+        min-width: auto !important;
+        cursor: pointer !important;
+        user-select: none !important;
+        text-decoration: none !important;
+        box-shadow: none !important;
+        transition: border-color 0.15s ease, background-color 0.15s ease !important;
+        -webkit-tap-highlight-color: transparent !important;
+        box-sizing: border-box !important;
       }
-      .${BUTTON_CLASS}:hover {
-        border-color: var(--ci-accent, #0E9F6E);
-        background: var(--bg-subtle, #F9FAFB);
-        color: var(--ci-accent-text, #047857);
+      html body button.${BUTTON_CLASS}:hover,
+      html body button.pwa-install-btn:hover,
+      html body [data-pwa-install-btn]:hover,
+      html body[data-ci-theme] button.${BUTTON_CLASS}:hover,
+      html body[data-ci-theme] button.pwa-install-btn:hover,
+      html body[data-ci-theme] [data-pwa-install-btn]:hover,
+      html body #root header button.${BUTTON_CLASS}:hover,
+      html body #root header button.pwa-install-btn:hover,
+      html body #root header [data-pwa-install-btn]:hover {
+        border-color: #94A3B8 !important;
+        background: #F8FAFC !important;
+        background-color: #F8FAFC !important;
+        color: #191F28 !important;
       }
-      .${BUTTON_CLASS}:focus-visible {
-        outline: 2px solid var(--ci-accent, #0E9F6E);
-        outline-offset: 2px;
+      html body button.${BUTTON_CLASS}:focus-visible,
+      html body button.pwa-install-btn:focus-visible,
+      html body [data-pwa-install-btn]:focus-visible {
+        outline: 2px solid var(--ci-accent, #059669) !important;
+        outline-offset: 2px !important;
       }
-      .${BUTTON_CLASS}[hidden] {
+      html body button.${BUTTON_CLASS}[hidden],
+      html body button.pwa-install-btn[hidden],
+      html body [data-pwa-install-btn][hidden] {
         display: none !important;
       }
-      .${BUTTON_CLASS}__icon {
-        width: 13px;
-        height: 13px;
-        color: var(--ci-accent-text, #047857);
-        flex-shrink: 0;
-        display: inline-block;
+      html body .${BUTTON_CLASS} span,
+      html body .pwa-install-btn span,
+      html body [data-pwa-install-btn] span {
+        color: #191F28 !important;
+        font-family: inherit !important;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 1 !important;
+        letter-spacing: 0em !important;
+        white-space: nowrap !important;
+      }
+      html body .${BUTTON_CLASS}__icon,
+      html body .${BUTTON_CLASS} svg,
+      html body .pwa-install-btn svg,
+      html body [data-pwa-install-btn] svg {
+        width: 14px !important;
+        height: 14px !important;
+        color: #191F28 !important;
+        stroke: #191F28 !important;
+        flex-shrink: 0 !important;
+        display: inline-block !important;
       }
 
       /* iOS Safari Guide Mini Modal */
@@ -575,7 +620,7 @@
   function createButtonElement() {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = BUTTON_CLASS + ' no-print';
+    btn.className = BUTTON_CLASS + ' pwa-install-btn no-print';
     btn.setAttribute('data-pwa-install-btn', 'true');
     btn.hidden = true;
     btn.addEventListener('click', handleButtonClick);

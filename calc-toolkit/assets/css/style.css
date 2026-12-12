@@ -1203,73 +1203,11 @@ input:disabled {
   color: var(--border-strong);
 }
 
-/* ───────── 공용 모듈 라이트 CI 조화 오버라이드 (/party 동일) ───────── */
-body.calc-light .teb-host-wrap {
-  max-width: 880px;
-  margin: 24px auto 8px;
-  padding: 0 16px;
-}
-
-body.calc-light .teb-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-body.calc-light .teb-btn {
-  border-radius: var(--radius);
-}
-
-body.calc-light .teb-btn-like {
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
-}
-
-body.calc-light .teb-btn-like:hover:not(.is-liked) {
-  background: var(--surface);
-  border-color: var(--accent-orange);
-  color: var(--accent-orange);
-}
-
-body.calc-light .teb-btn-like.is-liked {
-  background: var(--surface-alt);
-  border-color: var(--accent-orange);
-  color: var(--accent-orange);
-}
-
-body.calc-light .teb-btn-share {
-  background: var(--accent-green);
-  border: 1px solid var(--accent-green);
-  color: var(--on-accent);
-}
-
-body.calc-light .teb-btn-share:hover {
-  background: var(--accent-green-hover);
-  border-color: var(--accent-green-hover);
-  color: var(--on-accent);
-}
-
+/* ───────── 공용 모듈 라이트 CI 조화 오버라이드 (버튼/추천 바는 master-ci.css 단일 규격 사용) ───────── */
 body.calc-light .teb-toast {
   background: var(--text);
   color: var(--on-accent);
   border: 1px solid var(--text);
-}
-
-body.calc-light .tl-pwa-install-btn {
-  background: var(--surface);
-  border: 1px solid var(--accent-green);
-  color: var(--accent-green-ink);
-}
-
-body.calc-light .tl-pwa-install-btn:hover {
-  background: var(--accent-green);
-  border-color: var(--accent-green);
-  color: var(--on-accent);
-}
-
-body.calc-light .tl-pwa-install-btn__icon {
-  color: currentColor;
 }
 
 body.calc-light .tlkm-backdrop {
