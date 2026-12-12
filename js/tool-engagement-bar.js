@@ -57,8 +57,9 @@
         justify-content: center;
         gap: 10px;
         padding: 14px 16px;
-        background: var(--bg-base, #FFFFFF);
-        border: 1px solid var(--border-hairline, #E5E7EB);
+        background: #F9FAFB;
+        border: 1px solid #D1D5DB;
+        color: #191F28;
         border-radius: var(--radius-md, 4px);
         box-sizing: border-box;
       }
@@ -90,32 +91,32 @@
         outline-offset: 2px;
       }
       .teb-btn-like {
-        background: var(--bg-base, #FFFFFF);
-        border: 1px solid var(--border-hairline, #E5E7EB);
-        color: var(--text-primary, #191F28);
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        color: #191F28;
       }
       .teb-btn-like:hover:not(.is-liked) {
-        background: var(--bg-subtle, #F9FAFB);
-        border-color: var(--accent-orange, #F06418);
-        color: var(--accent-orange-text, #C2410C);
+        background: #ECFDF5;
+        border-color: #047857;
+        color: #047857;
       }
       .teb-btn-like.is-liked {
-        background: var(--bg-subtle, #F9FAFB);
-        border-color: var(--accent-orange, #F06418);
-        color: var(--accent-orange-text, #C2410C);
+        background: #ECFDF5;
+        border-color: #047857;
+        color: #047857;
         cursor: default;
       }
       .teb-like-count {
         font-variant-numeric: tabular-nums;
       }
       .teb-btn-share {
-        background: var(--bg-base, #FFFFFF);
-        border: 1px solid var(--ci-accent, #0E9F6E);
-        color: var(--ci-accent-text, #047857);
+        background: #0E9F6E;
+        border: 1px solid #0E9F6E;
+        color: #FFFFFF;
       }
       .teb-btn-share:hover {
-        background: var(--ci-accent, #0E9F6E);
-        border-color: var(--ci-accent, #0E9F6E);
+        background: #047857;
+        border-color: #047857;
         color: #FFFFFF;
       }
       @keyframes tebHeartPop {

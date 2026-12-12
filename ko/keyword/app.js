@@ -405,7 +405,7 @@
       var active = Number(state.targetLength) === val;
       var cls = active
         ? 'length-preset-chip px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white cursor-pointer transition-colors'
-        : 'length-preset-chip px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-emerald-500 cursor-pointer transition-colors';
+        : 'length-preset-chip px-2.5 py-1 rounded-lg text-xs font-semibold tl-light-box text-slate-700 hover:border-emerald-500 cursor-pointer transition-colors';
       return '<button type="button" class="' + cls + '" data-length="' + val + '">' + val.toLocaleString() + ' ' + cfg.unitShort + '</button>';
     }).join('');
   }

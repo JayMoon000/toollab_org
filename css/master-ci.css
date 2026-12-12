@@ -882,3 +882,67 @@ body[data-ci-theme] .border-rose-500\/50 {
     display: none !important;
   }
 }
+
+/* ===== 2026-12 visibility patch ===== */
+input[type="text"],input[type="number"],input[type="search"],input[type="email"],input[type="url"],input[type="password"],textarea,select,
+body[data-ci-theme] input[type="text"],body[data-ci-theme] input[type="number"],body[data-ci-theme] input[type="search"],body[data-ci-theme] input[type="email"],body[data-ci-theme] input[type="url"],body[data-ci-theme] input[type="password"],body[data-ci-theme] textarea,body[data-ci-theme] select {
+  background-color: #F8FAFC !important;
+  border: 1.5px solid #94A3B8 !important;
+  color: #191F28 !important;
+}
+input[type="text"]:focus,input[type="number"]:focus,input[type="search"]:focus,input[type="email"]:focus,input[type="url"]:focus,input[type="password"]:focus,textarea:focus,select:focus,
+body[data-ci-theme] input[type="text"]:focus,body[data-ci-theme] input[type="number"]:focus,body[data-ci-theme] input[type="search"]:focus,body[data-ci-theme] input[type="email"]:focus,body[data-ci-theme] input[type="url"]:focus,body[data-ci-theme] input[type="password"]:focus,body[data-ci-theme] textarea:focus,body[data-ci-theme] select:focus {
+  background-color: #FFFFFF !important;
+  border: 1.5px solid #0E9F6E !important;
+}
+body[data-ci-theme="finance"] input:focus,body[data-ci-theme="finance"] textarea:focus,body[data-ci-theme="finance"] select:focus {
+  border: 1.5px solid #008236 !important;
+}
+input::placeholder,textarea::placeholder,body[data-ci-theme] input::placeholder,body[data-ci-theme] textarea::placeholder {
+  color: #64748B !important;
+  opacity: 1;
+}
+
+/* Light replacement for former dark boxes */
+.tl-light-box {
+  background-color: #F9FAFB !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #191F28 !important;
+}
+.tl-light-box .text-white,
+.tl-light-box [class*="text-slate-"],
+.tl-light-box [class*="text-gray-"] {
+  color: #191F28 !important;
+}
+body[data-ci-theme="finance"] .tl-light-box {
+  background-color: #ECFDF5 !important;
+  border: 1.5px solid #008236 !important;
+}
+body[data-ci-theme="finance"] .tl-light-box [class*="text-emerald"],
+body[data-ci-theme="finance"] .tl-light-box [class*="text-green"] {
+  color: #008236 !important;
+}
+.tl-cycle-badge {
+  background-color: #F1F5F9 !important;
+  color: #1E293B !important;
+  border: 1px solid #CBD5E1;
+}
+
+/* Keyword studio: date + length boxes */
+#step2Section .bg-slate-900,
+#step2Section [class*="bg-slate-900"] {
+  background-color: #F9FAFB !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #191F28 !important;
+}
+#btnToggleDateSettings { color: #191F28 !important; background-color: #F9FAFB !important; border: 1px solid #CBD5E1 !important; }
+#targetLengthInput { color: #047857 !important; }
+
+/* Rest-area active tabs / chips */
+.route-tab.is-active,.route-tab.is-active *,
+.persona-chip.is-active,.persona-chip.is-active *,
+.gps-btn.is-active,.gps-btn.is-active *,
+.legal-tab-btn.is-active {
+  color: #FFFFFF !important;
+}
+.route-tab.is-active,.persona-chip.is-active,.gps-btn.is-active { background: #0E9F6E !important; border-color: #0E9F6E !important; }

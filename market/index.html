@@ -74,7 +74,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="/css/tokens.css?v=1" />
-  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=3" />
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <!-- Tailwind CSS CDN -->
@@ -589,7 +589,7 @@
           <div class="flex items-start justify-between gap-2">
             <div class="truncate">
               <span class="font-bold text-slate-100 text-base group-hover:text-sky-400 transition">${m.name}</span>
-              <span class="text-xs ml-1.5 px-2 py-0.5 rounded bg-slate-700 text-slate-300 font-medium">${m.cycle || ''}</span>
+              <span class="text-xs ml-1.5 px-2 py-0.5 rounded font-medium tl-cycle-badge">${m.cycle || ''}</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               ${isToday ? `<span class="bg-red-500/20 text-red-400 text-[11px] font-bold px-2 py-0.5 rounded border border-red-500/30">오늘 개장</span>` : ''}
