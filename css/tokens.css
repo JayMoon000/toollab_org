@@ -41,6 +41,30 @@
   --fin-gain-text: #008236;
   --fin-risk: #DC2626;
 
+  /* Tool Surface & Elevation Contrast (applied only on body[data-ci-theme]) */
+  --tool-bg-canvas: #F3F5F8;
+  --tool-card-bg: #FFFFFF;
+  --tool-card-border: #CBD5E1;
+  --tool-subpanel-bg: #F8FAFC;
+  --tool-input-bg: #F8FAFC;
+  --tool-input-border: #94A3B8;
+
+  /* 3-Theme Tool Color System (finance / utility / studio) */
+  --theme-finance-main: #059669;
+  --theme-finance-dark: #047857;
+  --theme-finance-tint: #ECFDF5;
+  --theme-finance-border: #A7F3D0;
+
+  --theme-utility-main: #EA580C;
+  --theme-utility-dark: #C2410C;
+  --theme-utility-tint: #FFF7ED;
+  --theme-utility-border: #FED7AA;
+
+  --theme-studio-main: #2563EB;
+  --theme-studio-dark: #1D4ED8;
+  --theme-studio-tint: #EFF6FF;
+  --theme-studio-border: #BFDBFE;
+
   /* Layout & Geometry */
   --radius-sm: 2px;
   --radius-md: 4px;

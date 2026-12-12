@@ -1,57 +1,87 @@
 /* ==========================================================================
- * ToolLab.org — Master CI Phase 3 Shared Utility & Hub Stylesheet
+ * ToolLab.org — Master CI Shared Utility & Tool Stylesheet
  * Path: /css/master-ci.css
  *
  * Depends on /css/tokens.css
- * - Pure white canvas (#FFFFFF) + 1px hairline borders (#E5E7EB)
- * - Zero box-shadow, zero gradients
- * - Headings (h1, h2, h3), buttons & tab labels: Wanted Sans (400, 0em)
- * - Body & input labels: Pretendard (#191F28)
- * - Dual color system:
- *     body[data-ci-theme="finance"] -> --fin-gain (#00C853), --fin-gain-text (#008236), --fin-risk (#DC2626)
- *     body[data-ci-theme="utility"] -> --accent-green (#0E9F6E), --accent-orange (#F06418)
+ * - Blog pages (/ko/blog) do NOT use data-ci-theme and remain pure white (#FFFFFF).
+ * - Tool pages (body[data-ci-theme]):
+ *     Canvas: Cool Gray (#F3F5F8)
+ *     Work Cards & Panels: Pure White (#FFFFFF) + 1.5px solid #CBD5E1 border
+ *     Inputs: #F8FAFC + 1.5px solid #94A3B8 (Focus: #FFFFFF + theme accent border)
+ *     Zero box-shadow, zero gradients
+ *     Typography: Wanted Sans (headings/UI, 400, 0em) + Pretendard (body, 400)
+ * - 3-Theme Color System:
+ *     body[data-ci-theme="finance"] -> Main #059669 / Text #047857 / Tint #ECFDF5
+ *     body[data-ci-theme="utility"] -> Main #EA580C / Text #C2410C / Tint #FFF7ED
+ *     body[data-ci-theme="studio"]  -> Main #2563EB / Text #1D4ED8 / Tint #EFF6FF
  * ========================================================================== */
 
 :root {
-  --ci-accent: var(--accent-green, #0E9F6E);
-  --ci-accent-text: var(--accent-green-text, #047857);
-  --ci-accent-alt: var(--accent-orange, #F06418);
-  --ci-accent-alt-text: var(--accent-orange-text, #C2410C);
+  --ci-accent: var(--theme-finance-main, #059669);
+  --ci-accent-text: var(--theme-finance-dark, #047857);
+  --ci-accent-tint: var(--theme-finance-tint, #ECFDF5);
+  --ci-accent-tint-border: var(--theme-finance-border, #A7F3D0);
+  --ci-accent-alt: var(--theme-utility-main, #EA580C);
+  --ci-accent-alt-text: var(--theme-utility-dark, #C2410C);
   --ci-risk: var(--fin-risk, #DC2626);
-  --ci-control-accent: #0E9F6E;
-  --ci-control-accent-hover: #057A55;
-  --ci-cta-bg: #0E9F6E;
-  --ci-cta-hover: #057A55;
+  --ci-control-accent: #059669;
+  --ci-control-accent-hover: #047857;
+  --ci-cta-bg: #059669;
+  --ci-cta-hover: #047857;
   --ci-cta-dark: #191F28;
   --ci-cta-dark-hover: #111827;
-  --ci-surface-panel: #F9FAFB;
-  --ci-surface-border: #D1D5DB;
-  --ci-input-bg: #FFFFFF;
-  --ci-input-border: #CBD5E1;
+  --ci-canvas: var(--tool-bg-canvas, #F3F5F8);
+  --ci-card-bg: var(--tool-card-bg, #FFFFFF);
+  --ci-card-border: var(--tool-card-border, #CBD5E1);
+  --ci-surface-panel: var(--tool-subpanel-bg, #F8FAFC);
+  --ci-surface-border: var(--tool-card-border, #CBD5E1);
+  --ci-input-bg: var(--tool-input-bg, #F8FAFC);
+  --ci-input-border: var(--tool-input-border, #94A3B8);
 }
 
+/* 1) Finance Theme (ETF, 금융계산기) */
 body[data-ci-theme="finance"] {
-  --ci-accent: var(--fin-gain, #00C853);
-  --ci-accent-text: var(--fin-gain-text, #008236);
+  --ci-accent: var(--theme-finance-main, #059669);
+  --ci-accent-text: var(--theme-finance-dark, #047857);
+  --ci-accent-tint: var(--theme-finance-tint, #ECFDF5);
+  --ci-accent-tint-border: var(--theme-finance-border, #A7F3D0);
   --ci-accent-alt: var(--fin-risk, #DC2626);
   --ci-accent-alt-text: var(--fin-risk, #DC2626);
   --ci-risk: var(--fin-risk, #DC2626);
-  --ci-control-accent: #008236;
-  --ci-control-accent-hover: #006B2C;
-  --ci-cta-bg: #008236;
-  --ci-cta-hover: #006B2C;
+  --ci-control-accent: #059669;
+  --ci-control-accent-hover: #047857;
+  --ci-cta-bg: #059669;
+  --ci-cta-hover: #047857;
 }
 
+/* 2) Utility Theme (5일장, 휴게소, N빵 정산기, 층간소음) */
 body[data-ci-theme="utility"] {
-  --ci-accent: var(--accent-green, #0E9F6E);
-  --ci-accent-text: var(--accent-green-text, #047857);
-  --ci-accent-alt: var(--accent-orange, #F06418);
-  --ci-accent-alt-text: var(--accent-orange-text, #C2410C);
+  --ci-accent: var(--theme-utility-main, #EA580C);
+  --ci-accent-text: var(--theme-utility-dark, #C2410C);
+  --ci-accent-tint: var(--theme-utility-tint, #FFF7ED);
+  --ci-accent-tint-border: var(--theme-utility-border, #FED7AA);
+  --ci-accent-alt: var(--theme-utility-main, #EA580C);
+  --ci-accent-alt-text: var(--theme-utility-dark, #C2410C);
   --ci-risk: var(--fin-risk, #DC2626);
-  --ci-control-accent: #0E9F6E;
-  --ci-control-accent-hover: #057A55;
-  --ci-cta-bg: #0E9F6E;
-  --ci-cta-hover: #057A55;
+  --ci-control-accent: #EA580C;
+  --ci-control-accent-hover: #C2410C;
+  --ci-cta-bg: #EA580C;
+  --ci-cta-hover: #C2410C;
+}
+
+/* 3) Studio Theme (키워드 스튜디오, 이미지 압축·리사이저, 변환·개발 툴) */
+body[data-ci-theme="studio"] {
+  --ci-accent: var(--theme-studio-main, #2563EB);
+  --ci-accent-text: var(--theme-studio-dark, #1D4ED8);
+  --ci-accent-tint: var(--theme-studio-tint, #EFF6FF);
+  --ci-accent-tint-border: var(--theme-studio-border, #BFDBFE);
+  --ci-accent-alt: var(--theme-studio-main, #2563EB);
+  --ci-accent-alt-text: var(--theme-studio-dark, #1D4ED8);
+  --ci-risk: var(--fin-risk, #DC2626);
+  --ci-control-accent: #2563EB;
+  --ci-control-accent-hover: #1D4ED8;
+  --ci-cta-bg: #2563EB;
+  --ci-cta-hover: #1D4ED8;
 }
 
 /* ───────── Base Canvas & Zero Shadow / Zero Gradient Enforcement ───────── */
@@ -64,6 +94,14 @@ body {
   font-weight: var(--body-weight, 400);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tool Pages Canvas Elevation Contrast (#F3F5F8 cool gray canvas) */
+html:has(body[data-ci-theme]),
+body[data-ci-theme] {
+  background-color: var(--ci-canvas, #F3F5F8) !important;
+  background-image: none !important;
+  color: var(--text-primary, #191F28) !important;
 }
 
 *,
@@ -108,29 +146,46 @@ label {
   color: var(--text-primary, #191F28);
 }
 
+/* ───────── Crisp High-Visibility Form Inputs (#F8FAFC + 1.5px #94A3B8) ───────── */
 input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
 textarea,
-select {
-  color: var(--text-primary, #191F28);
-  background-color: var(--ci-input-bg, #FFFFFF);
-  border-color: var(--ci-input-border, #CBD5E1);
+select,
+body[data-ci-theme] input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+body[data-ci-theme] textarea,
+body[data-ci-theme] select {
+  color: var(--text-primary, #191F28) !important;
+  background-color: var(--ci-input-bg, #F8FAFC) !important;
+  border: 1.5px solid var(--ci-input-border, #94A3B8) !important;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-input::placeholder,
-textarea::placeholder {
-  color: var(--text-secondary, #6B7280);
+body[data-ci-theme] input.bg-transparent:not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-top: 4px;
 }
 
-input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+input::placeholder,
+textarea::placeholder,
+body[data-ci-theme] input::placeholder,
+body[data-ci-theme] textarea::placeholder {
+  color: #64748B !important;
+  opacity: 1;
+}
+
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):focus,
 textarea:focus,
-select:focus {
-  border-color: var(--ci-control-accent, #0E9F6E) !important;
-  outline: none;
+select:focus,
+body[data-ci-theme] input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):focus,
+body[data-ci-theme] textarea:focus,
+body[data-ci-theme] select:focus {
+  background-color: #FFFFFF !important;
+  border: 1.5px solid var(--ci-control-accent, #059669) !important;
+  outline: none !important;
 }
 
 :focus-visible {
-  outline: 2px solid var(--ci-control-accent, #0E9F6E) !important;
+  outline: 2px solid var(--ci-control-accent, #059669) !important;
   outline-offset: 2px;
 }
 
@@ -148,7 +203,7 @@ body[data-ci-theme] input[type="range"] {
   padding: 0 !important;
   margin: 2px 0;
   cursor: pointer;
-  accent-color: var(--ci-control-accent, #0E9F6E);
+  accent-color: var(--ci-control-accent, #059669);
   vertical-align: middle;
 }
 
@@ -156,7 +211,7 @@ input[type="range"]::-webkit-slider-runnable-track {
   width: 100%;
   height: 6px;
   border-radius: 9999px;
-  background-color: #D1D5DB;
+  background-color: #CBD5E1;
   border: none;
   cursor: pointer;
   transition: background-color 0.15s ease;
@@ -170,7 +225,7 @@ input[type="range"]::-webkit-slider-thumb {
   height: 18px;
   border-radius: 50%;
   background-color: #FFFFFF;
-  border: 2px solid var(--ci-control-accent, #0E9F6E);
+  border: 2px solid var(--ci-control-accent, #059669);
   margin-top: -6px;
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
@@ -179,14 +234,14 @@ input[type="range"]::-webkit-slider-thumb {
 input[type="range"]:not(:disabled):hover::-webkit-slider-thumb,
 input[type="range"]:not(:disabled):active::-webkit-slider-thumb {
   transform: scale(1.14);
-  border-color: var(--ci-control-accent-hover, #057A55);
+  border-color: var(--ci-control-accent-hover, #047857);
 }
 
 input[type="range"]::-moz-range-track {
   width: 100%;
   height: 6px;
   border-radius: 9999px;
-  background-color: #D1D5DB;
+  background-color: #CBD5E1;
   border: none;
   cursor: pointer;
 }
@@ -194,7 +249,7 @@ input[type="range"]::-moz-range-track {
 input[type="range"]::-moz-range-progress {
   height: 6px;
   border-radius: 9999px;
-  background-color: var(--ci-control-accent, #0E9F6E);
+  background-color: var(--ci-control-accent, #059669);
 }
 
 input[type="range"]::-moz-range-thumb {
@@ -203,7 +258,7 @@ input[type="range"]::-moz-range-thumb {
   height: 18px;
   border-radius: 50%;
   background-color: #FFFFFF;
-  border: 2px solid var(--ci-control-accent, #0E9F6E);
+  border: 2px solid var(--ci-control-accent, #059669);
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -211,7 +266,7 @@ input[type="range"]::-moz-range-thumb {
 input[type="range"]:not(:disabled):hover::-moz-range-thumb,
 input[type="range"]:not(:disabled):active::-moz-range-thumb {
   transform: scale(1.14);
-  border-color: var(--ci-control-accent-hover, #057A55);
+  border-color: var(--ci-control-accent-hover, #047857);
 }
 
 input[type="range"]:disabled,
@@ -231,30 +286,62 @@ input[type="range"]:disabled::-moz-range-thumb {
 }
 
 input[type="range"]:focus-visible {
-  outline: 2px solid var(--ci-control-accent, #0E9F6E) !important;
+  outline: 2px solid var(--ci-control-accent, #059669) !important;
   outline-offset: 2px;
   border-radius: 9999px;
 }
 
-/* ───────── Shared Surface & CTA Utility Primitives (Zero Box-Shadow) ───────── */
-.tl-panel,
-.tl-input-panel,
-.tl-result-card,
-.tl-chart-box {
-  background-color: var(--ci-surface-panel, #F9FAFB) !important;
-  border: 1px solid var(--ci-surface-border, #D1D5DB) !important;
+/* ───────── Shared Elevated White Work Cards & Theme Hero Tint ───────── */
+body[data-ci-theme] .tl-card,
+body[data-ci-theme] .tl-result-card,
+body[data-ci-theme] .tl-chart-box,
+body[data-ci-theme] main > div[class*="rounded-3xl"],
+body[data-ci-theme] main > div[class*="rounded-2xl"],
+body[data-ci-theme] main > section[class*="rounded-2xl"],
+body[data-ci-theme] main > section > div[class*="rounded-2xl"],
+body[data-ci-theme] > div[class*="max-w-"] > div[class*="rounded-2xl"],
+body[data-ci-theme] > div[class*="max-w-"] > section[class*="rounded-2xl"] {
+  background-color: var(--ci-card-bg, #FFFFFF) !important;
+  border: 1.5px solid var(--ci-card-border, #CBD5E1) !important;
+  color: var(--text-primary, #191F28);
+}
+
+body[data-ci-theme] .tl-panel,
+body[data-ci-theme] .tl-input-panel {
+  background-color: var(--ci-surface-panel, #F8FAFC) !important;
+  border: 1.5px solid var(--ci-card-border, #CBD5E1) !important;
+  color: var(--text-primary, #191F28);
+}
+
+/* Theme-Tinted Page Title / Hero Header Banner */
+body[data-ci-theme] .tl-hero-tint,
+body[data-ci-theme] main > div[class*="rounded-3xl"] > div:first-child[class*="border-b"],
+body[data-ci-theme] main > div[class*="rounded-2xl"] > div:first-child[class*="border-b"],
+body[data-ci-theme] > div[class*="max-w-"] > div[class*="rounded-2xl"] > div:first-child[class*="border-b"] {
+  background-color: var(--ci-accent-tint, #ECFDF5) !important;
+  border: 1px solid var(--ci-accent-tint-border, #A7F3D0) !important;
+  border-radius: 14px !important;
+  padding: 14px 18px !important;
+}
+
+/* Theme-tinted badge accents inside hero header */
+body[data-ci-theme] .tl-hero-tint h1,
+body[data-ci-theme] main > div[class*="rounded-3xl"] > div:first-child[class*="border-b"] h1,
+body[data-ci-theme] main > div[class*="rounded-2xl"] > div:first-child[class*="border-b"] h1,
+body[data-ci-theme] > div[class*="max-w-"] > div[class*="rounded-2xl"] > div:first-child[class*="border-b"] h1 {
+  color: #191F28 !important;
 }
 
 .tl-btn-primary {
-  background-color: var(--ci-cta-bg, #0E9F6E) !important;
-  border: 1px solid var(--ci-cta-bg, #0E9F6E) !important;
+  background-color: var(--ci-cta-bg, #059669) !important;
+  border: 1px solid var(--ci-cta-bg, #059669) !important;
   color: #FFFFFF !important;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .tl-btn-primary:hover:not(:disabled) {
-  background-color: var(--ci-cta-hover, #057A55) !important;
-  border-color: var(--ci-cta-hover, #057A55) !important;
+  background-color: var(--ci-cta-hover, #047857) !important;
+  border-color: var(--ci-cta-hover, #047857) !important;
   color: #FFFFFF !important;
 }
 
@@ -271,6 +358,45 @@ input[type="range"]:focus-visible {
   color: #FFFFFF !important;
 }
 
+/* Light Replacement Helper & Cycle Badge */
+.tl-light-box {
+  background-color: #F8FAFC !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #191F28 !important;
+}
+
+.tl-light-box .text-white,
+.tl-light-box [class*="text-slate-"],
+.tl-light-box [class*="text-gray-"] {
+  color: #191F28 !important;
+}
+
+body[data-ci-theme="finance"] .tl-light-box {
+  background-color: #ECFDF5 !important;
+  border: 1.5px solid #A7F3D0 !important;
+}
+
+body[data-ci-theme="finance"] .tl-light-box [class*="text-emerald"],
+body[data-ci-theme="finance"] .tl-light-box [class*="text-green"] {
+  color: #047857 !important;
+}
+
+body[data-ci-theme="utility"] .tl-light-box {
+  background-color: #FFF7ED !important;
+  border: 1px solid #FED7AA !important;
+}
+
+body[data-ci-theme="studio"] .tl-light-box {
+  background-color: #EFF6FF !important;
+  border: 1px solid #BFDBFE !important;
+}
+
+.tl-cycle-badge {
+  background-color: #FFF7ED !important;
+  color: #C2410C !important;
+  border: 1px solid #FED7AA !important;
+}
+
 /* ───────── Shared Collapsible Guide Accordion (UX + SEO) ───────── */
 .tl-guide-wrap {
   width: 100%;
@@ -278,8 +404,8 @@ input[type="range"]:focus-visible {
 }
 
 .tl-guide-accordion {
-  background: var(--bg-base, #FFFFFF);
-  border: 1px solid var(--border-hairline, #E5E7EB);
+  background: var(--ci-card-bg, #FFFFFF);
+  border: 1.5px solid var(--ci-card-border, #CBD5E1);
   border-radius: var(--radius-md, 4px);
   overflow: hidden;
   transition: border-color 0.15s ease;
@@ -287,7 +413,7 @@ input[type="range"]:focus-visible {
 
 .tl-guide-accordion:hover,
 .tl-guide-accordion[open] {
-  border-color: var(--border-strong, #D1D5DB);
+  border-color: var(--ci-accent, #059669);
 }
 
 .tl-guide-summary {
@@ -302,7 +428,7 @@ input[type="range"]:focus-visible {
   font-size: 0.9375rem;
   line-height: 1.45;
   color: var(--text-primary, #191F28);
-  background: var(--bg-base, #FFFFFF);
+  background: var(--ci-card-bg, #FFFFFF);
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -314,7 +440,7 @@ input[type="range"]:focus-visible {
 }
 
 .tl-guide-summary:hover {
-  background: var(--bg-subtle, #F9FAFB);
+  background: var(--ci-accent-tint, #ECFDF5);
   color: var(--ci-accent-text);
 }
 
@@ -325,7 +451,7 @@ input[type="range"]:focus-visible {
   justify-content: center;
   width: 24px;
   height: 24px;
-  border: 1px solid var(--border-hairline, #E5E7EB);
+  border: 1px solid var(--ci-card-border, #CBD5E1);
   border-radius: var(--radius-sm, 2px);
   font-family: var(--font-heading);
   font-size: 1rem;
@@ -341,8 +467,8 @@ input[type="range"]:focus-visible {
 }
 
 .tl-guide-accordion[open] > .tl-guide-summary {
-  border-bottom: 1px solid var(--border-hairline, #E5E7EB);
-  background: var(--bg-subtle, #F9FAFB);
+  border-bottom: 1px solid var(--ci-card-border, #CBD5E1);
+  background: var(--ci-accent-tint, #ECFDF5);
   color: var(--ci-accent-text);
 }
 
@@ -355,7 +481,7 @@ input[type="range"]:focus-visible {
 
 .tl-guide-body {
   padding: 20px;
-  background: var(--bg-base, #FFFFFF);
+  background: var(--ci-card-bg, #FFFFFF);
   color: var(--text-primary, #191F28);
   font-size: 0.875rem;
   line-height: 1.7;
@@ -388,11 +514,11 @@ input[type="range"]:focus-visible {
   text-underline-offset: 3px;
 }
 
-/* ───────── Unified 1-Line Hairline Footer (Matches /ko/blog/index.html) ───────── */
+/* ───────── Unified 1-Line Hairline Footer ───────── */
 .site-footer {
   width: 100%;
   background: var(--bg-base, #FFFFFF) !important;
-  border-top: 1px solid var(--border-hairline, #E5E7EB) !important;
+  border-top: 1px solid var(--ci-card-border, #CBD5E1) !important;
   margin-top: auto;
   padding: 0 !important;
 }
@@ -414,13 +540,13 @@ input[type="range"]:focus-visible {
   margin: 0;
 }
 
-/* ───────── Shared Related Tools Light Hairline Cards ───────── */
+/* ───────── Shared Related Tools Light Cards ───────── */
 .tl-related-section {
   width: 100%;
   max-width: 960px;
   margin: 36px auto 24px;
   padding: 24px 16px 0;
-  border-top: 1px solid var(--border-hairline, #E5E7EB);
+  border-top: 1px solid var(--ci-card-border, #CBD5E1);
 }
 
 .tl-related-head {
@@ -475,8 +601,8 @@ input[type="range"]:focus-visible {
   flex-direction: column;
   gap: 6px;
   padding: 16px;
-  background: var(--bg-base, #FFFFFF);
-  border: 1px solid var(--border-hairline, #E5E7EB);
+  background: var(--ci-card-bg, #FFFFFF);
+  border: 1.5px solid var(--ci-card-border, #CBD5E1);
   border-radius: var(--radius-md, 4px);
   text-decoration: none;
   transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -484,7 +610,7 @@ input[type="range"]:focus-visible {
 
 .tl-related-card:hover {
   border-color: var(--ci-accent);
-  background: var(--bg-subtle, #F9FAFB);
+  background: var(--ci-accent-tint, #ECFDF5);
 }
 
 .tl-related-card-top {
@@ -498,8 +624,8 @@ input[type="range"]:focus-visible {
   font-family: var(--font-heading);
   font-size: 0.6875rem;
   color: var(--ci-accent-text);
-  border: 1px solid var(--border-hairline, #E5E7EB);
-  background: var(--bg-subtle, #F9FAFB);
+  border: 1px solid var(--ci-accent-tint-border, #CBD5E1);
+  background: var(--ci-accent-tint, #F8FAFC);
   padding: 2px 7px;
   border-radius: var(--radius-sm, 2px);
 }
@@ -527,7 +653,6 @@ input[type="range"]:focus-visible {
 }
 
 /* ───────── Defensive Light-Mode Normalization for Dynamic Tailwind Classes ───────── */
-/* Ensures JS-toggled legacy dark utility classes never break legibility on #FFFFFF canvas */
 body[data-ci-theme] [class*="bg-gradient-"] {
   background-image: none !important;
 }
@@ -539,85 +664,8 @@ body[data-ci-theme] .bg-clip-text {
   -webkit-text-fill-color: var(--ci-accent-text) !important;
 }
 
-body[data-ci-theme] .bg-slate-950,
-body[data-ci-theme] .bg-slate-950\/90,
-body[data-ci-theme] .bg-slate-950\/85,
-body[data-ci-theme] .bg-slate-950\/80,
-body[data-ci-theme] .bg-slate-950\/70,
-body[data-ci-theme] .bg-slate-950\/60,
-body[data-ci-theme] .bg-slate-950\/50,
-body[data-ci-theme] .bg-slate-950\/40 {
-  background-color: var(--ci-surface-panel, #F9FAFB) !important;
-}
-
-body[data-ci-theme] .bg-slate-900:not(.text-white):not(button):not(a),
-body[data-ci-theme] .bg-slate-900\/80:not(.fixed) {
-  background-color: var(--bg-base, #FFFFFF) !important;
-}
-
-body[data-ci-theme] .bg-slate-900\/95:not(.fixed),
-body[data-ci-theme] .bg-slate-900\/90:not(.fixed),
-body[data-ci-theme] .bg-slate-900\/85:not(.fixed),
-body[data-ci-theme] .bg-slate-900\/75:not(.fixed),
-body[data-ci-theme] .bg-slate-900\/65:not(.fixed),
-body[data-ci-theme] .bg-slate-900\/60:not(.fixed),
-body[data-ci-theme] .bg-slate-900\/40:not(.fixed) {
-  background-color: var(--ci-surface-panel, #F9FAFB) !important;
-}
-
-/* Preserve dim overlay for modal backdrops */
-body[data-ci-theme] .fixed.inset-0.bg-slate-900\/60,
-body[data-ci-theme] .fixed.inset-0.bg-slate-900\/40 {
-  background-color: rgba(25, 31, 40, 0.45) !important;
-}
-
-/* Preserve solid dark surface for intentional dark CTA buttons, badges, and highlight bars */
-body[data-ci-theme] button.bg-slate-900,
-body[data-ci-theme] a.bg-slate-900,
-body[data-ci-theme] .bg-slate-900.text-white {
-  background-color: var(--ci-cta-dark, #191F28) !important;
-  border-color: var(--ci-cta-dark, #191F28) !important;
-  color: #FFFFFF !important;
-}
-
-body[data-ci-theme] button.bg-slate-900:hover:not(:disabled),
-body[data-ci-theme] a.bg-slate-900:hover {
-  background-color: var(--ci-cta-dark-hover, #111827) !important;
-}
-
-body[data-ci-theme] .bg-slate-800,
-body[data-ci-theme] .bg-slate-800\/90,
-body[data-ci-theme] .bg-slate-800\/80,
-body[data-ci-theme] .bg-slate-800\/60,
-body[data-ci-theme] .bg-slate-800\/50 {
-  background-color: var(--ci-surface-panel, #F9FAFB) !important;
-}
-
-/* Secondary buttons originally styled with bg-slate-800: crisp white pill with clear border */
-body[data-ci-theme] button.bg-slate-800:not(:disabled) {
-  background-color: #FFFFFF !important;
-  border: 1px solid #CBD5E1 !important;
-  color: var(--text-primary, #191F28) !important;
-}
-
-body[data-ci-theme] button.bg-slate-800:hover:not(:disabled) {
-  background-color: #F3F4F6 !important;
-  border-color: #9CA3AF !important;
-}
-
-/* Download action links inside result cards stay prominent solid CTA buttons */
-body[data-ci-theme] a[download].bg-slate-800 {
-  background-color: var(--ci-cta-dark, #191F28) !important;
-  border: 1px solid var(--ci-cta-dark, #191F28) !important;
-  color: #FFFFFF !important;
-}
-
-body[data-ci-theme] a[download].bg-slate-800:hover {
-  background-color: var(--ci-cta-bg, #0E9F6E) !important;
-  border-color: var(--ci-cta-bg, #0E9F6E) !important;
-  color: #FFFFFF !important;
-}
-
+/* Border Normalization */
+body[data-ci-theme] .border-slate-950,
 body[data-ci-theme] .border-slate-900,
 body[data-ci-theme] .border-slate-800,
 body[data-ci-theme] .border-slate-800\/90,
@@ -626,58 +674,35 @@ body[data-ci-theme] .border-slate-800\/60,
 body[data-ci-theme] .border-slate-700,
 body[data-ci-theme] .border-slate-700\/90,
 body[data-ci-theme] .border-slate-700\/80,
+body[data-ci-theme] .border-slate-700\/70,
+body[data-ci-theme] .border-slate-700\/60,
+body[data-ci-theme] .border-slate-700\/50,
+body[data-ci-theme] .border-slate-700\/40,
+body[data-ci-theme] .border-slate-600,
+body[data-ci-theme] .border-gray-900,
+body[data-ci-theme] .border-gray-800,
+body[data-ci-theme] .border-gray-700,
 body[data-ci-theme] .divide-slate-800 > :not([hidden]) ~ :not([hidden]),
+body[data-ci-theme] .divide-slate-800\/70 > :not([hidden]) ~ :not([hidden]),
 body[data-ci-theme] .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
-  border-color: var(--ci-surface-border, #D1D5DB) !important;
+  border-color: var(--ci-card-border, #CBD5E1) !important;
 }
 
-/* Elevated crisp white form inputs inside #F9FAFB panels */
-body[data-ci-theme] input[type="text"],
-body[data-ci-theme] input[type="number"],
-body[data-ci-theme] input[type="email"],
-body[data-ci-theme] input[type="url"],
-body[data-ci-theme] input[type="search"],
-body[data-ci-theme] input[type="password"],
-body[data-ci-theme] input[type="tel"],
-body[data-ci-theme] input[type="date"],
-body[data-ci-theme] input[type="time"],
-body[data-ci-theme] select,
-body[data-ci-theme] textarea {
-  background-color: var(--ci-input-bg, #FFFFFF) !important;
-  border: 1px solid var(--ci-input-border, #CBD5E1) !important;
-  color: var(--text-primary, #191F28) !important;
-}
-
-body[data-ci-theme] input.bg-transparent:not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
-  padding: 6px 10px;
-  border-radius: 6px;
-  margin-top: 4px;
-}
-
-body[data-ci-theme] input[type="text"]:focus,
-body[data-ci-theme] input[type="number"]:focus,
-body[data-ci-theme] input[type="email"]:focus,
-body[data-ci-theme] input[type="url"]:focus,
-body[data-ci-theme] input[type="search"]:focus,
-body[data-ci-theme] input[type="password"]:focus,
-body[data-ci-theme] input[type="tel"]:focus,
-body[data-ci-theme] input[type="date"]:focus,
-body[data-ci-theme] input[type="time"]:focus,
-body[data-ci-theme] select:focus,
-body[data-ci-theme] textarea:focus {
-  border-color: var(--ci-control-accent, #0E9F6E) !important;
-  outline: none;
-}
-
+/* Text Ink Normalization on Light Surfaces */
 body[data-ci-theme] .text-slate-100,
 body[data-ci-theme] .text-slate-200,
-body[data-ci-theme] .text-slate-300 {
+body[data-ci-theme] .text-slate-300,
+body[data-ci-theme] .text-gray-100,
+body[data-ci-theme] .text-gray-200,
+body[data-ci-theme] .text-gray-300 {
   color: var(--text-primary, #191F28) !important;
 }
 
 body[data-ci-theme] .text-slate-400,
 body[data-ci-theme] .text-slate-500,
-body[data-ci-theme] .text-slate-600 {
+body[data-ci-theme] .text-slate-600,
+body[data-ci-theme] .text-gray-400,
+body[data-ci-theme] .text-gray-500 {
   color: var(--text-secondary, #6B7280) !important;
 }
 
@@ -686,25 +711,29 @@ body[data-ci-theme] .bg-emerald-600:not(:disabled),
 body[data-ci-theme] .bg-emerald-500:not(:disabled),
 body[data-ci-theme] .bg-green-600:not(:disabled),
 body[data-ci-theme] .bg-orange-600:not(:disabled),
+body[data-ci-theme] .bg-orange-500:not(:disabled),
 body[data-ci-theme] .bg-red-600:not(:disabled),
 body[data-ci-theme] .bg-rose-600:not(:disabled),
 body[data-ci-theme] .bg-blue-600:not(:disabled),
+body[data-ci-theme] .bg-blue-500:not(:disabled),
 body[data-ci-theme] .bg-indigo-600:not(:disabled),
+body[data-ci-theme] .bg-indigo-500:not(:disabled),
 body[data-ci-theme] .bg-sky-600:not(:disabled),
+body[data-ci-theme] .bg-sky-500:not(:disabled),
 body[data-ci-theme] .bg-violet-600:not(:disabled),
 body[data-ci-theme] .bg-purple-600:not(:disabled) {
   color: #FFFFFF !important;
 }
 
-/* Finance dual-color enforcement */
+/* ── Finance Theme Accent Enforcement (#059669 / #047857 / #ECFDF5) ── */
 body[data-ci-theme="finance"] .bg-indigo-600:not(:disabled),
 body[data-ci-theme="finance"] .bg-indigo-500:not(:disabled),
 body[data-ci-theme="finance"] .bg-blue-600:not(:disabled),
 body[data-ci-theme="finance"] .bg-blue-500:not(:disabled),
 body[data-ci-theme="finance"] .bg-emerald-600:not(:disabled),
 body[data-ci-theme="finance"] .bg-emerald-500:not(:disabled) {
-  background-color: var(--fin-gain-text, #008236) !important;
-  border-color: var(--fin-gain-text, #008236) !important;
+  background-color: #059669 !important;
+  border-color: #059669 !important;
   color: #FFFFFF !important;
 }
 
@@ -713,8 +742,8 @@ body[data-ci-theme="finance"] button.bg-emerald-600:hover:not(:disabled),
 body[data-ci-theme="finance"] button.bg-emerald-500:hover:not(:disabled),
 body[data-ci-theme="finance"] a.bg-indigo-600:hover,
 body[data-ci-theme="finance"] a.bg-emerald-600:hover {
-  background-color: #006B2C !important;
-  border-color: #006B2C !important;
+  background-color: #047857 !important;
+  border-color: #047857 !important;
   color: #FFFFFF !important;
 }
 
@@ -726,8 +755,9 @@ body[data-ci-theme="finance"] .text-blue-500,
 body[data-ci-theme="finance"] .text-blue-400,
 body[data-ci-theme="finance"] .text-emerald-600,
 body[data-ci-theme="finance"] .text-emerald-500,
-body[data-ci-theme="finance"] .text-emerald-400 {
-  color: var(--fin-gain-text, #008236) !important;
+body[data-ci-theme="finance"] .text-emerald-400,
+body[data-ci-theme="finance"] .text-emerald-300 {
+  color: #047857 !important;
 }
 
 body[data-ci-theme="finance"] .text-rose-500,
@@ -740,38 +770,37 @@ body[data-ci-theme="finance"] .text-amber-400 {
   color: var(--fin-risk, #DC2626) !important;
 }
 
-/* Utility dual-color enforcement (Editorial Green + Orange, zero blue/purple/indigo) */
+/* ── Utility Theme Accent Enforcement (#EA580C / #C2410C / #FFF7ED) ── */
 body[data-ci-theme="utility"] .bg-indigo-600:not(:disabled),
 body[data-ci-theme="utility"] .bg-indigo-500:not(:disabled),
 body[data-ci-theme="utility"] .bg-blue-600:not(:disabled),
 body[data-ci-theme="utility"] .bg-blue-500:not(:disabled),
 body[data-ci-theme="utility"] .bg-sky-600:not(:disabled),
 body[data-ci-theme="utility"] .bg-sky-500:not(:disabled),
-body[data-ci-theme="utility"] .bg-emerald-600:not(:disabled),
-body[data-ci-theme="utility"] .bg-emerald-500:not(:disabled) {
-  background-color: var(--accent-green, #0E9F6E) !important;
-  border-color: var(--accent-green, #0E9F6E) !important;
-  color: #FFFFFF !important;
-}
-
-body[data-ci-theme="utility"] button.bg-emerald-600:hover:not(:disabled),
-body[data-ci-theme="utility"] button.bg-emerald-500:hover:not(:disabled),
-body[data-ci-theme="utility"] button.bg-blue-600:hover:not(:disabled),
-body[data-ci-theme="utility"] a.bg-emerald-600:hover,
-body[data-ci-theme="utility"] a.bg-emerald-500:hover {
-  background-color: #057A55 !important;
-  border-color: #057A55 !important;
-  color: #FFFFFF !important;
-}
-
 body[data-ci-theme="utility"] .bg-violet-600:not(:disabled),
 body[data-ci-theme="utility"] .bg-purple-600:not(:disabled),
 body[data-ci-theme="utility"] .bg-amber-600:not(:disabled),
-body[data-ci-theme="utility"] .bg-amber-500:not(:disabled),
 body[data-ci-theme="utility"] .bg-orange-600:not(:disabled),
-body[data-ci-theme="utility"] .bg-orange-500:not(:disabled) {
-  background-color: var(--accent-orange, #F06418) !important;
-  border-color: var(--accent-orange, #F06418) !important;
+body[data-ci-theme="utility"] .bg-orange-500:not(:disabled),
+body[data-ci-theme="utility"] .bg-emerald-600:not(:disabled):not(.tl-brand-naver),
+body[data-ci-theme="utility"] .bg-emerald-500:not(:disabled):not(.tl-brand-naver) {
+  background-color: #EA580C !important;
+  border-color: #EA580C !important;
+  color: #FFFFFF !important;
+}
+
+body[data-ci-theme="utility"] button.bg-indigo-600:hover:not(:disabled),
+body[data-ci-theme="utility"] button.bg-blue-600:hover:not(:disabled),
+body[data-ci-theme="utility"] button.bg-sky-600:hover:not(:disabled),
+body[data-ci-theme="utility"] button.bg-sky-500:hover:not(:disabled),
+body[data-ci-theme="utility"] button.bg-orange-600:hover:not(:disabled),
+body[data-ci-theme="utility"] button.bg-orange-500:hover:not(:disabled),
+body[data-ci-theme="utility"] button.bg-emerald-600:hover:not(:disabled):not(.tl-brand-naver),
+body[data-ci-theme="utility"] button.bg-emerald-500:hover:not(:disabled):not(.tl-brand-naver),
+body[data-ci-theme="utility"] a.bg-orange-600:hover,
+body[data-ci-theme="utility"] a.bg-emerald-600:hover:not(.tl-brand-naver) {
+  background-color: #C2410C !important;
+  border-color: #C2410C !important;
   color: #FFFFFF !important;
 }
 
@@ -782,15 +811,6 @@ body[data-ci-theme="utility"] .bg-red-600:not(:disabled) {
   color: #FFFFFF !important;
 }
 
-/* Clear disabled button contrast so disabled CTAs never look clickable */
-body[data-ci-theme] button:disabled,
-body[data-ci-theme] input[type="submit"]:disabled {
-  background-color: #E5E7EB !important;
-  border-color: #D1D5DB !important;
-  color: #6B7280 !important;
-  cursor: not-allowed !important;
-}
-
 body[data-ci-theme="utility"] .text-indigo-400,
 body[data-ci-theme="utility"] .text-indigo-500,
 body[data-ci-theme="utility"] .text-blue-400,
@@ -799,17 +819,16 @@ body[data-ci-theme="utility"] .text-sky-400,
 body[data-ci-theme="utility"] .text-sky-300,
 body[data-ci-theme="utility"] .text-emerald-400,
 body[data-ci-theme="utility"] .text-emerald-300,
-body[data-ci-theme="utility"] .text-teal-400 {
-  color: var(--accent-green-text, #047857) !important;
-}
-
+body[data-ci-theme="utility"] .text-teal-400,
 body[data-ci-theme="utility"] .text-amber-400,
 body[data-ci-theme="utility"] .text-amber-300,
 body[data-ci-theme="utility"] .text-orange-400,
+body[data-ci-theme="utility"] .text-orange-500,
+body[data-ci-theme="utility"] .text-orange-600,
 body[data-ci-theme="utility"] .text-violet-400,
 body[data-ci-theme="utility"] .text-violet-300,
 body[data-ci-theme="utility"] .text-purple-400 {
-  color: var(--accent-orange-text, #C2410C) !important;
+  color: #C2410C !important;
 }
 
 body[data-ci-theme="utility"] .text-amber-100\/80,
@@ -825,6 +844,73 @@ body[data-ci-theme="utility"] .text-red-500 {
   color: var(--fin-risk, #DC2626) !important;
 }
 
+/* ── Studio Theme Accent Enforcement (#2563EB / #1D4ED8 / #EFF6FF) ── */
+body[data-ci-theme="studio"] .bg-emerald-600:not(:disabled),
+body[data-ci-theme="studio"] .bg-emerald-500:not(:disabled),
+body[data-ci-theme="studio"] .bg-blue-600:not(:disabled),
+body[data-ci-theme="studio"] .bg-blue-500:not(:disabled),
+body[data-ci-theme="studio"] .bg-indigo-600:not(:disabled),
+body[data-ci-theme="studio"] .bg-indigo-500:not(:disabled),
+body[data-ci-theme="studio"] .bg-sky-600:not(:disabled),
+body[data-ci-theme="studio"] .bg-sky-500:not(:disabled),
+body[data-ci-theme="studio"] .bg-violet-600:not(:disabled),
+body[data-ci-theme="studio"] .bg-purple-600:not(:disabled) {
+  background-color: #2563EB !important;
+  border-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+body[data-ci-theme="studio"] button.bg-emerald-600:hover:not(:disabled),
+body[data-ci-theme="studio"] button.bg-emerald-500:hover:not(:disabled),
+body[data-ci-theme="studio"] button.bg-blue-600:hover:not(:disabled),
+body[data-ci-theme="studio"] button.bg-blue-500:hover:not(:disabled),
+body[data-ci-theme="studio"] button.bg-indigo-600:hover:not(:disabled),
+body[data-ci-theme="studio"] button.bg-sky-600:hover:not(:disabled),
+body[data-ci-theme="studio"] a.bg-emerald-600:hover,
+body[data-ci-theme="studio"] a.bg-blue-600:hover {
+  background-color: #1D4ED8 !important;
+  border-color: #1D4ED8 !important;
+  color: #FFFFFF !important;
+}
+
+body[data-ci-theme="studio"] .text-emerald-600,
+body[data-ci-theme="studio"] .text-emerald-500,
+body[data-ci-theme="studio"] .text-emerald-400,
+body[data-ci-theme="studio"] .text-emerald-300,
+body[data-ci-theme="studio"] .text-teal-400,
+body[data-ci-theme="studio"] .text-sky-600,
+body[data-ci-theme="studio"] .text-sky-500,
+body[data-ci-theme="studio"] .text-sky-400,
+body[data-ci-theme="studio"] .text-sky-300,
+body[data-ci-theme="studio"] .text-blue-600,
+body[data-ci-theme="studio"] .text-blue-500,
+body[data-ci-theme="studio"] .text-blue-400,
+body[data-ci-theme="studio"] .text-blue-300,
+body[data-ci-theme="studio"] .text-indigo-500,
+body[data-ci-theme="studio"] .text-indigo-400,
+body[data-ci-theme="studio"] .text-violet-400,
+body[data-ci-theme="studio"] .text-purple-400 {
+  color: #1D4ED8 !important;
+}
+
+body[data-ci-theme="studio"] .text-rose-400,
+body[data-ci-theme="studio"] .text-rose-300,
+body[data-ci-theme="studio"] .text-rose-200,
+body[data-ci-theme="studio"] .text-red-400,
+body[data-ci-theme="studio"] .text-red-500 {
+  color: var(--fin-risk, #DC2626) !important;
+}
+
+/* Clear disabled button contrast so disabled CTAs never look clickable */
+body[data-ci-theme] button:disabled,
+body[data-ci-theme] input[type="submit"]:disabled {
+  background-color: #E2E8F0 !important;
+  border-color: #CBD5E1 !important;
+  color: #64748B !important;
+  cursor: not-allowed !important;
+}
+
+/* Soft Tinted Badge/Panel Replacements for Dark Colored Backgrounds */
 body[data-ci-theme] .bg-emerald-950,
 body[data-ci-theme] .bg-emerald-950\/80,
 body[data-ci-theme] .bg-emerald-950\/70,
@@ -832,6 +918,7 @@ body[data-ci-theme] .bg-emerald-950\/60,
 body[data-ci-theme] .bg-emerald-950\/50,
 body[data-ci-theme] .bg-emerald-950\/40,
 body[data-ci-theme] .bg-sky-950,
+body[data-ci-theme] .bg-sky-950\/80,
 body[data-ci-theme] .bg-sky-950\/60,
 body[data-ci-theme] .bg-sky-950\/40,
 body[data-ci-theme] .bg-blue-950,
@@ -843,23 +930,29 @@ body[data-ci-theme] .bg-amber-950\/50,
 body[data-ci-theme] .bg-amber-950\/40,
 body[data-ci-theme] .bg-blue-600\/20,
 body[data-ci-theme] .bg-emerald-500\/15 {
-  background-color: var(--ci-surface-panel, #F9FAFB) !important;
+  background-color: var(--ci-accent-tint, #F8FAFC) !important;
+  border-color: var(--ci-accent-tint-border, #CBD5E1) !important;
 }
 
 body[data-ci-theme] .bg-rose-950,
-body[data-ci-theme] .bg-rose-950\/60 {
+body[data-ci-theme] .bg-rose-950\/60,
+body[data-ci-theme] .bg-rose-950\/30 {
   background-color: #FEF2F2 !important;
+  color: #B91C1C !important;
 }
 
 body[data-ci-theme] .border-emerald-800,
 body[data-ci-theme] .border-emerald-800\/80,
 body[data-ci-theme] .border-emerald-800\/40,
+body[data-ci-theme] .border-emerald-700\/70,
 body[data-ci-theme] .border-emerald-700\/60,
 body[data-ci-theme] .border-emerald-500\/50,
 body[data-ci-theme] .border-emerald-500\/40,
 body[data-ci-theme] .border-sky-800,
 body[data-ci-theme] .border-sky-800\/80,
+body[data-ci-theme] .border-sky-800\/70,
 body[data-ci-theme] .border-sky-800\/60,
+body[data-ci-theme] .border-sky-700\/70,
 body[data-ci-theme] .border-sky-400\/45,
 body[data-ci-theme] .border-blue-800,
 body[data-ci-theme] .border-blue-800\/60,
@@ -867,12 +960,44 @@ body[data-ci-theme] .border-violet-800\/80,
 body[data-ci-theme] .border-amber-800\/80,
 body[data-ci-theme] .border-amber-500\/50,
 body[data-ci-theme] .border-amber-500\/40 {
-  border-color: var(--ci-surface-border, #D1D5DB) !important;
+  border-color: var(--ci-accent-tint-border, #CBD5E1) !important;
 }
 
 body[data-ci-theme] .border-rose-500\/60,
-body[data-ci-theme] .border-rose-500\/50 {
+body[data-ci-theme] .border-rose-500\/50,
+body[data-ci-theme] .border-rose-800\/50 {
   border-color: #FCA5A5 !important;
+}
+
+/* Download action links inside result cards stay prominent theme CTA buttons */
+body[data-ci-theme] a[download].bg-slate-800 {
+  background-color: var(--ci-cta-bg, #2563EB) !important;
+  border: 1px solid var(--ci-cta-bg, #2563EB) !important;
+  color: #FFFFFF !important;
+}
+
+body[data-ci-theme] a[download].bg-slate-800:hover {
+  background-color: var(--ci-cta-hover, #1D4ED8) !important;
+  border-color: var(--ci-cta-hover, #1D4ED8) !important;
+  color: #FFFFFF !important;
+}
+
+/* Rest-area active tabs / chips -> Utility Theme Orange */
+body[data-ci-theme="utility"] .route-tab.is-active,
+body[data-ci-theme="utility"] .route-tab.is-active *,
+body[data-ci-theme="utility"] .persona-chip.is-active,
+body[data-ci-theme="utility"] .persona-chip.is-active *,
+body[data-ci-theme="utility"] .gps-btn.is-active,
+body[data-ci-theme="utility"] .gps-btn.is-active *,
+body[data-ci-theme="utility"] .legal-tab-btn.is-active {
+  color: #FFFFFF !important;
+}
+
+body[data-ci-theme="utility"] .route-tab.is-active,
+body[data-ci-theme="utility"] .persona-chip.is-active,
+body[data-ci-theme="utility"] .gps-btn.is-active {
+  background: #EA580C !important;
+  border-color: #EA580C !important;
 }
 
 @media print {
@@ -883,66 +1008,109 @@ body[data-ci-theme] .border-rose-500\/50 {
   }
 }
 
-/* ===== 2026-12 visibility patch ===== */
-input[type="text"],input[type="number"],input[type="search"],input[type="email"],input[type="url"],input[type="password"],textarea,select,
-body[data-ci-theme] input[type="text"],body[data-ci-theme] input[type="number"],body[data-ci-theme] input[type="search"],body[data-ci-theme] input[type="email"],body[data-ci-theme] input[type="url"],body[data-ci-theme] input[type="password"],body[data-ci-theme] textarea,body[data-ci-theme] select {
+/* ==========================================================================
+ * Tailwind CDN Runtime Dark-Surface Hard Override (Always Last!)
+ * Prevents any dark-mode remnant (.bg-slate-950/900/800, .bg-gray-950/900/800,
+ * .bg-zinc-900, .bg-neutral-900 and their opacity variants) from rendering
+ * black boxes on light tool pages.
+ * Excludes explicit .tl-btn-dark CTAs and fixed modal dim overlays.
+ * ========================================================================== */
+body[data-ci-theme] .bg-slate-950:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] .bg-slate-900:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] .bg-slate-800:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] .bg-gray-950:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] .bg-gray-900:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] .bg-gray-800:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] .bg-zinc-900:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] .bg-neutral-900:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class^="bg-slate-950"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class*=" bg-slate-950"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class^="bg-slate-900"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class*=" bg-slate-900"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class^="bg-slate-800"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class*=" bg-slate-800"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class^="bg-gray-950"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class*=" bg-gray-950"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class^="bg-gray-900"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class*=" bg-gray-900"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class^="bg-gray-800"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class*=" bg-gray-800"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class^="bg-zinc-900"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class*=" bg-zinc-900"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class^="bg-neutral-900"]:not(.tl-btn-dark):not(.fixed),
+body[data-ci-theme] [class*=" bg-neutral-900"]:not(.tl-btn-dark):not(.fixed) {
   background-color: #F8FAFC !important;
-  border: 1.5px solid #94A3B8 !important;
   color: #191F28 !important;
 }
-input[type="text"]:focus,input[type="number"]:focus,input[type="search"]:focus,input[type="email"]:focus,input[type="url"]:focus,input[type="password"]:focus,textarea:focus,select:focus,
-body[data-ci-theme] input[type="text"]:focus,body[data-ci-theme] input[type="number"]:focus,body[data-ci-theme] input[type="search"]:focus,body[data-ci-theme] input[type="email"]:focus,body[data-ci-theme] input[type="url"]:focus,body[data-ci-theme] input[type="password"]:focus,body[data-ci-theme] textarea:focus,body[data-ci-theme] select:focus {
+
+/* Top-level white work cards remain pure #FFFFFF with 1.5px #CBD5E1 border */
+body[data-ci-theme] main > div[class*="rounded-3xl"]:not(.tl-btn-dark),
+body[data-ci-theme] main > div[class*="rounded-2xl"]:not(.tl-btn-dark),
+body[data-ci-theme] main > section[class*="rounded-2xl"]:not(.tl-btn-dark),
+body[data-ci-theme] main > section > div[class*="rounded-2xl"]:not(.tl-btn-dark),
+body[data-ci-theme] > div[class*="max-w-"] > div[class*="rounded-2xl"]:not(.tl-btn-dark),
+body[data-ci-theme] > div[class*="max-w-"] > section[class*="rounded-2xl"]:not(.tl-btn-dark),
+body[data-ci-theme] .tl-card:not(.tl-btn-dark),
+body[data-ci-theme] .tl-result-card:not(.tl-btn-dark),
+body[data-ci-theme] .tl-chart-box:not(.tl-btn-dark),
+body[data-ci-theme] .card:not(.tl-btn-dark) {
   background-color: #FFFFFF !important;
-  border: 1.5px solid #0E9F6E !important;
-}
-body[data-ci-theme="finance"] input:focus,body[data-ci-theme="finance"] textarea:focus,body[data-ci-theme="finance"] select:focus {
-  border: 1.5px solid #008236 !important;
-}
-input::placeholder,textarea::placeholder,body[data-ci-theme] input::placeholder,body[data-ci-theme] textarea::placeholder {
-  color: #64748B !important;
-  opacity: 1;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #191F28 !important;
 }
 
-/* Light replacement for former dark boxes */
-.tl-light-box {
-  background-color: #F9FAFB !important;
+/* Secondary buttons originally styled with dark slate/gray classes -> Crisp white pill */
+body[data-ci-theme] button.bg-slate-800:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] button.bg-slate-900:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] button.bg-slate-950:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] button.bg-slate-700:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] button.bg-gray-800:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] button.bg-gray-900:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] a.bg-slate-800:not(.tl-btn-dark):not([download]),
+body[data-ci-theme] a.bg-slate-900:not(.tl-btn-dark):not([download]) {
+  background-color: #FFFFFF !important;
   border: 1px solid #CBD5E1 !important;
   color: #191F28 !important;
 }
-.tl-light-box .text-white,
-.tl-light-box [class*="text-slate-"],
-.tl-light-box [class*="text-gray-"] {
-  color: #191F28 !important;
-}
-body[data-ci-theme="finance"] .tl-light-box {
-  background-color: #ECFDF5 !important;
-  border: 1.5px solid #008236 !important;
-}
-body[data-ci-theme="finance"] .tl-light-box [class*="text-emerald"],
-body[data-ci-theme="finance"] .tl-light-box [class*="text-green"] {
-  color: #008236 !important;
-}
-.tl-cycle-badge {
-  background-color: #F1F5F9 !important;
-  color: #1E293B !important;
-  border: 1px solid #CBD5E1;
+
+body[data-ci-theme] button.bg-slate-800:hover:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] button.bg-slate-900:hover:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] button.bg-slate-950:hover:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] button.bg-slate-700:hover:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] a.bg-slate-800:hover:not(.tl-btn-dark):not([download]),
+body[data-ci-theme] [class*="hover:bg-slate-900"]:hover:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] [class*="hover:bg-slate-800"]:hover:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] [class*="hover:bg-slate-700"]:hover:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] [class*="hover:bg-gray-800"]:hover:not(.tl-btn-dark):not(:disabled),
+body[data-ci-theme] [class*="hover:bg-gray-700"]:hover:not(.tl-btn-dark):not(:disabled) {
+  background-color: var(--ci-accent-tint, #F1F5F9) !important;
+  border-color: var(--ci-accent, #94A3B8) !important;
+  color: var(--ci-accent-text, #191F28) !important;
 }
 
-/* Keyword studio: date + length boxes */
-#step2Section .bg-slate-900,
-#step2Section [class*="bg-slate-900"] {
-  background-color: #F9FAFB !important;
-  border: 1px solid #CBD5E1 !important;
-  color: #191F28 !important;
+/* Preserve dim overlay for modal backdrops */
+body[data-ci-theme] .fixed.inset-0.bg-slate-900\/60,
+body[data-ci-theme] .fixed.inset-0.bg-slate-900\/40,
+body[data-ci-theme] .fixed.inset-0.bg-slate-950\/70,
+body[data-ci-theme] .fixed.inset-0.bg-black\/50,
+body[data-ci-theme] .fixed.inset-0.bg-black\/60 {
+  background-color: rgba(25, 31, 40, 0.45) !important;
 }
-#btnToggleDateSettings { color: #191F28 !important; background-color: #F9FAFB !important; border: 1px solid #CBD5E1 !important; }
-#targetLengthInput { color: #047857 !important; }
 
-/* Rest-area active tabs / chips */
-.route-tab.is-active,.route-tab.is-active *,
-.persona-chip.is-active,.persona-chip.is-active *,
-.gps-btn.is-active,.gps-btn.is-active *,
-.legal-tab-btn.is-active {
+/* Preserve explicit dark CTA buttons */
+body[data-ci-theme] .tl-btn-dark {
+  background-color: var(--ci-cta-dark, #191F28) !important;
+  border-color: var(--ci-cta-dark, #191F28) !important;
   color: #FFFFFF !important;
 }
-.route-tab.is-active,.persona-chip.is-active,.gps-btn.is-active { background: #0E9F6E !important; border-color: #0E9F6E !important; }
+
+/* Guarantee theme hero tint wins over dark class normalization */
+body[data-ci-theme] .tl-hero-tint,
+body[data-ci-theme] main > div[class*="rounded-3xl"] > div:first-child[class*="border-b"],
+body[data-ci-theme] main > div[class*="rounded-2xl"] > div:first-child[class*="border-b"],
+body[data-ci-theme] > div[class*="max-w-"] > div[class*="rounded-2xl"] > div:first-child[class*="border-b"] {
+  background-color: var(--ci-accent-tint, #ECFDF5) !important;
+  border: 1px solid var(--ci-accent-tint-border, #A7F3D0) !important;
+  color: #191F28 !important;
+}
+

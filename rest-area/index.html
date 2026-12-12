@@ -129,31 +129,31 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="/css/tokens.css?v=1" />
-  <link rel="stylesheet" href="/css/master-ci.css?v=3" />
+  <link rel="stylesheet" href="/css/tokens.css?v=3" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=4" />
   <style>
     :root {
-      --bg-base: #FFFFFF;
+      --bg-base: #F3F5F8;
       --bg-surface: #FFFFFF;
-      --bg-surface-hover: #F9FAFB;
+      --bg-surface-hover: #FFF7ED;
       --bg-elevated: #FFFFFF;
-      --border-color: #E5E7EB;
-      --border-subtle: #E5E7EB;
-      --accent-sky: #0E9F6E;
-      --accent-sky-soft: #F9FAFB;
-      --accent-amber: #F06418;
-      --accent-amber-soft: #F9FAFB;
-      --accent-emerald: #047857;
-      --accent-emerald-soft: #F9FAFB;
+      --border-color: #CBD5E1;
+      --border-subtle: #E2E8F0;
+      --accent-sky: #EA580C;
+      --accent-sky-soft: #FFF7ED;
+      --accent-amber: #EA580C;
+      --accent-amber-soft: #FFF7ED;
+      --accent-emerald: #C2410C;
+      --accent-emerald-soft: #FFF7ED;
       --text-primary: #191F28;
       --text-secondary: #191F28;
       --text-muted: #6B7280;
       --kakao-bg: #FEE500;
       --kakao-text: #191919;
-      --naver-bg: #0E9F6E;
+      --naver-bg: #03C75A;
       --naver-text: #FFFFFF;
-      --radius-md: 4px;
-      --radius-lg: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
     }
 
     *,
@@ -225,9 +225,13 @@
       color: var(--text-muted);
     }
 
-    /* Brand Header */
+    /* Brand Header (Utility Theme Tint #FFF7ED) */
     .brand-bar {
-      padding: 10px 16px 10px;
+      margin: 10px 16px 12px;
+      padding: 14px 16px;
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;

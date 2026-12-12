@@ -135,8 +135,8 @@
   function showToast(msg, isError) {
     if (!el.toast) return;
     el.toast.textContent = msg;
-    el.toast.classList.toggle('border-rose-500/70', Boolean(isError));
-    el.toast.classList.toggle('border-emerald-500/60', !isError);
+    el.toast.classList.toggle('border-[#DC2626]', Boolean(isError));
+    el.toast.classList.toggle('border-[#2563EB]', !isError);
     el.toast.classList.add('is-visible');
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
@@ -178,13 +178,18 @@
 
   // ==================== Step 1: Keyword Exploration ====================
   function showStep1Status(type, htmlContent) {
-    el.step1Status.classList.remove('hidden', 'bg-rose-950/60', 'border', 'border-rose-500/50', 'text-rose-200', 'bg-sky-950/60', 'border-sky-500/50', 'text-sky-200', 'bg-emerald-950/60', 'border-emerald-500/50', 'text-emerald-200');
+    el.step1Status.classList.remove(
+      'hidden',
+      'bg-[#FEF2F2]', 'border', 'border-[#FCA5A5]', 'text-[#B91C1C]',
+      'bg-[#EFF6FF]', 'border-[#BFDBFE]', 'text-[#1D4ED8]',
+      'bg-[#ECFDF5]', 'border-[#A7F3D0]', 'text-[#047857]'
+    );
     if (type === 'error') {
-      el.step1Status.classList.add('bg-rose-950/60', 'border', 'border-rose-500/50', 'text-rose-200');
+      el.step1Status.classList.add('bg-[#FEF2F2]', 'border', 'border-[#FCA5A5]', 'text-[#B91C1C]');
     } else if (type === 'info') {
-      el.step1Status.classList.add('bg-sky-950/60', 'border', 'border-sky-500/50', 'text-sky-200');
+      el.step1Status.classList.add('bg-[#EFF6FF]', 'border', 'border-[#BFDBFE]', 'text-[#1D4ED8]');
     } else {
-      el.step1Status.classList.add('bg-emerald-950/60', 'border', 'border-emerald-500/50', 'text-emerald-200');
+      el.step1Status.classList.add('bg-[#ECFDF5]', 'border', 'border-[#A7F3D0]', 'text-[#047857]');
     }
     el.step1Status.innerHTML = htmlContent;
   }
@@ -196,12 +201,12 @@
 
   function getCompetitionBadgeHtml(ratio) {
     if (ratio <= 0.5) {
-      return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-700/70 font-mono font-bold text-xs">' + ratio.toFixed(2) + '</span>';
+      return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] font-mono font-bold text-xs">' + ratio.toFixed(2) + '</span>';
     }
     if (ratio <= 2.0) {
-      return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-sky-950 text-sky-300 border border-sky-700/70 font-mono font-bold text-xs">' + ratio.toFixed(2) + '</span>';
+      return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] font-mono font-bold text-xs">' + ratio.toFixed(2) + '</span>';
     }
-    return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700 font-mono font-semibold text-xs">' + ratio.toFixed(2) + '</span>';
+    return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#F8FAFC] text-[#475569] border border-[#CBD5E1] font-mono font-semibold text-xs">' + ratio.toFixed(2) + '</span>';
   }
 
   function renderKeywordTable() {
@@ -236,7 +241,7 @@
 
     if (visibleItems.length === 0) {
       el.keywordTableBody.innerHTML =
-        '<tr><td colspan="5" class="py-8 px-4 text-center text-xs text-slate-400">' +
+        '<tr><td colspan="5" class="py-8 px-4 text-center text-xs text-[#64748B]">' +
         '현재 필터 또는 제외어 조건에 해당하는 키워드가 없습니다. 필터를 변경하거나 제외어를 조정해 보세요.' +
         '</td></tr>';
       return;
@@ -245,30 +250,30 @@
     var rowsHtml = visibleItems.map(function (item) {
       var badgesHtml = '';
       if (item.badges.actionIntent) {
-        badgesHtml += '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-950 text-sky-300 border border-sky-700/70">행동의지</span>';
+        badgesHtml += '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">행동의지</span>';
       }
       if (item.badges.targetZone) {
-        badgesHtml += '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-700/70">공략구간</span>';
+        badgesHtml += '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]">공략구간</span>';
       }
 
       return (
-        '<tr class="hover:bg-slate-900/70 transition-colors">' +
+        '<tr class="hover:bg-[#F8FAFC] transition-colors">' +
           '<td class="py-3 px-4">' +
-            '<div class="font-bold text-slate-100">' + escapeHtml(item.relKeyword) + '</div>' +
+            '<div class="font-bold text-[#191F28]">' + escapeHtml(item.relKeyword) + '</div>' +
             (badgesHtml ? '<div class="flex flex-wrap gap-1 mt-1">' + badgesHtml + '</div>' : '') +
           '</td>' +
           '<td class="py-3 px-3 text-right whitespace-nowrap">' +
-            '<div class="font-mono font-bold text-slate-100">' + item.totalSearchCnt.toLocaleString('ko-KR') + '</div>' +
-            '<div class="font-mono text-[11px] text-slate-500">PC ' + item.pcSearchCnt.toLocaleString('ko-KR') + ' / MO ' + item.mobileSearchCnt.toLocaleString('ko-KR') + '</div>' +
+            '<div class="font-mono font-bold text-[#191F28]">' + item.totalSearchCnt.toLocaleString('ko-KR') + '</div>' +
+            '<div class="font-mono text-[11px] text-[#64748B]">PC ' + item.pcSearchCnt.toLocaleString('ko-KR') + ' / MO ' + item.mobileSearchCnt.toLocaleString('ko-KR') + '</div>' +
           '</td>' +
-          '<td class="py-3 px-3 text-right font-mono text-slate-300 whitespace-nowrap">' +
+          '<td class="py-3 px-3 text-right font-mono text-[#475569] whitespace-nowrap">' +
             item.docCount.toLocaleString('ko-KR') +
           '</td>' +
           '<td class="py-3 px-3 text-right whitespace-nowrap">' +
             getCompetitionBadgeHtml(item.competitionRatio) +
           '</td>' +
           '<td class="py-3 px-4 text-right whitespace-nowrap">' +
-            '<button type="button" class="btn-pick-keyword px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 hover:text-slate-950 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition-colors cursor-pointer" data-keyword="' + escapeHtml(item.relKeyword) + '" data-action-intent="' + (item.badges.actionIntent ? '1' : '0') + '">' +
+            '<button type="button" class="btn-pick-keyword px-3 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#2563EB] hover:text-white border border-[#BFDBFE] text-[#1D4ED8] text-xs transition-colors cursor-pointer" data-keyword="' + escapeHtml(item.relKeyword) + '" data-action-intent="' + (item.badges.actionIntent ? '1' : '0') + '">' +
               '이 키워드로 글쓰기 →' +
             '</button>' +
           '</td>' +
@@ -360,8 +365,8 @@
         'error',
         '<strong>키워드 조회에 실패했습니다.</strong> ' + escapeHtml(errMsg) +
         '<div class="mt-2 flex flex-wrap items-center gap-2">' +
-          '<span class="text-rose-200/80">대신 샘플 데이터로 전체 기능을 먼저 체험해 보실 수 있습니다.</span>' +
-          '<button type="button" id="btnFallbackSample" class="px-2.5 py-1 rounded-md bg-rose-900/70 hover:bg-rose-800 border border-rose-500/50 text-white font-bold cursor-pointer">샘플 데이터로 체험하기</button>' +
+          '<span class="text-[#991B1B]">대신 샘플 데이터로 전체 기능을 먼저 체험해 보실 수 있습니다.</span>' +
+          '<button type="button" id="btnFallbackSample" class="px-2.5 py-1 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white cursor-pointer">샘플 데이터로 체험하기</button>' +
         '</div>'
       );
       var fallbackBtn = document.getElementById('btnFallbackSample');
@@ -381,8 +386,8 @@
     el.workModeTabs.forEach(function (tab) {
       var active = tab.getAttribute('data-mode') === state.workMode;
       tab.className = active
-        ? 'work-mode-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-emerald-600 text-white transition-all cursor-pointer'
-        : 'work-mode-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-slate-200 transition-all cursor-pointer';
+        ? 'work-mode-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm bg-[#2563EB] text-white transition-all cursor-pointer'
+        : 'work-mode-tab py-2.5 px-3 rounded-lg text-xs sm:text-sm text-[#475569] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-all cursor-pointer';
     });
     el.createModePanel.classList.toggle('hidden', state.workMode !== 'create');
     el.rewriteModePanel.classList.toggle('hidden', state.workMode !== 'rewrite');
@@ -393,8 +398,8 @@
     el.articleTypeChips.forEach(function (chip) {
       var active = chip.getAttribute('data-type') === type;
       chip.className = active
-        ? 'article-type-chip px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition-colors cursor-pointer'
-        : 'article-type-chip px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-950 border border-slate-800 text-slate-300 hover:border-slate-600 transition-colors cursor-pointer';
+        ? 'article-type-chip px-3.5 py-2 rounded-xl text-xs bg-[#2563EB] border border-[#2563EB] text-white transition-colors cursor-pointer'
+        : 'article-type-chip px-3.5 py-2 rounded-xl text-xs bg-[#F8FAFC] border border-[#CBD5E1] text-[#191F28] hover:border-[#2563EB] hover:text-[#1D4ED8] transition-colors cursor-pointer';
     });
     el.autoIntentNotice.classList.toggle('hidden', !fromAutoIntent);
   }
@@ -404,8 +409,8 @@
     el.lengthPresetsContainer.innerHTML = cfg.presets.map(function (val) {
       var active = Number(state.targetLength) === val;
       var cls = active
-        ? 'length-preset-chip px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white cursor-pointer transition-colors'
-        : 'length-preset-chip px-2.5 py-1 rounded-lg text-xs font-semibold tl-light-box text-slate-700 hover:border-emerald-500 cursor-pointer transition-colors';
+        ? 'length-preset-chip px-2.5 py-1 rounded-lg text-xs bg-[#2563EB] border border-[#2563EB] text-white cursor-pointer transition-colors'
+        : 'length-preset-chip px-2.5 py-1 rounded-lg text-xs bg-white border border-[#CBD5E1] text-[#191F28] hover:border-[#2563EB] hover:text-[#1D4ED8] cursor-pointer transition-colors';
       return '<button type="button" class="' + cls + '" data-length="' + val + '">' + val.toLocaleString() + ' ' + cfg.unitShort + '</button>';
     }).join('');
   }
@@ -416,8 +421,8 @@
     el.platformChips.forEach(function (chip) {
       var active = chip.getAttribute('data-platform') === cfg.id;
       chip.className = active
-        ? 'platform-chip py-2 px-2 rounded-lg text-[11px] sm:text-xs font-extrabold bg-sky-600 text-white transition-colors cursor-pointer'
-        : 'platform-chip py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold text-slate-400 hover:text-slate-200 transition-colors cursor-pointer';
+        ? 'platform-chip py-2 px-2 rounded-lg text-[11px] sm:text-xs bg-[#2563EB] text-white transition-colors cursor-pointer'
+        : 'platform-chip py-2 px-2 rounded-lg text-[11px] sm:text-xs text-[#475569] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors cursor-pointer';
     });
 
     el.targetLengthInput.min = String(cfg.min);
@@ -447,8 +452,8 @@
   function updateApiKeyUI() {
     var hasKey = Boolean(state.geminiKey && state.geminiKey.trim().length > 0);
     el.apiKeyStatusDot.className = hasKey
-      ? 'w-2 h-2 rounded-full bg-emerald-400'
-      : 'w-2 h-2 rounded-full bg-slate-500';
+      ? 'w-2 h-2 rounded-full bg-[#2563EB]'
+      : 'w-2 h-2 rounded-full bg-[#94A3B8]';
     el.apiKeyStatusLabel.textContent = hasKey ? 'Gemini API 키 저장됨' : 'Gemini API 키 설정 (선택)';
     el.geminiKeyInput.value = state.geminiKey;
   }
@@ -629,8 +634,8 @@
         el.filterChips.forEach(function (c) {
           var active = c === chip;
           c.className = active
-            ? 'kw-filter-chip px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-colors cursor-pointer'
-            : 'kw-filter-chip px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 border border-slate-800 text-slate-300 hover:border-slate-600 transition-colors cursor-pointer';
+            ? 'kw-filter-chip px-3 py-1.5 rounded-lg text-xs bg-[#2563EB] border border-[#2563EB] text-white transition-colors cursor-pointer'
+            : 'kw-filter-chip px-3 py-1.5 rounded-lg text-xs bg-[#F8FAFC] border border-[#CBD5E1] text-[#191F28] hover:border-[#2563EB] hover:text-[#1D4ED8] transition-colors cursor-pointer';
         });
         renderKeywordTable();
       });

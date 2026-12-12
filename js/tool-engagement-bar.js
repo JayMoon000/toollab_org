@@ -41,83 +41,94 @@
     const style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = `
-      .teb-host-wrap {
-        width: 100%;
-        max-width: 680px;
-        margin: 28px auto 12px;
-        padding: 0 16px;
-        box-sizing: border-box;
-        font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif);
+      div.teb-host-wrap {
+        display: block !important;
+        width: 100% !important;
+        max-width: 680px !important;
+        margin: 28px auto 16px !important;
+        padding: 0 16px !important;
+        box-sizing: border-box !important;
+        font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif) !important;
         -webkit-font-smoothing: antialiased;
       }
-      .teb-card {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 14px 16px;
-        background: #F9FAFB;
-        border: 1px solid #D1D5DB;
-        color: #191F28;
-        border-radius: var(--radius-md, 4px);
-        box-sizing: border-box;
+      div.teb-host-wrap div.teb-card {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+        padding: 14px 16px !important;
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        border: 1.5px solid #CBD5E1 !important;
+        color: #191F28 !important;
+        border-radius: 10px !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
       }
-      .teb-btn {
-        appearance: none;
-        -webkit-appearance: none;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        min-height: 44px;
-        padding: 10px 18px;
-        border-radius: var(--radius-md, 4px);
-        font-family: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', sans-serif);
-        font-size: 13.5px;
-        font-weight: 400;
-        line-height: 1.2;
-        letter-spacing: 0em;
-        cursor: pointer;
-        user-select: none;
-        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-        box-sizing: border-box;
-        white-space: nowrap;
-        flex: 1 1 auto;
-        max-width: 280px;
+      div.teb-host-wrap button.teb-btn {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        min-height: 44px !important;
+        margin: 0 !important;
+        padding: 10px 18px !important;
+        border-radius: 8px !important;
+        font-family: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', sans-serif) !important;
+        font-size: 13.5px !important;
+        font-weight: 400 !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0em !important;
+        cursor: pointer !important;
+        user-select: none !important;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease !important;
+        box-sizing: border-box !important;
+        white-space: nowrap !important;
+        flex: 1 1 200px !important;
+        max-width: 280px !important;
+        width: auto !important;
       }
-      .teb-btn:focus-visible {
-        outline: 2px solid var(--ci-accent, #0E9F6E);
-        outline-offset: 2px;
+      div.teb-host-wrap button.teb-btn:focus-visible {
+        outline: 2px solid var(--ci-accent, #059669) !important;
+        outline-offset: 2px !important;
       }
-      .teb-btn-like {
-        background: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        color: #191F28;
+      div.teb-host-wrap button.teb-btn-like {
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        border: 1.5px solid #CBD5E1 !important;
+        color: #191F28 !important;
       }
-      .teb-btn-like:hover:not(.is-liked) {
-        background: #ECFDF5;
-        border-color: #047857;
-        color: #047857;
+      div.teb-host-wrap button.teb-btn-like:hover:not(.is-liked) {
+        background: var(--ci-accent-tint, #ECFDF5) !important;
+        background-color: var(--ci-accent-tint, #ECFDF5) !important;
+        border-color: var(--ci-accent, #059669) !important;
+        color: var(--ci-accent-text, #047857) !important;
       }
-      .teb-btn-like.is-liked {
-        background: #ECFDF5;
-        border-color: #047857;
-        color: #047857;
-        cursor: default;
+      div.teb-host-wrap button.teb-btn-like.is-liked {
+        background: var(--ci-accent-tint, #ECFDF5) !important;
+        background-color: var(--ci-accent-tint, #ECFDF5) !important;
+        border-color: var(--ci-accent, #059669) !important;
+        color: var(--ci-accent-text, #047857) !important;
+        cursor: default !important;
       }
-      .teb-like-count {
-        font-variant-numeric: tabular-nums;
+      div.teb-host-wrap .teb-like-count {
+        font-variant-numeric: tabular-nums !important;
       }
-      .teb-btn-share {
-        background: #0E9F6E;
-        border: 1px solid #0E9F6E;
-        color: #FFFFFF;
+      div.teb-host-wrap button.teb-btn-share {
+        background: var(--ci-accent, #059669) !important;
+        background-color: var(--ci-accent, #059669) !important;
+        border: 1.5px solid var(--ci-accent, #059669) !important;
+        color: #FFFFFF !important;
       }
-      .teb-btn-share:hover {
-        background: #047857;
-        border-color: #047857;
-        color: #FFFFFF;
+      div.teb-host-wrap button.teb-btn-share:hover {
+        background: var(--ci-accent-text, #047857) !important;
+        background-color: var(--ci-accent-text, #047857) !important;
+        border-color: var(--ci-accent-text, #047857) !important;
+        color: #FFFFFF !important;
       }
       @keyframes tebHeartPop {
         0% { transform: scale(1); }
@@ -134,10 +145,10 @@
         bottom: 28px;
         transform: translate(-50%, 16px);
         z-index: 99999;
-        background: var(--text-primary, #191F28);
+        background: #191F28;
         color: #FFFFFF;
-        border: 1px solid var(--text-primary, #191F28);
-        border-radius: var(--radius-md, 4px);
+        border: 1px solid #191F28;
+        border-radius: 6px;
         padding: 11px 20px;
         font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', sans-serif);
         font-size: 13px;
@@ -158,14 +169,15 @@
         transform: translate(-50%, 0);
       }
       @media (max-width: 480px) {
-        .teb-card {
-          padding: 12px;
-          gap: 8px;
+        div.teb-host-wrap div.teb-card {
+          padding: 12px !important;
+          gap: 8px !important;
         }
-        .teb-btn {
-          font-size: 13px;
-          padding: 10px 14px;
-          max-width: none;
+        div.teb-host-wrap button.teb-btn {
+          font-size: 13px !important;
+          padding: 10px 14px !important;
+          flex: 1 1 100% !important;
+          max-width: none !important;
         }
       }
       @media print {

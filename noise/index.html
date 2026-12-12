@@ -32,8 +32,8 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="/css/tokens.css?v=2" />
-  <link rel="stylesheet" href="/css/master-ci.css?v=2" />
+  <link rel="stylesheet" href="/css/tokens.css?v=3" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=4" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -52,7 +52,7 @@
     
 
     body {
-      background-color: #FFFFFF;
+      background-color: #F3F5F8;
       color: #191F28;
       -webkit-tap-highlight-color: transparent;
     }
@@ -116,53 +116,53 @@
 </head>
 <body data-ci-theme="utility" class="min-h-screen flex flex-col antialiased">
 
-  <!-- 상단 헤더 (360px 모바일 대응 반응형) -->
+  <!-- 상단 헤더 (360px 모바일 대응 반응형 · Utility 테마 틴트 #FFF7ED) -->
   <header class="w-full max-w-2xl mx-auto pt-4 pb-3 px-4 no-print">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+    <div class="tl-hero-tint bg-[#FFF7ED] border border-[#FED7AA] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
       <!-- 좌측: 아이콘 + 타이틀 -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="w-10 h-10 rounded-xl bg-white border border-[#FED7AA] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-[#EA580C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold text-slate-100 leading-snug tracking-tight">
+          <h1 class="text-base sm:text-lg text-[#191F28] leading-snug tracking-tight">
             층간소음 측정 &amp; 소명 리포트
           </h1>
-          <p class="text-[11px] sm:text-xs text-slate-400 leading-tight mt-0.5">
+          <p class="text-[11px] sm:text-xs text-[#6B7280] leading-tight mt-0.5">
             설치·가입 없이 즉시 측정 · 무료 A4 PDF 발급
           </p>
         </div>
       </div>
 
       <!-- 우측: 주/야간 법정 기준 배지 -->
-      <div id="timeModeBadge" class="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-1.5 rounded-full bg-slate-950 border border-slate-700/80 text-[11px] sm:text-xs text-slate-200 shrink-0">
-        <span id="timeModeDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+      <div id="timeModeBadge" class="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-1.5 rounded-full bg-white border border-[#FED7AA] text-[11px] sm:text-xs text-[#C2410C] shrink-0">
+        <span id="timeModeDot" class="w-2 h-2 rounded-full bg-[#EA580C] animate-pulse shrink-0"></span>
         <span id="timeModeText" class="whitespace-nowrap font-medium">기준 계산 중...</span>
       </div>
     </div>
 
     <!-- 비개발자 AI 코딩 학습용 안내 배너 -->
-    <div class="mt-3 rounded-xl bg-slate-900/65 border border-slate-800/90 px-3.5 py-2.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+    <div class="mt-3 rounded-xl bg-white border border-[#CBD5E1] px-3.5 py-2.5 text-[11px] sm:text-xs text-[#64748B] leading-relaxed">
       <p>
         본 도구는 비개발자 AI 코딩 학습용 샘플로 제작된 참고용 측정기이며, 공인 소음계를 대체하지 않습니다.<br class="hidden sm:inline" />
-        제작 과정 및 전체 코드 가이드는 <a href="https://cafe.naver.com/f-e/cafes/31814740/menus/15" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 underline font-semibold transition-colors">네이버 카페 '로드빌더 툴랩'</a>에서 확인하실 수 있습니다.
+        제작 과정 및 전체 코드 가이드는 <a href="https://cafe.naver.com/f-e/cafes/31814740/menus/15" target="_blank" rel="noopener noreferrer" class="text-[#C2410C] hover:underline font-semibold transition-colors">네이버 카페 '로드빌더 툴랩'</a>에서 확인하실 수 있습니다.
       </p>
     </div>
 
     <!-- 3단계 진행 탭 (모바일 360px 말줄임 방지) -->
     <nav class="grid grid-cols-3 gap-1.5 sm:gap-2 mt-4" aria-label="진행 단계">
-      <div id="stepTab1" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-slate-950 border border-[#0E9F6E] text-emerald-400 text-xs sm:text-sm font-semibold transition-colors">
-        <span id="stepNum1" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+      <div id="stepTab1" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-[#FFF7ED] border border-[#EA580C] text-[#C2410C] text-xs sm:text-sm font-semibold transition-colors">
+        <span id="stepNum1" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#EA580C] text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
         <span class="whitespace-nowrap">환경 체크</span>
       </div>
-      <div id="stepTab2" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-white border border-[#D1D5DB] text-slate-400 text-xs sm:text-sm font-medium transition-colors">
-        <span id="stepNum2" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-slate-800 border border-[#D1D5DB] text-slate-400 text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+      <div id="stepTab2" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-white border border-[#CBD5E1] text-[#64748B] text-xs sm:text-sm font-medium transition-colors">
+        <span id="stepNum2" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#F8FAFC] border border-[#CBD5E1] text-[#64748B] text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
         <span class="whitespace-nowrap">영점·측정</span>
       </div>
-      <div id="stepTab3" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-white border border-[#D1D5DB] text-slate-400 text-xs sm:text-sm font-medium transition-colors">
-        <span id="stepNum3" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-slate-800 border border-[#D1D5DB] text-slate-400 text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
+      <div id="stepTab3" class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl bg-white border border-[#CBD5E1] text-[#64748B] text-xs sm:text-sm font-medium transition-colors">
+        <span id="stepNum3" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#F8FAFC] border border-[#CBD5E1] text-[#64748B] text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
         <span class="whitespace-nowrap">A4 리포트</span>
       </div>
     </nav>

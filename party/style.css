@@ -2,37 +2,39 @@
  * Depends on /css/tokens.css + /css/master-ci.css
  */
 :root {
-  --bg: var(--bg-base, #FFFFFF);
-  --surface: var(--bg-base, #FFFFFF);
-  --surface-alt: var(--bg-subtle, #F9FAFB);
-  --border: var(--border-hairline, #E5E7EB);
-  --border-strong: var(--border-strong, #D1D5DB);
+  --bg: var(--tool-bg-canvas, #F3F5F8);
+  --surface: var(--tool-card-bg, #FFFFFF);
+  --surface-alt: var(--tool-subpanel-bg, #F8FAFC);
+  --border: var(--tool-card-border, #CBD5E1);
+  --border-strong: #94A3B8;
   --text: var(--text-primary, #191F28);
   --text-muted: var(--text-secondary, #6B7280);
 
-  --accent-green: var(--accent-green, #0E9F6E);
-  --accent-green-hover: var(--accent-green-text, #047857);
-  --accent-green-soft: #F9FAFB;
-  --accent-green-ink: var(--accent-green-text, #047857);
+  /* Utility Theme: Tangerine Orange (#EA580C / #C2410C / #FFF7ED) */
+  --accent-green: var(--theme-utility-main, #EA580C);
+  --accent-green-hover: var(--theme-utility-dark, #C2410C);
+  --accent-green-soft: var(--theme-utility-tint, #FFF7ED);
+  --accent-green-border: var(--theme-utility-border, #FED7AA);
+  --accent-green-ink: var(--theme-utility-dark, #C2410C);
 
-  --accent-orange: var(--accent-orange, #F06418);
-  --accent-orange-hover: var(--accent-orange-text, #C2410C);
+  --accent-orange: var(--theme-utility-main, #EA580C);
+  --accent-orange-hover: var(--theme-utility-dark, #C2410C);
 
-  --chip-border: var(--border-strong, #D1D5DB);
-  --chip-inactive-bg: #F9FAFB;
-  --chip-inactive-border: #E5E7EB;
-  --chip-inactive-text: #6B7280;
+  --chip-border: #CBD5E1;
+  --chip-inactive-bg: #F8FAFC;
+  --chip-inactive-border: #CBD5E1;
+  --chip-inactive-text: #64748B;
 
   --danger: var(--fin-risk, #DC2626);
   --danger-border: #FCA5A5;
   --danger-bg: #FEF2F2;
   --on-accent: #FFFFFF;
   --backdrop: rgba(25, 31, 40, 0.45);
-  --rule: 1px solid var(--border-hairline, #E5E7EB);
+  --rule: 1px solid #FED7AA;
 
   --font-sans: var(--font-body, 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif);
   --font-serif: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', 'Pretendard Variable', sans-serif);
-  --radius: var(--radius-md, 4px);
+  --radius: 8px;
 }
 
 * {
@@ -142,11 +144,13 @@ body {
   font-size: 12px;
 }
 
-/* ───────── 매스트헤드 헤더 ───────── */
+/* ───────── 매스트헤드 헤더 (Utility 테마 #FFF7ED 포인트 배너) ───────── */
 .header {
-  border-top: var(--rule);
-  padding-top: 16px;
-  margin-bottom: 24px;
+  background: var(--accent-green-soft, #FFF7ED);
+  border: 1px solid var(--accent-green-border, #FED7AA);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
 }
 
 .header-meta {
@@ -205,11 +209,11 @@ body {
   line-height: 1.6;
 }
 
-/* ───────── 카드 컨테이너 (순백색 + 1px 연회색 테두리) ───────── */
+/* ───────── 카드 컨테이너 (순백색 + 1.5px #CBD5E1 테두리) ───────── */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--surface, #FFFFFF);
+  border: 1.5px solid var(--border, #CBD5E1);
+  border-radius: 12px;
   padding: 20px;
   margin-bottom: 16px;
 }
@@ -309,14 +313,15 @@ button {
 }
 
 .btn-primary {
-  background: var(--accent-green);
-  border-color: var(--accent-green);
-  color: var(--on-accent);
+  background: #EA580C;
+  border: 1px solid #EA580C;
+  color: #FFFFFF;
 }
 
 .btn-primary:hover {
-  background: var(--accent-green-hover);
-  border-color: var(--accent-green-hover);
+  background: #C2410C;
+  border-color: #C2410C;
+  color: #FFFFFF;
 }
 
 .btn-secondary {
@@ -437,7 +442,7 @@ button {
 }
 
 .sub-panel {
-  background: var(--bg);
+  background: var(--surface-alt, #F8FAFC);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px;
@@ -510,7 +515,7 @@ button {
 }
 
 .expense-card {
-  background: var(--bg);
+  background: var(--surface-alt, #F8FAFC);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px;
@@ -642,15 +647,15 @@ button {
 }
 
 .stat-box {
-  background: var(--bg);
+  background: var(--surface-alt, #F8FAFC);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 12px 14px;
 }
 
 .stat-box--highlight {
-  background: var(--surface);
-  border-color: var(--accent-orange);
+  background: var(--accent-green-soft, #FFF7ED);
+  border-color: var(--accent-orange, #EA580C);
 }
 
 .stat-box .label {
@@ -959,50 +964,49 @@ button {
 }
 
 /* ───────── 공용 모듈 라이트 CI 조화 오버라이드 ───────── */
-body.party-light .teb-host-wrap {
-  max-width: 740px;
-  margin: 20px auto 8px;
-  padding: 0;
+body.party-light div.teb-host-wrap {
+  max-width: 740px !important;
+  margin: 22px auto 12px !important;
+  padding: 0 !important;
 }
 
-body.party-light .teb-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+body.party-light div.teb-host-wrap div.teb-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  gap: 10px !important;
 }
 
-body.party-light .teb-btn {
-  border-radius: var(--radius);
+body.party-light div.teb-host-wrap button.teb-btn {
+  border-radius: 8px !important;
+  padding: 10px 18px !important;
+  min-height: 44px !important;
 }
 
-body.party-light .teb-btn-like {
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
+body.party-light div.teb-host-wrap button.teb-btn-like {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #191F28 !important;
 }
 
-body.party-light .teb-btn-like:hover:not(.is-liked) {
-  background: var(--surface);
-  border-color: var(--accent-orange);
-  color: var(--accent-orange);
+body.party-light div.teb-host-wrap button.teb-btn-like:hover:not(.is-liked),
+body.party-light div.teb-host-wrap button.teb-btn-like.is-liked {
+  background: #FFF7ED !important;
+  border-color: #EA580C !important;
+  color: #C2410C !important;
 }
 
-body.party-light .teb-btn-like.is-liked {
-  background: var(--surface-alt);
-  border-color: var(--accent-orange);
-  color: var(--accent-orange);
+body.party-light div.teb-host-wrap button.teb-btn-share {
+  background: #EA580C !important;
+  border: 1.5px solid #EA580C !important;
+  color: #FFFFFF !important;
 }
 
-body.party-light .teb-btn-share {
-  background: var(--accent-green);
-  border: 1px solid var(--accent-green);
-  color: var(--on-accent);
-}
-
-body.party-light .teb-btn-share:hover {
-  background: var(--accent-green-hover);
-  border-color: var(--accent-green-hover);
-  color: var(--on-accent);
+body.party-light div.teb-host-wrap button.teb-btn-share:hover {
+  background: #C2410C !important;
+  border-color: #C2410C !important;
+  color: #FFFFFF !important;
 }
 
 body.party-light .teb-toast {
