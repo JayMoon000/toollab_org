@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,11 +8,6 @@
   <meta name="keywords" content="2048 game, play 2048, 2048 online, 2048 puzzle, unblocked games, 2048 strategy, ToolLab" />
   
       <!-- Tailwind CDN & Config -->
-      <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="stylesheet" href="/css/tokens.css?v=1" />
-    <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -40,29 +35,32 @@
   <!-- Google AdSense Official Loader -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <style>
+    /* 1. 배경 격자 셀 (빈 칸) 스타일 복구 */
     .grid-cell {
-      background-color: var(--bg-subtle, #F9FAFB);
-      border: 1px solid var(--border-hairline, #E5E7EB);
+      background-color: rgba(30, 41, 59, 0.5); /* slate-800/50 */
+      border: 1px solid rgba(51, 65, 85, 0.4); /* slate-700/40 */
     }
-    .tile-2 { background-color: #F9FAFB; color: #191F28; border: 1px solid #D1D5DB; }
-    .tile-4 { background-color: #E5E7EB; color: #191F28; border: 1px solid #D1D5DB; }
-    .tile-8 { background-color: #FED7AA; color: #191F28; border: 1px solid #F06418; }
-    .tile-16 { background-color: #FDBA74; color: #191F28; border: 1px solid #F06418; }
-    .tile-32 { background-color: #F06418; color: #FFFFFF; border: 1px solid #C2410C; }
-    .tile-64 { background-color: #C2410C; color: #FFFFFF; border: 1px solid #9A3412; }
-    .tile-128 { background-color: #A7F3D0; color: #191F28; border: 1px solid #0E9F6E; font-size: 1.2rem; }
-    .tile-256 { background-color: #6EE7B7; color: #191F28; border: 1px solid #0E9F6E; font-size: 1.2rem; }
-    .tile-512 { background-color: #0E9F6E; color: #FFFFFF; border: 1px solid #047857; font-size: 1.2rem; }
-    .tile-1024 { background-color: #047857; color: #FFFFFF; border: 1px solid #047857; font-size: 1.05rem; }
-    .tile-2048 { background-color: #191F28; color: #FFFFFF; border: 1px solid #191F28; font-size: 1.05rem; }
+
+    /* 2. 2048 숫자 타일 스타일 (다크 테마 톤앤매너) */
+    .tile-2 { background-color: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .tile-4 { background-color: #334155; color: #f8fafc; border: 1px solid #475569; }
+    .tile-8 { background-color: #ea580c; color: #ffffff; font-weight: 800; box-shadow: 0 0 10px rgba(234, 88, 12, 0.3); }
+    .tile-16 { background-color: #f97316; color: #ffffff; font-weight: 800; box-shadow: 0 0 12px rgba(249, 115, 22, 0.4); }
+    .tile-32 { background-color: #e11d48; color: #ffffff; font-weight: 800; box-shadow: 0 0 14px rgba(225, 29, 72, 0.4); }
+    .tile-64 { background-color: #ef4444; color: #ffffff; font-weight: 800; box-shadow: 0 0 16px rgba(239, 68, 68, 0.5); }
+    .tile-128 { background-color: #eab308; color: #0f172a; font-weight: 900; font-size: 1.25rem; box-shadow: 0 0 18px rgba(234, 179, 8, 0.5); }
+    .tile-256 { background-color: #facc15; color: #0f172a; font-weight: 900; font-size: 1.25rem; box-shadow: 0 0 20px rgba(250, 204, 21, 0.6); }
+    .tile-512 { background-color: #06b6d4; color: #ffffff; font-weight: 900; font-size: 1.25rem; box-shadow: 0 0 22px rgba(6, 182, 212, 0.6); }
+    .tile-1024 { background-color: #3b82f6; color: #ffffff; font-weight: 900; font-size: 1.1rem; box-shadow: 0 0 24px rgba(59, 130, 246, 0.7); }
+    .tile-2048 { background-color: #8b5cf6; color: #ffffff; font-weight: 900; font-size: 1.1rem; box-shadow: 0 0 28px rgba(139, 92, 246, 0.8); }
   </style>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
 </head>
-<body data-ci-theme="utility" class="min-h-screen py-6 px-4 antialiased">
+<body class="bg-slate-950 text-slate-200 min-h-screen py-6 px-4 font-sans antialiased">
   <div class="max-w-md mx-auto">
     
     <!-- Main Game Card -->
-    <div class="bg-slate-900 rounded-2xl  border border-slate-800 p-5 sm:p-6">
+    <div class="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 p-5 sm:p-6">
       
       <!-- Header Controls -->
       <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
@@ -83,7 +81,7 @@
             <div class="text-[9px] uppercase font-bold text-slate-500">Score</div>
             <div id="score" class="text-sm font-black text-blue-400 font-mono">0</div>
           </div>
-          <button id="restart-btn" class="px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors ">
+          <button id="restart-btn" class="px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors shadow-sm">
             New Game
           </button>
         </div>
@@ -118,7 +116,7 @@
         <div id="game-over" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-4 text-center z-20">
           <h2 class="text-2xl font-black text-slate-100 mb-1">Game Over</h2>
           <p class="text-xs text-slate-400 mb-4">No more valid moves available on the grid.</p>
-          <button id="retry-btn" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors ">
+          <button id="retry-btn" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition-colors shadow-sm">
             Try Again
           </button>
         </div>
@@ -132,14 +130,9 @@
     </div>
 
     <!-- Strategy & Reference Guide -->
-    <section class="tl-guide-wrap" aria-label="2048 Strategy Guide">
-      <details class="tl-guide-accordion">
-        <summary class="tl-guide-summary">
-          <span>2048 Strategy Guide &amp; Tile Progression Reference</span>
-        </summary>
-        <article class="tl-guide-body space-y-6">
+    <article class="mt-8 space-y-6 text-xs md:text-sm text-slate-400 leading-relaxed">
       
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 ">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md">
         <h2 class="text-base font-extrabold text-slate-100 mb-3 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-blue-500"></span>
           The Corner Anchoring Strategy
@@ -151,7 +144,7 @@
         </ul>
       </section>
 
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 ">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md">
         <h2 class="text-base font-extrabold text-slate-100 mb-3 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           2048 Tile Progression Hierarchy
@@ -198,15 +191,25 @@
       </section>
 
     </article>
-      </details>
-    </section>
 
     <!-- Standard Minimal Footer -->
     
 
-          <footer class="site-footer" role="contentinfo">
-      <div class="footer-inner">
-        <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
+      <footer class="mt-12 pt-6 pb-8 border-t border-slate-800 text-xs text-slate-500">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+        <div class="space-y-0.5">
+          <p class="font-bold text-slate-400">ToolLab.org · Instant Micro Toolkit</p>
+          <p class="text-[11px]">Zero server latency · Client-side computational execution</p>
+        </div>
+        <div class="flex items-center gap-3 font-semibold text-slate-400">
+          <a href="../about.html" class="hover:text-emerald-400 transition-colors">About</a>
+        <span>·</span>
+        <a href="../contact.html" class="hover:text-emerald-400 transition-colors">Contact</a>
+        <span>·</span>
+        <a href="../privacy.html" class="hover:text-emerald-400 transition-colors">Privacy</a>
+        <span>·</span>
+        <a href="../terms.html" class="hover:text-emerald-400 transition-colors">Terms</a>
+        </div>
       </div>
     </footer>
 
