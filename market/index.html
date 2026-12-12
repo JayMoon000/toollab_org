@@ -138,6 +138,31 @@
     #map { touch-action: none !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .market-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+    .market-search-bar #searchInput {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+    }
+    .market-search-bar #geoBtn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .market-search-bar {
+        width: auto;
+      }
+      .market-search-bar #searchInput {
+        flex: 0 1 16rem;
+        width: 16rem;
+      }
+    }
   </style>
   <meta name="google-adsense-account" content="ca-pub-1512367949140208" />
   <!-- Google AdSense Official Loader -->
@@ -160,9 +185,9 @@
         </div>
         <span data-pwa-install-slot></span>
       </div>
-      <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+      <div class="market-search-bar flex items-center gap-2 w-full sm:w-auto min-w-0 justify-between sm:justify-end">
         <input type="text" id="searchInput" placeholder="시장명 또는 지역(시·군·구) 검색" 
-               class="bg-[#F8FAFC] border border-[#94A3B8] text-sm rounded-lg px-3 py-1.5 focus:outline-none flex-1 sm:w-64 text-[#191F28] placeholder-[#64748B]">
+               class="bg-[#F8FAFC] border border-[#94A3B8] text-sm rounded-lg px-3 py-1.5 focus:outline-none flex-auto min-w-0 w-full sm:w-64 text-[#191F28] placeholder-[#64748B]">
         <button id="geoBtn" title="내 위치 반경 30km 찾기" class="bg-[#DB2777] hover:bg-[#BE185D] text-xs px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1 text-white shrink-0 whitespace-nowrap cursor-pointer">
           <span id="geoIcon">📍</span> <span id="geoBtnText">내 주변</span>
         </button>

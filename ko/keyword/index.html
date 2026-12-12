@@ -161,6 +161,57 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
+    .kw-header-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .kw-header-brand {
+      order: 1;
+      margin-right: auto;
+    }
+    .kw-header-nav {
+      order: 2;
+    }
+    .kw-header-install {
+      order: 3;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .kw-header-install:not(:has(button)) {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .kw-header-inner {
+        min-height: 0;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        flex-wrap: wrap;
+        row-gap: 10px;
+        column-gap: 8px;
+      }
+      .kw-header-brand {
+        order: 1;
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-right: 0;
+      }
+      .kw-header-install {
+        order: 2;
+        margin-left: auto;
+      }
+      .kw-header-nav {
+        order: 3;
+        flex: 1 0 100%;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid #E2E8F0;
+        flex-wrap: wrap;
+      }
+    }
   </style>
 
   <script src="/js/analytics.js"></script>
@@ -171,8 +222,8 @@
 
   <!-- Top Sticky Header -->
   <header class="border-b border-[#CBD5E1] bg-white sticky top-0 z-40">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
+    <div class="kw-header-inner max-w-5xl mx-auto px-4">
+      <div class="kw-header-brand flex items-center gap-3 min-w-0">
         <a href="/ko" class="flex items-center gap-2.5 select-none group shrink-0">
           <svg class="w-8 h-8 transform group-hover:scale-105 transition-transform duration-200" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="36" height="36" rx="9" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" />
@@ -190,12 +241,15 @@
         </a>
       </div>
 
-      <nav class="flex items-center gap-1.5 text-[11px] font-bold" aria-label="워크플로우 단계 이동">
+      <nav class="kw-header-nav flex items-center gap-1.5 text-[11px] font-bold" aria-label="워크플로우 단계 이동">
         <a href="#step1Section" class="px-2.5 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] hover:bg-[#DBEAFE] transition-colors whitespace-nowrap">1. 탐색</a>
         <a href="#step2Section" class="px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-[#CBD5E1] text-[#191F28] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors whitespace-nowrap">2. 세팅</a>
         <a href="#step3Section" class="px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-[#CBD5E1] text-[#191F28] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors whitespace-nowrap">3. 생성·반출</a>
-        <span data-pwa-install-slot></span>
       </nav>
+
+      <div class="kw-header-install">
+        <span data-pwa-install-slot></span>
+      </div>
     </div>
   </header>
 
