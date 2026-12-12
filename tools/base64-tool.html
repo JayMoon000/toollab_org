@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -23,6 +23,11 @@
   <meta name="keywords" content="base64 encode, base64 decode, base64 converter, url safe base64, data uri generator, client-side base64, ToolLab" />
   
       <!-- Tailwind CDN & Config -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -51,11 +56,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
 </head>
-<body class="bg-slate-950 text-slate-200 min-h-screen py-6 px-4 font-sans antialiased">
+<body class="bg-slate-950 text-slate-200 min-h-screen py-6 px-4 font-sans antialiased" data-ci-theme="utility">
   <div class="max-w-4xl mx-auto">
     
     <!-- Main Card -->
-    <div class="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 p-5 md:p-7">
+    <div class="bg-slate-900 rounded-2xl  border border-slate-800 p-5 md:p-7">
       
       <!-- Header -->
       <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
@@ -79,7 +84,7 @@
       <!-- Mode & Option Controls -->
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4 bg-slate-950/60 p-3 rounded-xl border border-slate-800">
         <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
-          <button id="modeEncode" class="px-3 py-1.5 rounded-md text-xs font-bold transition-all bg-blue-600 text-white shadow-sm">Encode</button>
+          <button id="modeEncode" class="px-3 py-1.5 rounded-md text-xs font-bold transition-all bg-blue-600 text-white ">Encode</button>
           <button id="modeDecode" class="px-3 py-1.5 rounded-md text-xs font-bold transition-all text-slate-400 hover:text-slate-200">Decode</button>
         </div>
         
@@ -136,7 +141,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-4 text-xs">
         <div class="p-2.5 bg-slate-950/60 border border-slate-800 rounded-lg text-center">
           <span class="text-slate-400 block mb-0.5 text-[11px] uppercase">Execution Runtime</span>
-          <span class="font-bold text-emerald-400 text-sm">Client-Side (Local)</span>
+          <span class="font-bold text-emerald-400 text-sm">Private (In-Browser)</span>
         </div>
         <div class="p-2.5 bg-slate-950/60 border border-slate-800 rounded-lg text-center">
           <span class="text-slate-400 block mb-0.5 text-[11px] uppercase">Storage Delta</span>
@@ -151,10 +156,13 @@
     </div>
 
     <!-- SEO & Technical Documentation -->
-    <article class="mt-8 space-y-6 text-xs md:text-sm text-slate-400 leading-relaxed">
+    <section class="tl-guide-wrap">
+      <details class="tl-guide-accordion">
+        <summary class="tl-guide-summary"><span>Detailed Usage Guide, Reference Table &amp; FAQ</span></summary>
+        <article class="tl-guide-body space-y-6">
       
       <!-- Comparison Matrix -->
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 ">
         <h2 class="text-base font-extrabold text-slate-100 mb-3 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-blue-500"></span>
           Standard vs. URL-Safe Base64 Character Set Matrix
@@ -193,7 +201,7 @@
       </section>
 
       <!-- Practical Guides -->
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md space-y-3">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6  space-y-3">
         <h2 class="text-base font-extrabold text-slate-100 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           Base64 In Web Architecture
@@ -215,7 +223,7 @@
       
 
       <!-- FAQ -->
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 ">
         <h2 class="text-base font-extrabold text-slate-100 mb-4 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
           Frequently Asked Questions
@@ -234,25 +242,15 @@
       </section>
 
     </article>
+      </details>
+    </section>
 
     <!-- Footer -->
-    <footer class="mt-12 pt-6 pb-8 border-t border-slate-800 text-xs text-slate-500">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
-        <div class="space-y-0.5">
-          <p class="font-bold text-slate-400">ToolLab.org · Instant Micro Toolkit</p>
-          <p class="text-[11px]">Zero server latency · Client-side computational execution</p>
-        </div>
-        <div class="flex items-center gap-3 font-semibold text-slate-400">
-          <a href="../about.html" class="hover:text-emerald-400 transition-colors">About</a>
-        <span>·</span>
-        <a href="../contact.html" class="hover:text-emerald-400 transition-colors">Contact</a>
-        <span>·</span>
-        <a href="../privacy.html" class="hover:text-emerald-400 transition-colors">Privacy</a>
-        <span>·</span>
-        <a href="../terms.html" class="hover:text-emerald-400 transition-colors">Terms</a>
-        </div>
-      </div>
-    </footer>
+      <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
+    </div>
+  </footer>
 
   </div>
 
@@ -338,13 +336,13 @@
     function setMode(newMode) {
       mode = newMode;
       if (mode === "encode") {
-        modeEncodeBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold transition-all bg-blue-600 text-white shadow-sm";
+        modeEncodeBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold transition-all bg-blue-600 text-white ";
         modeDecodeBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold transition-all text-slate-400 hover:text-slate-200";
         inputLabel.textContent = "Plain Text";
         outputLabel.textContent = "Base64 Result";
         dataUriWrap.classList.remove("hidden");
       } else {
-        modeDecodeBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold transition-all bg-blue-600 text-white shadow-sm";
+        modeDecodeBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold transition-all bg-blue-600 text-white ";
         modeEncodeBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold transition-all text-slate-400 hover:text-slate-200";
         inputLabel.textContent = "Base64 String";
         outputLabel.textContent = "Decoded Plain Text";
@@ -404,7 +402,7 @@
     });
 
     // Sample payload init
-    sourceText.value = "Welcome to ToolLab! Fast, client-side, zero-server-cost developer utilities.";
+    sourceText.value = "Welcome to ToolLab! Fast, private, free instant online utilities.";
     processConversion();
   </script>
   <script src="../js/related-tools.js"></script>

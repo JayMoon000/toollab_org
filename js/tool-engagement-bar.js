@@ -47,7 +47,7 @@
         margin: 28px auto 12px;
         padding: 0 16px;
         box-sizing: border-box;
-        font-family: -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+        font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif);
         -webkit-font-smoothing: antialiased;
       }
       .teb-card {
@@ -57,10 +57,9 @@
         justify-content: center;
         gap: 10px;
         padding: 14px 16px;
-        background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
-        border: 1px solid rgba(51, 65, 85, 0.85);
-        border-radius: 16px;
-        box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.45);
+        background: var(--bg-base, #FFFFFF);
+        border: 1px solid var(--border-hairline, #E5E7EB);
+        border-radius: var(--radius-md, 4px);
         box-sizing: border-box;
       }
       .teb-btn {
@@ -72,67 +71,57 @@
         gap: 8px;
         min-height: 44px;
         padding: 10px 18px;
-        border-radius: 12px;
-        font-family: inherit;
+        border-radius: var(--radius-md, 4px);
+        font-family: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', sans-serif);
         font-size: 13.5px;
-        font-weight: 700;
+        font-weight: 400;
         line-height: 1.2;
-        letter-spacing: -0.01em;
+        letter-spacing: 0em;
         cursor: pointer;
         user-select: none;
-        transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
         box-sizing: border-box;
         white-space: nowrap;
         flex: 1 1 auto;
         max-width: 280px;
       }
       .teb-btn:focus-visible {
-        outline: 2px solid #38bdf8;
+        outline: 2px solid var(--ci-accent, #0E9F6E);
         outline-offset: 2px;
       }
-      .teb-btn:active {
-        transform: scale(0.97);
-      }
       .teb-btn-like {
-        background: rgba(15, 23, 42, 0.9);
-        border: 1px solid #334155;
-        color: #f1f5f9;
+        background: var(--bg-base, #FFFFFF);
+        border: 1px solid var(--border-hairline, #E5E7EB);
+        color: var(--text-primary, #191F28);
       }
       .teb-btn-like:hover:not(.is-liked) {
-        background: rgba(30, 41, 59, 0.95);
-        border-color: rgba(244, 63, 94, 0.55);
-        color: #fda4af;
-        box-shadow: 0 0 16px rgba(244, 63, 94, 0.15);
+        background: var(--bg-subtle, #F9FAFB);
+        border-color: var(--accent-orange, #F06418);
+        color: var(--accent-orange-text, #C2410C);
       }
       .teb-btn-like.is-liked {
-        background: rgba(244, 63, 94, 0.16);
-        border-color: rgba(244, 63, 94, 0.6);
-        color: #fda4af;
+        background: var(--bg-subtle, #F9FAFB);
+        border-color: var(--accent-orange, #F06418);
+        color: var(--accent-orange-text, #C2410C);
         cursor: default;
-        box-shadow: 0 0 18px rgba(244, 63, 94, 0.18);
-      }
-      .teb-btn-like.is-liked:active {
-        transform: none;
       }
       .teb-like-count {
         font-variant-numeric: tabular-nums;
-        font-weight: 800;
       }
       .teb-btn-share {
-        background: rgba(56, 189, 248, 0.14);
-        border: 1px solid rgba(56, 189, 248, 0.45);
-        color: #38bdf8;
+        background: var(--bg-base, #FFFFFF);
+        border: 1px solid var(--ci-accent, #0E9F6E);
+        color: var(--ci-accent-text, #047857);
       }
       .teb-btn-share:hover {
-        background: rgba(56, 189, 248, 0.24);
-        border-color: rgba(56, 189, 248, 0.75);
-        color: #e0f2fe;
-        box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+        background: var(--ci-accent, #0E9F6E);
+        border-color: var(--ci-accent, #0E9F6E);
+        color: #FFFFFF;
       }
       @keyframes tebHeartPop {
         0% { transform: scale(1); }
-        40% { transform: scale(1.28); }
-        70% { transform: scale(0.92); }
+        40% { transform: scale(1.22); }
+        70% { transform: scale(0.94); }
         100% { transform: scale(1); }
       }
       .teb-pop {
@@ -144,16 +133,15 @@
         bottom: 28px;
         transform: translate(-50%, 16px);
         z-index: 99999;
-        background: rgba(15, 23, 42, 0.96);
-        color: #f8fafc;
-        border: 1px solid rgba(56, 189, 248, 0.5);
-        border-radius: 999px;
+        background: var(--text-primary, #191F28);
+        color: #FFFFFF;
+        border: 1px solid var(--text-primary, #191F28);
+        border-radius: var(--radius-md, 4px);
         padding: 11px 20px;
-        font-family: -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Pretendard", "Noto Sans KR", sans-serif;
+        font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', sans-serif);
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 400;
         line-height: 1.4;
-        box-shadow: 0 12px 30px rgba(2, 6, 23, 0.65);
         pointer-events: none;
         opacity: 0;
         visibility: hidden;

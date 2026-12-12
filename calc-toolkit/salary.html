@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FCFCFA" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -35,11 +35,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/calc-toolkit-salary.png" />
 
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
 
   <link rel="stylesheet" href="/calc-toolkit/assets/css/style.css?v=3" />
   <meta name="google-adsense-account" content="ca-pub-1512367949140208" />
@@ -80,7 +80,7 @@
   }
   </script>
 </head>
-<body class="calc-light">
+<body class="calc-light" data-ci-theme="finance">
   <header class="site-header">
     <nav class="top-nav" aria-label="상단 탐색">
       <div class="top-nav-left">
@@ -91,7 +91,7 @@
         <a href="/calc-toolkit" class="nav-link">툴랩 금융계산기</a>
       </div>
       <div class="top-nav-right">
-        <span class="nav-tag">100% 브라우저 연산 · 서버 전송 없음</span>
+        <span class="nav-tag">설치·가입 없이 즉시 계산</span>
         <a href="/ko" class="home-hub-link">실용 툴 허브</a>
         <span data-pwa-install-slot></span>
       </div>
@@ -322,18 +322,9 @@
 
   <script src="/js/tool-engagement-bar.js" data-tool-id="calc-toolkit-salary" data-title="2026 연봉 실수령액 계산기 · 툴랩 금융계산기 | Toollab by RB" data-description="2026년 4대 보험 및 근로소득 간이세액 기준 월 실수령액을 1초 만에 계산하세요." data-url="https://toollab.org/calc-toolkit/salary.html" data-lang="ko"></script>
 
-  <footer class="footer">
+    <footer class="site-footer" role="contentinfo">
     <div class="footer-inner">
-      <nav class="footer-links" aria-label="서비스 안내 및 정책">
-        <button type="button" class="footer-link-btn" data-policy-tab="about">서비스소개</button>
-        <span class="sep">|</span>
-        <button type="button" class="footer-link-btn" data-policy-tab="contact">문의</button>
-        <span class="sep">|</span>
-        <button type="button" class="footer-link-btn" data-policy-tab="privacy">개인정보처리방침</button>
-        <span class="sep">|</span>
-        <button type="button" class="footer-link-btn" data-policy-tab="terms">이용약관</button>
-      </nav>
-      <p>© 2026 Toollab by RB · ToolLab.org · 서버 전송 없는 100% 브라우저 연산 무료 금융계산기</p>
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
     </div>
   </footer>
 

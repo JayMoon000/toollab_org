@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,6 +12,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/default.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./js/analytics.js"></script>
 
@@ -31,8 +36,8 @@
   }
   </script>
 </head>
-<body class="bg-slate-950 text-slate-200 min-h-screen py-8 px-4 font-sans antialiased flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-300">
-  <div class="max-w-3xl mx-auto w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-10 shadow-xl space-y-8">
+<body class="bg-slate-950 text-slate-200 min-h-screen py-8 px-4 font-sans antialiased flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-300" data-ci-theme="utility">
+  <div class="max-w-3xl mx-auto w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-10  space-y-8">
     
     <!-- Top Header Bar -->
     <div class="flex items-center justify-between pb-5 border-b border-slate-800">
@@ -40,17 +45,17 @@
         &larr; Back to ToolLab
       </a>
       <span class="text-xs font-mono text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-800/80">
-        Architecture: Client-Side Only
+        Architecture: Instant Browser Mode
       </span>
     </div>
 
     <!-- Hero Title -->
     <div>
       <h1 class="text-3xl font-black text-slate-100 tracking-tight">
-        About <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">ToolLab.org</span>
+        About <span class="text-[#047857]">ToolLab.org</span>
       </h1>
       <p class="text-sm md:text-base text-slate-400 mt-2">
-        A curated suite of instant web utilities designed around a radical premise: zero server latency, zero account barriers, and absolute client-side data privacy.
+        A curated suite of instant web utilities designed around a radical premise: instant results, zero account barriers, and complete on-device data privacy.
       </p>
     </div>
 
@@ -69,7 +74,7 @@
       <section class="space-y-2">
         <h2 class="text-base font-extrabold text-slate-200 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          2. The 100% Client-Side Architecture
+          2. The 브라우저 즉시 실행 Architecture
         </h2>
         <p>
           Every calculator, transformer, formatter, and image optimization routine on ToolLab runs entirely within your device's browser sandbox using standard HTML5, modern ECMAScript, Web Canvas, and WebAssembly. 
@@ -82,7 +87,7 @@
       <section class="space-y-2">
         <h2 class="text-base font-extrabold text-slate-200 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          3. Zero-Server-Cost Engineering
+          3. No-Signup Free Engineering
         </h2>
         <p>
           By offloading computational workloads directly to user hardware, ToolLab operates on a sustainable, cost-effective infrastructure powered by static CDNs and Edge DNS. This decoupled design ensures our utilities remain perpetually free, lightning-fast, and completely independent of expensive server clusters.
@@ -110,8 +115,10 @@
 
   </div>
 
-  <footer class="mt-8 text-center text-xs text-slate-600">
-    &copy; 2026 ToolLab.org. All rights reserved.
+    <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
+    </div>
   </footer>
 </body>
 </html>

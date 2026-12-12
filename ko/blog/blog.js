@@ -1,14 +1,178 @@
-// ko/blog/blog.js — Vanilla JS: hero carousel, category filter (bar + sidebar sync), reading progress, TOC scroll-spy
+// ko/blog/blog.js — Vanilla JS: category filter + 5-item pagination (Master CI), reading progress & TOC scroll-spy
 (function () {
   'use strict';
+
+  var PAGE_SIZE = 5;
+
   var ready = function (fn) {
-    if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn);
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
   };
 
   ready(function () {
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* 1. 읽기 진행률 바 */
+    /* 1. 블로그 메인: 카테고리 필터 + 화살표 페이지네이션 (페이지당 5개) */
+    var listEl = document.querySelector('[data-blog-list]');
+    if (listEl) {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.cat-tab[data-track]'));
+      var cards = Array.prototype.slice.call(listEl.querySelectorAll('.post-card-minimal[data-track]'));
+      var statusEl = document.querySelector('[data-result-count]');
+      var paginationEl = document.querySelector('[data-pagination]');
+      var prevBtn = paginationEl ? paginationEl.querySelector('[data-page-prev]') : null;
+      var nextBtn = paginationEl ? paginationEl.querySelector('[data-page-next]') : null;
+      var numbersEl = paginationEl ? paginationEl.querySelector('[data-page-numbers]') : null;
+      var barWrap = document.querySelector('[data-category-bar]');
+
+      var activeTrack = 'all';
+      var currentPage = 1;
+
+      var getFilteredCards = function (track) {
+        if (track === 'all') return cards;
+        return cards.filter(function (card) {
+          return card.dataset.track === track;
+        });
+      };
+
+      var scrollToListTop = function () {
+        if (!barWrap) return;
+        var rect = barWrap.getBoundingClientRect();
+        if (rect.top < 0) {
+          var targetY = window.scrollY + rect.top - 8;
+          window.scrollTo({
+            top: Math.max(0, targetY),
+            behavior: reduceMotion ? 'auto' : 'smooth'
+          });
+        }
+      };
+
+      var renderPagination = function (totalPages) {
+        if (!paginationEl) return;
+        paginationEl.dataset.activeTrack = activeTrack;
+
+        if (totalPages <= 1) {
+          paginationEl.hidden = true;
+          return;
+        }
+        paginationEl.hidden = false;
+
+        if (prevBtn) {
+          prevBtn.disabled = currentPage <= 1;
+        }
+        if (nextBtn) {
+          nextBtn.disabled = currentPage >= totalPages;
+        }
+
+        if (numbersEl) {
+          numbersEl.innerHTML = '';
+          for (var p = 1; p <= totalPages; p++) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'page-num' + (p === currentPage ? ' active' : '');
+            btn.dataset.page = String(p);
+            btn.textContent = String(p);
+            if (p === currentPage) {
+              btn.setAttribute('aria-current', 'page');
+            }
+            btn.setAttribute('aria-label', p + '페이지');
+            numbersEl.appendChild(btn);
+          }
+        }
+      };
+
+      var render = function (shouldScroll) {
+        var matched = getFilteredCards(activeTrack);
+        var total = matched.length;
+        var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        var start = (currentPage - 1) * PAGE_SIZE;
+        var end = start + PAGE_SIZE;
+
+        // 모든 카드 숨김 처리 후 현재 페이지 슬라이스만 노출
+        cards.forEach(function (card) {
+          card.hidden = true;
+        });
+        for (var i = start; i < Math.min(end, total); i++) {
+          matched[i].hidden = false;
+        }
+
+        // 카테고리 탭 활성 상태 동기화
+        tabs.forEach(function (tab) {
+          var isActive = tab.dataset.track === activeTrack;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        // 상태 카운터 갱신
+        if (statusEl) {
+          statusEl.textContent = '총 ' + total + '편 · ' + currentPage + ' / ' + totalPages;
+        }
+
+        renderPagination(totalPages);
+
+        if (shouldScroll) {
+          scrollToListTop();
+        }
+      };
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var nextTrack = tab.dataset.track || 'all';
+          if (nextTrack === activeTrack && currentPage === 1) return;
+          activeTrack = nextTrack;
+          currentPage = 1; // 카테고리 필터 전환 시 1페이지로 자동 초기화
+          if (history.replaceState) {
+            var nextUrl = activeTrack === 'all' ? location.pathname : location.pathname + '#' + activeTrack;
+            history.replaceState(null, '', nextUrl);
+          }
+          render(true);
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          if (currentPage > 1) {
+            currentPage -= 1;
+            render(true);
+          }
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          var totalPages = Math.max(1, Math.ceil(getFilteredCards(activeTrack).length / PAGE_SIZE));
+          if (currentPage < totalPages) {
+            currentPage += 1;
+            render(true);
+          }
+        });
+      }
+
+      if (numbersEl) {
+        numbersEl.addEventListener('click', function (e) {
+          var btn = e.target.closest('.page-num[data-page]');
+          if (!btn) return;
+          var targetPage = parseInt(btn.dataset.page, 10);
+          if (!isNaN(targetPage) && targetPage !== currentPage) {
+            currentPage = targetPage;
+            render(true);
+          }
+        });
+      }
+
+      // 초기 URL 해시(#dev, #finance) 반영
+      var initialHash = location.hash.replace('#', '');
+      if (initialHash === 'dev' || initialHash === 'finance') {
+        activeTrack = initialHash;
+      }
+
+      render(false);
+    }
+
+    /* 2. 아티클 읽기 진행률 바 (개별 글 페이지용) */
     var bar = document.getElementById('reading-progress');
     if (bar) {
       var ticking = false;
@@ -18,110 +182,14 @@
         ticking = false;
       };
       window.addEventListener('scroll', function () {
-        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
       }, { passive: true });
     }
 
-    /* 2. 히어로 캐러셀 — 슬라이드는 index.html의 [data-hero-slide]로 정의 (featured.json → scripts/build_blog.py) */
-    var carousel = document.querySelector('[data-hero-carousel]');
-    if (carousel) {
-      var track = carousel.querySelector('.hero-track');
-      var slides = carousel.querySelectorAll('[data-hero-slide]');
-      var dots = carousel.querySelectorAll('.hero-dot');
-      var total = slides.length, cur = 0, timer = null, INTERVAL = 6000;
-
-      var go = function (i) {
-        cur = (i + total) % total;
-        track.style.transform = 'translateX(' + (-100 * cur) + '%)';
-        slides.forEach(function (s, k) {
-          s.setAttribute('aria-hidden', k === cur ? 'false' : 'true');
-          var links = s.querySelectorAll('a');
-          for (var j = 0; j < links.length; j++) links[j].tabIndex = k === cur ? 0 : -1;
-        });
-        dots.forEach(function (d, k) { d.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
-      };
-      var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
-      var play = function () {
-        stop();
-        if (total > 1 && !reduceMotion) timer = setInterval(function () { go(cur + 1); }, INTERVAL);
-      };
-
-      if (total <= 1) {
-        carousel.querySelectorAll('.hero-btn, .hero-dots').forEach(function (el) { el.hidden = true; });
-      }
-      var prev = carousel.querySelector('.hero-prev'), next = carousel.querySelector('.hero-next');
-      if (prev) prev.addEventListener('click', function () { go(cur - 1); play(); });
-      if (next) next.addEventListener('click', function () { go(cur + 1); play(); });
-      dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); play(); }); });
-
-      carousel.addEventListener('mouseenter', stop);
-      carousel.addEventListener('mouseleave', play);
-      carousel.addEventListener('focusin', stop);
-      carousel.addEventListener('focusout', play);
-      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else play(); });
-      carousel.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') { go(cur - 1); play(); }
-        else if (e.key === 'ArrowRight') { go(cur + 1); play(); }
-      });
-
-      // 모바일 스와이프 (Pointer Events: 터치/마우스 공용, 세로 스크롤은 유지)
-      var viewport = carousel.querySelector('.hero-viewport');
-      var sx = 0, sy = 0, dx = 0, dragging = false, moved = false;
-      viewport.addEventListener('pointerdown', function (e) {
-        sx = e.clientX; sy = e.clientY; dx = 0; dragging = true; moved = false; stop();
-      });
-      viewport.addEventListener('pointermove', function (e) {
-        if (!dragging) return;
-        dx = e.clientX - sx;
-        var dy = e.clientY - sy;
-        if (!moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { dragging = false; return; }
-        if (Math.abs(dx) > 8) moved = true;
-      });
-      var end = function () {
-        if (dragging && Math.abs(dx) > 48) go(cur + (dx < 0 ? 1 : -1));
-        dragging = false;
-        play();
-      };
-      viewport.addEventListener('pointerup', end);
-      viewport.addEventListener('pointercancel', end);
-      viewport.addEventListener('click', function (e) {
-        if (moved && Math.abs(dx) > 8) { e.preventDefault(); e.stopPropagation(); }
-        moved = false;
-      }, true);
-
-      go(0); play();
-    }
-
-    /* 3. 카테고리 필터 (상단 탭 + 사이드바 메뉴 동기화) */
-    var btns = document.querySelectorAll('.filter-btn, .side-cat-btn');
-    var items = document.querySelectorAll('.post-list .post-item, .post-grid .post-card');
-    if (btns.length && items.length) {
-      var count = document.querySelector('.result-count');
-      var apply = function (target) {
-        var shown = 0;
-        btns.forEach(function (b) {
-          var on = b.dataset.track === target;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        items.forEach(function (item) {
-          var ok = target === 'all' || item.dataset.track === target;
-          item.hidden = !ok;
-          if (ok) shown++;
-        });
-        if (count) count.textContent = shown + '편의 글';
-      };
-      btns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          apply(b.dataset.track);
-          if (history.replaceState) history.replaceState(null, '', b.dataset.track === 'all' ? location.pathname : '#' + b.dataset.track);
-        });
-      });
-      var h = location.hash.replace('#', '');
-      if (h === 'dev' || h === 'finance') apply(h);
-    }
-
-    /* 4. 아티클 TOC 스크롤 연동 (PC 사이드바) */
+    /* 3. 아티클 TOC 스크롤 연동 (개별 글 페이지용) */
     var tocLinks = document.querySelectorAll('.toc-aside .toc-list a');
     if (tocLinks.length && 'IntersectionObserver' in window) {
       var map = {};
@@ -129,23 +197,28 @@
       tocLinks.forEach(function (a) {
         var id = decodeURIComponent((a.getAttribute('href') || '').slice(1));
         var el = document.getElementById(id);
-        if (el) { map[id] = a; heads.push(el); }
+        if (el) {
+          map[id] = a;
+          heads.push(el);
+        }
       });
       var setActive = function (id) {
         tocLinks.forEach(function (a) { a.classList.remove('is-active'); });
         if (map[id]) map[id].classList.add('is-active');
       };
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+        entries.forEach(function (en) {
+          if (en.isIntersecting) setActive(en.target.id);
+        });
       }, { rootMargin: '-90px 0px -65% 0px', threshold: 0 });
       heads.forEach(function (el) { io.observe(el); });
       if (heads.length) setActive(heads[0].id);
     }
 
-    // 모바일 TOC: 항목 선택 시 닫기
     document.querySelectorAll('.toc-mobile a').forEach(function (a) {
       a.addEventListener('click', function () {
-        var d = a.closest('details'); if (d) d.removeAttribute('open');
+        var d = a.closest('details');
+        if (d) d.removeAttribute('open');
       });
     });
   });

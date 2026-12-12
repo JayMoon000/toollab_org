@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://toollab.org/ko/keyword" />
   <link rel="alternate" hreflang="ko" href="https://toollab.org/ko/keyword" />
 
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -118,6 +118,11 @@
   }
   </script>
 
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -133,13 +138,13 @@
     };
   </script>
   <style>
-    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    
     html {
       scroll-behavior: smooth;
     }
     body {
-      background-color: #020617;
-      color: #e2e8f0;
+      background-color: #FFFFFF;
+      color: #191F28;
       -webkit-tap-highlight-color: transparent;
     }
     .kw-toast {
@@ -162,7 +167,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
 </head>
-<body class="bg-slate-950 text-slate-200 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-600 selection:text-white">
+<body data-ci-theme="utility" class="min-h-screen flex flex-col antialiased">
 
   <!-- Top Sticky Header -->
   <header class="border-b border-slate-800/80 bg-slate-900/75 backdrop-blur sticky top-0 z-40">
@@ -202,7 +207,7 @@
           <span>네이버 키워드 분석 + 원고 프롬프트 · AI 스튜디오</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-black text-slate-100 tracking-tight leading-snug">
-          틈새 키워드 탐색기 &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">원고 생성·리라이팅</span>
+          틈새 키워드 탐색기 &amp; <span class="text-[#047857]">원고 생성·리라이팅</span>
         </h1>
         <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
           검색량·블로그 문서수로 경쟁강도가 낮은 키워드를 고르고, 네이버 블로그·워드프레스 맞춤형 원고와 쓰레드·인스타 요약까지 한 번에 완성하세요.
@@ -215,7 +220,7 @@
   <main class="max-w-5xl mx-auto px-4 pb-14 space-y-6 flex-1 w-full">
 
     <!-- ==================== STEP 1: 틈새 키워드 탐색 ==================== -->
-    <section id="step1Section" class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+    <section id="step1Section" class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6  space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-800/90">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 text-xs font-black flex items-center justify-center shrink-0">1</span>
@@ -254,7 +259,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
         <div class="md:col-span-7 flex gap-2">
           <input type="text" id="seedKeywordInput" maxlength="50" placeholder="씨드 키워드 입력 (예: 청년월세지원, ISA 계좌, 자동차세 연납)" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
-          <button type="button" id="btnSearchKeyword" class="px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-extrabold text-sm transition-colors shadow-sm shrink-0 cursor-pointer disabled:cursor-not-allowed">
+          <button type="button" id="btnSearchKeyword" class="px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-extrabold text-sm transition-colors  shrink-0 cursor-pointer disabled:cursor-not-allowed">
             조회하기
           </button>
         </div>
@@ -317,7 +322,7 @@
     </section>
 
     <!-- ==================== STEP 2: 작업 모드 · 글 유형 · 플랫폼 세팅 ==================== -->
-    <section id="step2Section" class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+    <section id="step2Section" class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6  space-y-5">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-800/90">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 text-xs font-black flex items-center justify-center shrink-0">2</span>
@@ -459,7 +464,7 @@
     </section>
 
     <!-- ==================== STEP 3: 실행 · 원고 반출 & OSMU 변환 ==================== -->
-    <section id="step3Section" class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+    <section id="step3Section" class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6  space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-800/90">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 text-xs font-black flex items-center justify-center shrink-0">3</span>
@@ -501,11 +506,11 @@
 
       <!-- Two Execution Action Buttons -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button type="button" id="btnCopyPrompt" class="py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-colors shadow-lg shadow-emerald-950/30 flex items-center justify-center gap-2 cursor-pointer">
+        <button type="button" id="btnCopyPrompt" class="py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-colors  shadow-emerald-950/30 flex items-center justify-center gap-2 cursor-pointer">
           <span>📋 실행 프롬프트 생성 및 복사</span>
           <span class="text-[11px] px-1.5 py-0.5 rounded bg-emerald-950/25 font-bold">무료</span>
         </button>
-        <button type="button" id="btnGenerateAi" class="py-3.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:bg-slate-800 disabled:text-slate-500 text-white font-extrabold text-sm transition-colors shadow-lg shadow-sky-950/30 flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed">
+        <button type="button" id="btnGenerateAi" class="py-3.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:bg-slate-800 disabled:text-slate-500 text-white font-extrabold text-sm transition-colors  shadow-sky-950/30 flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed">
           <span id="btnGenerateAiText">⚡ AI로 바로 원고 생성</span>
           <span class="text-[11px] px-1.5 py-0.5 rounded bg-sky-950/40 font-bold">BYOK</span>
         </button>
@@ -585,7 +590,12 @@
     </section>
 
     <!-- ==================== SEO / GEO 상세 사용법 및 FAQ 섹션 ==================== -->
-    <article class="rounded-2xl bg-slate-900/60 border border-slate-800/90 p-5 sm:p-6 space-y-6 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+    <section class="tl-guide-wrap" aria-label="틈새 키워드 선정 원리 및 FAQ">
+      <details class="tl-guide-accordion">
+        <summary class="tl-guide-summary">
+          <span>틈새 키워드 선정 원리 · 플랫폼별 원고 작성 가이드 및 FAQ</span>
+        </summary>
+        <article class="tl-guide-body space-y-6">
       <div class="border-b border-slate-800 pb-3">
         <span class="text-[11px] font-bold text-emerald-400 tracking-wider uppercase">USER GUIDE &amp; FAQ</span>
         <h2 class="text-base sm:text-lg font-extrabold text-slate-100 mt-0.5">틈새 키워드 선정 원리와 플랫폼별 원고 작성 가이드</h2>
@@ -630,7 +640,7 @@
           <div class="rounded-xl bg-slate-950/80 border border-slate-800/80 p-3.5">
             <div class="font-bold text-slate-200">Q. 제외어 블랙리스트와 Gemini API 키는 어디에 저장되나요?</div>
             <div class="text-slate-400 mt-1">
-              모두 사용자의 현재 브라우저 <code class="text-slate-300">localStorage</code>에만 저장됩니다. ToolLab 서버는 회원 DB나 사용자 입력 로그를 저장하지 않으며, 브라우저 데이터를 비우면 즉시 삭제됩니다.
+              모두 사용자의 현재 브라우저 <code class="text-slate-300">localStorage</code>에만 저장됩니다. 입력한 내용은 외부에 저장되지 않으며, 브라우저 데이터를 비우면 즉시 삭제됩니다.
             </div>
           </div>
           <div class="rounded-xl bg-slate-950/80 border border-slate-800/80 p-3.5">
@@ -648,6 +658,8 @@
         </div>
       </section>
     </article>
+      </details>
+    </section>
 
     <!-- Feedback Banner -->
     <div class="rounded-2xl bg-slate-900/70 border border-slate-800 px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
@@ -662,28 +674,14 @@
   <script src="/js/tool-engagement-bar.js" data-tool-id="keyword" data-title="틈새 키워드 탐색기 &amp; 블로그·워드프레스 원고 생성기 | ToolLab" data-description="네이버 검색량·블로그 문서수 기반 틈새 키워드 발굴부터 네이버 블로그·워드프레스 원고 생성 및 쓰레드·인스타 요약까지 한 번에 처리하세요." data-url="https://toollab.org/ko/keyword" data-lang="ko"></script>
 
   <!-- Global Footer -->
-  <footer class="border-t border-slate-800 bg-slate-950 py-8 text-xs text-slate-500">
-    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-      <div class="space-y-1">
-        <p class="font-bold text-slate-400">ToolLab.org · 틈새 키워드 탐색기 &amp; 원고 생성·리라이팅 스튜디오</p>
-        <p class="text-[11px]">Zero server data storage · Client-side workflow &amp; BYOK execution</p>
-      </div>
-      <nav class="flex flex-wrap items-center justify-center md:justify-end gap-3 font-medium text-slate-400" aria-label="서비스 안내 및 정책">
-        <a href="https://cafe.naver.com/f-e/cafes/31814740/menus/15" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 hover:underline transition-colors">툴랩 카페 게시판</a>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="footer-link-btn hover:text-emerald-400 hover:underline transition-colors cursor-pointer" data-policy-tab="about">서비스소개</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="footer-link-btn hover:text-emerald-400 hover:underline transition-colors cursor-pointer" data-policy-tab="contact">문의</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="footer-link-btn hover:text-emerald-400 hover:underline transition-colors cursor-pointer" data-policy-tab="privacy">개인정보처리방침</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="footer-link-btn hover:text-emerald-400 hover:underline transition-colors cursor-pointer" data-policy-tab="terms">이용약관</button>
-      </nav>
+    <footer class="site-footer no-print" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
     </div>
   </footer>
 
   <!-- Floating Toast -->
-  <div id="kwToast" class="kw-toast px-4 py-2.5 rounded-full bg-slate-900 border border-emerald-500/60 text-slate-100 text-xs font-bold shadow-2xl" role="status" aria-live="polite"></div>
+  <div id="kwToast" class="kw-toast px-4 py-2.5 rounded-full bg-slate-900 border border-emerald-500/60 text-slate-100 text-xs font-bold " role="status" aria-live="polite"></div>
 
   <script src="/ko/keyword/keywordEngine.js"></script>
   <script src="/ko/keyword/keywordPrompts.js"></script>

@@ -31,43 +31,32 @@
   const container = document.getElementById('related-tools-container');
   if (!container) return;
 
-  const footerSubText = '© 2026 ToolLab (툴랩 금융계산기). 2026년 법정 기준 준수.';
-
   const html = `
-    <!-- 상호 내부 링크 (Related Tools) -->
-    <section class="mt-14 pt-8 border-t border-slate-200">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-sm font-bold text-slate-800">함께 많이 활용하는 연산 도구</h3>
+    <section class="tl-related-section">
+      <div class="tl-related-head">
+        <h3 class="tl-related-title">
+          <span class="tl-related-dot" aria-hidden="true"></span>
+          <span>함께 많이 활용하는 계산 도구</span>
+        </h3>
+        <a href="/calc-toolkit" class="tl-related-all">금융계산기 허브 →</a>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="tl-related-grid">
         ${selectedTools.map(item => `
-          <a href="${item.path}" class="block p-4 bg-white rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-sm transition-all group">
-            <div class="flex items-center gap-2 mb-1.5">
-              <span class="w-6 h-6 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center text-xs font-bold">${item.icon}</span>
-              <span class="text-xs font-bold text-slate-800 group-hover:text-blue-600 transition-colors">${item.name}</span>
+          <a href="${item.path}" class="tl-related-card">
+            <div class="tl-related-card-top">
+              <span class="tl-related-tag">${item.icon}</span>
+              <span class="tl-related-arrow" aria-hidden="true">→</span>
             </div>
-            <p class="text-[11px] text-slate-500 leading-relaxed">${item.desc}</p>
+            <div class="tl-related-name">${item.name}</div>
+            <p class="tl-related-desc">${item.desc}</p>
           </a>
         `).join('')}
       </div>
     </section>
 
-    <!-- 공통 푸터 -->
-    <footer class="mt-12 pt-6 pb-8 border-t border-slate-200 text-xs text-slate-500">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <div>
-          <a href="/calc-toolkit" class="font-bold text-slate-700 hover:text-blue-600 transition-colors">← 툴랩 금융계산기 홈으로</a>
-          <p class="text-[11px] text-slate-400 mt-0.5">${footerSubText}</p>
-        </div>
-        <div class="flex items-center gap-3 font-semibold text-slate-600">
-          <a href="/calc-toolkit/legal/about.html" class="hover:text-blue-600">소개</a>
-          <span class="text-slate-300">|</span>
-          <a href="/calc-toolkit/legal/contact.html" class="hover:text-blue-600">문의</a>
-          <span class="text-slate-300">|</span>
-          <a href="/calc-toolkit/legal/privacy.html" class="hover:text-blue-600">개인정보처리방침</a>
-          <span class="text-slate-300">|</span>
-          <a href="/calc-toolkit/legal/terms.html" class="hover:text-blue-600">이용약관</a>
-        </div>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
       </div>
     </footer>
   `;

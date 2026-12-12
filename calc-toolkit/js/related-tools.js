@@ -95,20 +95,24 @@
 
   // 4. HTML 렌더링
   const container = document.createElement("section");
-  container.className = "mt-12 pt-8 border-t border-slate-800";
+  container.className = "tl-related-section";
   container.innerHTML = `
-    <div class="flex justify-between items-center mb-6">
-      <h2 class="text-sm font-semibold tracking-wider text-slate-400 uppercase flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Related Utilities You Might Need
+    <div class="tl-related-head">
+      <h2 class="tl-related-title">
+        <span class="tl-related-dot" aria-hidden="true"></span>
+        <span>함께 쓰면 유용한 추천 도구</span>
       </h2>
-      <a href="/ko" class="text-xs text-slate-400 hover:text-white transition">Explore All Tools →</a>
+      <a href="/ko" class="tl-related-all">전체 도구 보기 →</a>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="tl-related-grid">
       ${selectedTools.map(t => `
-        <a href="${t.url}" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500/50 transition group">
-          <div class="text-[10px] font-bold ${t.tagColor} tracking-wider uppercase mb-1">${t.category}</div>
-          <div class="font-semibold text-slate-200 group-hover:text-white mb-1 text-sm">${t.name}</div>
-          <p class="text-xs text-slate-400 line-clamp-2">${t.desc}</p>
+        <a href="${t.url}" class="tl-related-card">
+          <div class="tl-related-card-top">
+            <span class="tl-related-tag">${t.category}</span>
+            <span class="tl-related-arrow" aria-hidden="true">→</span>
+          </div>
+          <div class="tl-related-name">${t.name}</div>
+          <p class="tl-related-desc">${t.desc}</p>
         </a>
       `).join("")}
     </div>

@@ -1,4 +1,4 @@
-/* ToolLab Global Bottom Ad Banner Styles
+/* ToolLab Global Bottom Ad Banner Styles (Master CI)
  * Path: /css/global-bottom-ad-banner.css
  * Excludes /arcade (body.has-global-bottom-ad is never added on /arcade*)
  */
@@ -16,11 +16,8 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   width: 100%;
   display: block;
   box-sizing: border-box;
-  background: rgba(9, 13, 22, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(51, 65, 85, 0.72);
-  box-shadow: 0 -4px 16px rgba(2, 6, 23, 0.45);
+  background: var(--bg-base, #FFFFFF);
+  border-top: 1px solid var(--border-hairline, #E5E7EB);
   padding: 4px 0 calc(4px + env(safe-area-inset-bottom, 0px));
 }
 

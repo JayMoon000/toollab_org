@@ -1,0 +1,46 @@
+{
+  "id": "/tools/unit-converter",
+  "name": "Universal Unit Converter | ToolLab",
+  "short_name": "Unit Convert",
+  "description": "Convert length, weight, area, volume, and temperature accurately between metric and imperial units.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/tools/unit-converter",
+  "scope": "/tools/unit-converter",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/unit-converter/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/unit-converter/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/unit-converter/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/unit-converter/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

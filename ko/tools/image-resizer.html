@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -27,6 +27,11 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko-image-resizer.png" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -37,11 +42,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
 </head>
-<body class="bg-slate-950 text-slate-200 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-600 selection:text-white">
+<body class="bg-slate-950 text-slate-200 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-600 selection:text-white" data-ci-theme="utility">
 
   <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
     <!-- 메인 조작 카드 -->
-    <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-3xl shadow-xl space-y-5">
+    <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-3xl  space-y-5">
       
       <!-- 상단 헤더 -->
       <div class="flex items-center justify-between pb-4 border-b border-slate-800">
@@ -66,7 +71,7 @@
       <div class="p-4 bg-slate-950/70 border border-slate-800 rounded-2xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
-            <button id="modeDimBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm cursor-pointer">지정 픽셀 (px)</button>
+            <button id="modeDimBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white  cursor-pointer">지정 픽셀 (px)</button>
             <button id="modePctBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-200 cursor-pointer">비율 축소 (%)</button>
           </div>
 
@@ -116,7 +121,7 @@
       <!-- 일괄 요약 및 전체 다운로드 바 -->
       <div id="batchSummary" class="hidden items-center justify-between p-3.5 bg-slate-950 rounded-2xl border border-slate-800">
         <span id="batchCount" class="text-xs font-bold text-slate-200">0개 이미지 리사이즈 완료</span>
-        <button id="downloadAllBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm cursor-pointer">
+        <button id="downloadAllBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition  cursor-pointer">
           전체 다운로드
         </button>
       </div>
@@ -127,6 +132,10 @@
     </div>
 
     <!-- 1. 표준 웹 & SNS 권장 해상도 프리셋 표 -->
+    <section class="tl-guide-wrap" aria-label="상세 사용 가이드 및 자주 묻는 질문">
+      <details class="tl-guide-accordion">
+        <summary class="tl-guide-summary"><span>상세 사용 가이드 · 참고 표 및 자주 묻는 질문 (FAQ)</span></summary>
+        <div class="tl-guide-body space-y-6">
     <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-3xl space-y-4">
       <div class="space-y-1">
         <h2 class="text-sm font-bold text-slate-100 flex items-center gap-2">
@@ -214,24 +223,16 @@
       </div>
     </div>
 
+        </div>
+      </details>
+    </section>
+
   </main>
 
   <!-- 가로형 한국어 표준 푸터 -->
-  <footer class="w-full max-w-4xl mx-auto px-4 py-8 mt-12 border-t border-slate-800/80 text-xs text-slate-500">
-    <div class="space-y-4 text-center">
-      <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium text-slate-400">
-        <button type="button" class="hover:text-emerald-400 transition cursor-pointer" data-policy-tab="about">서비스소개</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="hover:text-emerald-400 transition cursor-pointer" data-policy-tab="contact">문의</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="hover:text-emerald-400 transition cursor-pointer" data-policy-tab="privacy">개인정보처리방침</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="hover:text-emerald-400 transition cursor-pointer" data-policy-tab="terms">이용약관</button>
-      </nav>
-      <div class="space-y-1">
-        <p class="font-semibold text-slate-400">ToolLab.org · Instant Micro Toolkit</p>
-        <p class="text-[11px] text-slate-600">100% 브라우저 메모리 연산 · 서버 전송 0바이트 Zero Server Latency</p>
-      </div>
+    <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
     </div>
   </footer>
 
@@ -264,7 +265,7 @@
     // 모드 전환
     modeDimBtn.addEventListener("click", () => {
       mode = "dimensions";
-      modeDimBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm cursor-pointer";
+      modeDimBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white  cursor-pointer";
       modePctBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-200 cursor-pointer";
       dimInputs.classList.remove("hidden");
       pctInputs.classList.add("hidden");
@@ -273,7 +274,7 @@
 
     modePctBtn.addEventListener("click", () => {
       mode = "percentage";
-      modePctBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm cursor-pointer";
+      modePctBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white  cursor-pointer";
       modeDimBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-200 cursor-pointer";
       pctInputs.classList.remove("hidden");
       dimInputs.classList.add("hidden");

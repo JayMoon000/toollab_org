@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#DB2777" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgGrad)" />
+  <g transform="translate(115.2, 115.2) scale(11.7333)" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+    <line x1="3.5" y1="10" x2="20.5" y2="10" />
+    <line x1="8" y1="3" x2="8" y2="6.5" />
+    <line x1="16" y1="3" x2="16" y2="6.5" />
+    <polyline points="8.5,15 11,17.5 16,12.5" />
+  </g>
+</svg>

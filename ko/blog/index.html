@@ -11,339 +11,247 @@
   <meta property="og:description" content="거시경제·ETF 장기투자 원리와 서버비 0원 1인 개발 현실 생존기를 기록하는 Toollab by RB (ToolLab.org) 에버그린 아카이브입니다.">
   <meta property="og:url" content="https://toollab.org/ko/blog">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
-  <link rel="stylesheet" href="/ko/blog/blog.css?v=11">
-  <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1">
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=13">
+  <link rel="stylesheet" href="/css/global-bottom-ad-banner.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Toollab by RB", "alternateName": "ToolLab.org 블로그", "description": "거시경제·ETF 장기투자 원리와 서버비 $0 1인 개발 현실 생존기를 기록하는 Toollab by RB (ToolLab.org) 공식 블로그", "url": "https://toollab.org/ko/blog", "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org", "founder": {"@type": "Person", "name": "로드빌더"}}}</script>
 </head>
-<body>
+<body class="blog-index">
   <header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="/ko/blog" aria-label="Toollab by RB 홈"><span class="brand-main">Toollab</span><span class="brand-by">by RB</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/ko">실용 툴</a>
-      <a href="/etf">ETF 시뮬레이터</a>
-      <a href="/calc-toolkit">금융계산기</a>
-      <a href="/arcade">퍼즐게임</a>
-      <a href="/ko/blog" class="active">블로그</a>
-    </nav>
-  </div>
-</header>
-  <main class="container">
-    <div class="masthead">
-      <h1>Toollab <span>by RB</span></h1>
-      <p>경제가 맞물려 돌아가는 원리와, 서버비 $0으로 굴리는 1인 개발의 현실 기록.</p>
+    <div class="header-inner">
+      <a class="brand" href="/ko/blog" aria-label="Toollab by RB 홈"><span class="brand-main">Toollab</span><span class="brand-by">by RB</span></a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="/ko">실용 툴</a>
+        <a href="/etf">ETF 시뮬레이터</a>
+        <a href="/calc-toolkit">금융계산기</a>
+        <a href="/arcade">퍼즐게임</a>
+        <a href="/ko/blog" class="active" aria-current="page">블로그</a>
+      </nav>
     </div>
-    <!-- 히어로 캐러셀: 대표글 교체는 ko/blog/featured.json 수정 후 python scripts/build_blog.py 실행 -->
-    <section class="hero-carousel" data-hero-carousel aria-roledescription="carousel" aria-label="추천 글">
-      <div class="hero-viewport">
-        <div class="hero-track">
-        <div class="hero-slide" data-hero-slide data-slug="personal-web-evolution-ai-era" aria-roledescription="slide" aria-label="1 / 3">
-          <a class="hero-media" href="/ko/blog/personal-web-evolution-ai-era" tabindex="-1"><img src="/ko/blog/blog-images/personal-web-evolution.jpg" alt="기술은 돌고 돌아 다시 &#x27;개인 홈페이지&#x27;로 왔다: AI 시대 웹 생태계 변천사" loading="eager" decoding="async"></a>
-          <div class="hero-copy">
-            <div class="post-meta-top"><span class="track-pill track-dev">IT·AI 1인 개발</span><span class="post-date">2026-12-02</span></div>
-            <div class="hero-kicker">Editor's Pick · 01</div>
-            <h2><a href="/ko/blog/personal-web-evolution-ai-era">기술은 돌고 돌아 다시 &#x27;개인 홈페이지&#x27;로 왔다: AI 시대 웹 생태계 변천사</a></h2>
-            <p>1990년대 닷컴 버블 시절의 개인 홈페이지 만들기 열풍부터 대형 블로그 플랫폼, 그리고 AI 1인 개발 시대에 다시 개인 도메인으로 회귀하는 웹의 역사와 인간 본성을 가볍게 짚어봅니다.</p>
-            <a class="hero-cta" href="/ko/blog/personal-web-evolution-ai-era">글 읽기 →</a>
-          </div>
-        </div>
-        <div class="hero-slide" data-hero-slide data-slug="retirement-isa-pension-tax-pipeline" aria-roledescription="slide" aria-label="2 / 3">
-          <a class="hero-media" href="/ko/blog/retirement-isa-pension-tax-pipeline" tabindex="-1"><img src="/ko/blog/blog-images/retirement-isa-pension-tax-pipeline.jpg" alt="정년 퇴직 전 반드시 세팅해야 할 절세 통장 2가지: ISA와 연금저축 언제 열고 언제 깰까?" loading="lazy" decoding="async"></a>
-          <div class="hero-copy">
-            <div class="post-meta-top"><span class="track-pill track-finance">경제·투자</span><span class="post-date">2026-12-01</span></div>
-            <div class="hero-kicker">Editor's Pick · 02</div>
-            <h2><a href="/ko/blog/retirement-isa-pension-tax-pipeline">정년 퇴직 전 반드시 세팅해야 할 절세 통장 2가지: ISA와 연금저축 언제 열고 언제 깰까?</a></h2>
-            <p>은퇴 후에는 수익률만큼이나 배당소득세(15.4%)와 건강보험료 방어가 중요합니다. 중개형 ISA 3년 풍차돌리기와 연금저축 전환 타이밍, 연 1,500만 원 연금 수령 공식까지 한눈에 정리했습니다.</p>
-            <a class="hero-cta" href="/ko/blog/retirement-isa-pension-tax-pipeline">글 읽기 →</a>
-          </div>
-        </div>
-        <div class="hero-slide" data-hero-slide data-slug="market-dev-story" aria-roledescription="slide" aria-label="3 / 3">
-          <a class="hero-media" href="/ko/blog/market-dev-story" tabindex="-1"><img src="/ko/blog/blog-images/market-dev-story.jpg" alt="비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기" loading="lazy" decoding="async"></a>
-          <div class="hero-copy">
-            <div class="post-meta-top"><span class="track-pill track-dev">IT·AI 1인 개발</span><span class="post-date">2026-11-29</span></div>
-            <div class="hero-kicker">Editor's Pick · 03</div>
-            <h2><a href="/ko/blog/market-dev-story">비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기</a></h2>
-            <p>전국 5일장 안내 글을 100편 가까이 쓰다 불편해서 직접 만든 오일장 검색기. 코딩 비전공자가 AI와 공공데이터를 엮어 서버비 $0 웹 도구를 완성한 과정을 정리했습니다.</p>
-            <a class="hero-cta" href="/ko/blog/market-dev-story">글 읽기 →</a>
-          </div>
-        </div>
-        </div>
-      </div>
-      <button class="hero-btn hero-prev" type="button" aria-label="이전 글">‹</button>
-      <button class="hero-btn hero-next" type="button" aria-label="다음 글">›</button>
-      <div class="hero-dots"><button class="hero-dot" type="button" aria-label="1번 슬라이드" aria-current="true"></button><button class="hero-dot" type="button" aria-label="2번 슬라이드" aria-current="false"></button><button class="hero-dot" type="button" aria-label="3번 슬라이드" aria-current="false"></button></div>
+  </header>
+
+  <main class="blog-main">
+    <section class="blog-masthead">
+      <h1>Toollab <span class="brand-by">by RB</span></h1>
+      <p class="masthead-desc">거시경제의 흐름과 1인 개발의 기록을 차분하게 쌓아가는 아카이브.</p>
     </section>
-    <div class="index-layout">
-      <div class="index-main">
-        <div class="section-bar">
-          <div class="filter-tabs" role="group" aria-label="카테고리 필터">
-            <button class="filter-btn active" type="button" data-track="all" aria-pressed="true">전체<span class="n">14</span></button>
-            <button class="filter-btn" type="button" data-track="dev" aria-pressed="false">IT·AI 1인 개발<span class="n">8</span></button>
-            <button class="filter-btn" type="button" data-track="finance" aria-pressed="false">경제·투자<span class="n">6</span></button>
-          </div>
-          <span class="result-count" aria-live="polite">14편의 글</span>
+
+    <div class="category-bar-wrap" data-category-bar>
+      <div class="category-bar">
+        <div class="category-tabs" role="group" aria-label="카테고리 필터">
+          <button class="cat-tab active" type="button" data-track="all" aria-pressed="true">전체<span class="cat-count">14</span></button>
+          <button class="cat-tab" type="button" data-track="dev" aria-pressed="false"><span class="cat-dot" aria-hidden="true"></span>1인 개발<span class="cat-count">8</span></button>
+          <button class="cat-tab" type="button" data-track="finance" aria-pressed="false"><span class="cat-dot" aria-hidden="true"></span>이코노미<span class="cat-count">6</span></button>
         </div>
-        <section class="post-list" aria-label="아카이브 글 목록">
-        <article class="post-item" data-track="finance">
-          <a class="post-item-thumb" href="/ko/blog/warren-buffett-compound-interest-legacy" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/warren-buffett-compound-interest-legacy.webp" alt="평생 4천만 원대 집을 지킨 워런 버핏, 그가 남긴 진짜 유산은 &#x27;복리의 시간&#x27;입니다" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-finance">경제·투자</span>
-              <time class="post-date" datetime="2026-12-06">2026-12-06</time>
-              <span class="tool-chip">ETF 시뮬레이터</span>
-            </div>
-            <h2><a href="/ko/blog/warren-buffett-compound-interest-legacy">평생 4천만 원대 집을 지킨 워런 버핏, 그가 남긴 진짜 유산은 &#x27;복리의 시간&#x27;입니다</a></h2>
-            <p>향년 96세로 별세한 투자의 전설 워런 버핏. 1958년 매입한 오마하 자택을 평생 지킨 절제와 80년 복리 투자의 핵심 원칙을 정리했습니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="dev">
-          <a class="post-item-thumb" href="/ko/blog/personal-web-evolution-ai-era" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/personal-web-evolution.jpg" alt="기술은 돌고 돌아 다시 &#x27;개인 홈페이지&#x27;로 왔다: AI 시대 웹 생태계 변천사" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-dev">IT·AI 1인 개발</span>
-              <time class="post-date" datetime="2026-12-02">2026-12-02</time>
-              <span class="tool-chip">ToolLab 툴킷</span>
-            </div>
-            <h2><a href="/ko/blog/personal-web-evolution-ai-era">기술은 돌고 돌아 다시 &#x27;개인 홈페이지&#x27;로 왔다: AI 시대 웹 생태계 변천사</a></h2>
-            <p>1990년대 닷컴 버블 시절의 개인 홈페이지 만들기 열풍부터 대형 블로그 플랫폼, 그리고 AI 1인 개발 시대에 다시 개인 도메인으로 회귀하는 웹의 역사와 인간 본성을 가볍게 짚어봅니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="finance">
-          <a class="post-item-thumb" href="/ko/blog/retirement-isa-pension-tax-pipeline" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/retirement-isa-pension-tax-pipeline.jpg" alt="정년 퇴직 전 반드시 세팅해야 할 절세 통장 2가지: ISA와 연금저축 언제 열고 언제 깰까?" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-finance">경제·투자</span>
-              <time class="post-date" datetime="2026-12-01">2026-12-01</time>
-              <span class="tool-chip">ETF 시뮬레이터</span>
-            </div>
-            <h2><a href="/ko/blog/retirement-isa-pension-tax-pipeline">정년 퇴직 전 반드시 세팅해야 할 절세 통장 2가지: ISA와 연금저축 언제 열고 언제 깰까?</a></h2>
-            <p>은퇴 후에는 수익률만큼이나 배당소득세(15.4%)와 건강보험료 방어가 중요합니다. 중개형 ISA 3년 풍차돌리기와 연금저축 전환 타이밍, 연 1,500만 원 연금 수령 공식까지 한눈에 정리했습니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="finance">
-          <a class="post-item-thumb" href="/ko/blog/capitalism-survival-long-term-etf" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/capitalism-survival-long-term-etf.jpg" alt="학교는 가르쳐주지 않는 자본주의 생존법: 우리가 지금 장기 투자에 눈을 떠야 하는 이유" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-finance">경제·투자</span>
-              <time class="post-date" datetime="2026-12-01">2026-12-01</time>
-              <span class="tool-chip">ETF 시뮬레이터</span>
-            </div>
-            <h2><a href="/ko/blog/capitalism-survival-long-term-etf">학교는 가르쳐주지 않는 자본주의 생존법: 우리가 지금 장기 투자에 눈을 떠야 하는 이유</a></h2>
-            <p>100세 시대 은행 예금만으로는 인플레이션을 이길 수 없습니다. 단기 투기가 아닌 글로벌 우량 지수 ETF 장기 보유로 자본 소득 파이프라인을 만들어야 하는 이유를 정리했습니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="dev">
-          <a class="post-item-thumb" href="/ko/blog/ai-tool-nomad-stop-comparing" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/ai-tool-nomad-stop-comparing.jpg" alt="AI 툴 유목민을 위한 현실 조언: 결국 뼈대는 서너 개, 하나만 제대로 파야 하는 이유" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-dev">IT·AI 1인 개발</span>
-              <time class="post-date" datetime="2026-12-01">2026-12-01</time>
-              <span class="tool-chip">ToolLab 툴킷</span>
-            </div>
-            <h2><a href="/ko/blog/ai-tool-nomad-stop-comparing">AI 툴 유목민을 위한 현실 조언: 결국 뼈대는 서너 개, 하나만 제대로 파야 하는 이유</a></h2>
-            <p>수백 개의 AI 서비스도 껍데기를 벗기면 결국 OpenAI·Google·Anthropic·Meta 서너 개가 뼈대입니다. 기술은 상향 평준화되니 여러 구독으로 돈 낭비하지 말고 내 손에 맞는 하나를 깊이 길들이세요.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="dev">
-          <a class="post-item-thumb" href="/ko/blog/ai-idea-investor-reality-check" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/ai-idea-investor-reality-check.jpg" alt="내 아이디어는 무조건 잘 될 거라는 착각: 돈을 쓰기 전 반드시 거쳐야 할 &#x27;투자자 테스트&#x27;" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-dev">IT·AI 1인 개발</span>
-              <time class="post-date" datetime="2026-12-01">2026-12-01</time>
-              <span class="tool-chip">ToolLab 툴킷</span>
-            </div>
-            <h2><a href="/ko/blog/ai-idea-investor-reality-check">내 아이디어는 무조건 잘 될 거라는 착각: 돈을 쓰기 전 반드시 거쳐야 할 &#x27;투자자 테스트&#x27;</a></h2>
-            <p>닷컴 버블 때와 달리 AI 시대의 핵심 엔진은 빅테크가 장악했습니다. 확증 편향에 빠져 시간과 생돈을 태우기 전, 제3자 투자자의 시선으로 내 아이템을 냉정하게 검증하는 방법을 정리했습니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="dev">
-          <a class="post-item-thumb" href="/ko/blog/ai-gold-rush-survival-cost" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/ai-gold-rush-survival-cost.jpg" alt="AI로 한 달에 몇 억 벌었다는 말의 함정: 99%가 나가떨어지는 시장에서 살아남는 법" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-dev">IT·AI 1인 개발</span>
-              <time class="post-date" datetime="2026-12-01">2026-12-01</time>
-              <span class="tool-chip">ToolLab 툴킷</span>
-            </div>
-            <h2><a href="/ko/blog/ai-gold-rush-survival-cost">AI로 한 달에 몇 억 벌었다는 말의 함정: 99%가 나가떨어지는 시장에서 살아남는 법</a></h2>
-            <p>기술 장벽이 사라진 공급자 과잉 시대, 자극적인 수익 인증에 흔들려 초기 AI 비용을 쏟아붓는 것은 위험합니다. 실제 AI 지출 통계와 닷컴 버블의 역사에서 배우는 1인 개발·디지털 마케팅 생존 전략을 정리했습니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="finance">
-          <a class="post-item-thumb" href="/ko/blog/age-35-asset-allocation-policy-finance" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/age-35-asset-allocation-policy-finance.jpg" alt="옛날엔 &#x27;재형저축&#x27;이 있었다면 지금은? 35세 전후로 달라지는 자산 관리 전략" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-finance">경제·투자</span>
-              <time class="post-date" datetime="2026-12-01">2026-12-01</time>
-              <span class="tool-chip">ToolLab 툴킷</span>
-            </div>
-            <h2><a href="/ko/blog/age-35-asset-allocation-policy-finance">옛날엔 &#x27;재형저축&#x27;이 있었다면 지금은? 35세 전후로 달라지는 자산 관리 전략</a></h2>
-            <p>만 34세 이하 청년기에는 정부 기여금과 비과세가 붙는 정책 금융으로 시드머니를 모으고, 혜택이 끝나는 만 35세 이후에는 예금 비중을 줄이고 투자 비율을 높여야 인플레이션을 방어할 수 있습니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="dev">
-          <a class="post-item-thumb" href="/ko/blog/web-tool-adsense-approval-2days" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/web-tool-adsense-approval-2days.jpg" alt="웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-dev">IT·AI 1인 개발</span>
-              <time class="post-date" datetime="2026-11-30">2026-11-30</time>
-              <span class="tool-chip">ToolLab 툴킷</span>
-            </div>
-            <h2><a href="/ko/blog/web-tool-adsense-approval-2days">웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)</a></h2>
-            <p>양산형 블로그 글 대신 실제 작동하는 웹 툴킷을 만들어 신청 이틀 만에 구글 애드센스 승인을 통과한 페이지 구조와 SEO 세팅 과정을 정리합니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="dev">
-          <a class="post-item-thumb" href="/ko/blog/market-dev-story" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/market-dev-story.jpg" alt="비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-dev">IT·AI 1인 개발</span>
-              <time class="post-date" datetime="2026-11-29">2026-11-29</time>
-              <span class="tool-chip">오일장 지도</span>
-            </div>
-            <h2><a href="/ko/blog/market-dev-story">비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기</a></h2>
-            <p>전국 5일장 안내 글을 100편 가까이 쓰다 불편해서 직접 만든 오일장 검색기. 코딩 비전공자가 AI와 공공데이터를 엮어 서버비 $0 웹 도구를 완성한 과정을 정리했습니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="finance">
-          <a class="post-item-thumb" href="/ko/blog/macro-economy-basics" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/macro-economy-basics.jpg" alt="경제 뉴스 해독 기본기: 금리·환율·유동성이 내 계좌에 닿는 순서" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-finance">경제·투자</span>
-              <time class="post-date" datetime="2026-11-29">2026-11-29</time>
-              <span class="tool-chip">ETF 시뮬레이터</span>
-            </div>
-            <h2><a href="/ko/blog/macro-economy-basics">경제 뉴스 해독 기본기: 금리·환율·유동성이 내 계좌에 닿는 순서</a></h2>
-            <p>매일 쏟아지는 금리·환율·물가 뉴스를 파편이 아닌 하나의 연결 고리로 읽고, 내 ETF 포트폴리오 대응 기준을 세우는 법을 정리합니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="finance">
-          <a class="post-item-thumb" href="/ko/blog/etf-total-return" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/etf-total-return.jpg" alt="ETF 장기 투자의 진짜 핵심: 주가 차익이 아닌 Total Return(총수익률)" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-finance">경제·투자</span>
-              <time class="post-date" datetime="2026-11-29">2026-11-29</time>
-              <span class="tool-chip">ETF 시뮬레이터</span>
-            </div>
-            <h2><a href="/ko/blog/etf-total-return">ETF 장기 투자의 진짜 핵심: 주가 차익이 아닌 Total Return(총수익률)</a></h2>
-            <p>단순 주가 등락이 아닌 배당금(분배금) 재투자와 배당락을 반영한 총수익률(Total Return)이 10년 뒤 복리 격차를 만드는 원리를 수치로 분석합니다.</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="dev">
-          <a class="post-item-thumb" href="/ko/blog/distribution-over-idea" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/distribution-over-idea.jpg" alt="아이디어보다 ‘유통’이 먼저다: AI 시대 1인 개발자의 현실 생존 기준" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-dev">IT·AI 1인 개발</span>
-              <time class="post-date" datetime="2026-11-29">2026-11-29</time>
-              <span class="tool-chip">ToolLab 툴킷</span>
-            </div>
-            <h2><a href="/ko/blog/distribution-over-idea">아이디어보다 ‘유통’이 먼저다: AI 시대 1인 개발자의 현실 생존 기준</a></h2>
-            <p>코딩 속도가 빨라진 AI 시대에 기능을 다 만들고도 유입이 없어 멈추지 않으려면 설계 첫날부터 무엇을 봐야 할까요?</p>
-          </div>
-        </article>
-        <article class="post-item" data-track="dev">
-          <a class="post-item-thumb" href="/ko/blog/avoid-login-and-db-trap" tabindex="-1" aria-hidden="true"><img src="/ko/blog/blog-images/avoid-login-and-db-trap.jpg" alt="초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계" loading="lazy" decoding="async"></a>
-          <div class="post-item-body">
-            <div class="post-meta-top">
-              <span class="track-pill track-dev">IT·AI 1인 개발</span>
-              <time class="post-date" datetime="2026-11-29">2026-11-29</time>
-              <span class="tool-chip">ToolLab 툴킷</span>
-            </div>
-            <h2><a href="/ko/blog/avoid-login-and-db-trap">초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계</a></h2>
-            <p>핵심 기능도 검증하기 전에 회원가입과 서버 DB부터 붙였다가 보안·개인정보 리스크와 고정비에 발목 잡히는 패턴을 짚어봅니다.</p>
-          </div>
-        </article>
-        </section>
+        <span class="category-status" data-result-count aria-live="polite">총 14편</span>
       </div>
-      <aside class="index-aside" aria-label="카테고리, 대표 추천글 및 도구 바로가기">
-        <div class="aside-sticky">
-          <div class="aside-box">
-            <div class="aside-title">Categories</div>
-            <h4>카테고리</h4>
-            <div class="side-cat-list">
-              <button class="side-cat-btn active" type="button" data-track="all" aria-pressed="true"><span class="dot"><i></i>전체 보기</span><span class="cnt">14</span></button>
-              <button class="side-cat-btn" type="button" data-track="dev" aria-pressed="false"><span class="dot"><i></i>IT·AI 1인 개발</span><span class="cnt">8</span></button>
-              <button class="side-cat-btn" type="button" data-track="finance" aria-pressed="false"><span class="dot"><i></i>경제·투자</span><span class="cnt">6</span></button>
-            </div>
-          </div>
-          <div class="aside-box">
-            <div class="aside-title is-terra">Featured Picks</div>
-            <h4>대표 추천글</h4>
-            <ol class="side-pick-list">
-            <li>
-              <div class="side-pick-meta"><span class="side-pick-no">01</span><span class="side-pick-cat">IT·AI 1인 개발</span></div>
-              <a href="/ko/blog/personal-web-evolution-ai-era">기술은 돌고 돌아 다시 &#x27;개인 홈페이지&#x27;로 왔다: AI 시대 웹 생태계 변천사</a>
-            </li>            <li>
-              <div class="side-pick-meta"><span class="side-pick-no">02</span><span class="side-pick-cat">경제·투자</span></div>
-              <a href="/ko/blog/retirement-isa-pension-tax-pipeline">정년 퇴직 전 반드시 세팅해야 할 절세 통장 2가지: ISA와 연금저축 언제 열고 언제 깰까?</a>
-            </li>            <li>
-              <div class="side-pick-meta"><span class="side-pick-no">03</span><span class="side-pick-cat">IT·AI 1인 개발</span></div>
-              <a href="/ko/blog/market-dev-story">비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기</a>
-            </li>
-            </ol>
-          </div>
-          <div class="aside-box aside-tools-box">
-            <div class="aside-title is-terra">ToolLab Utilities</div>
-            <h4>툴랩 주요 유틸리티</h4>
-            <ul class="side-tool-links">
-            <li><a href="/etf">ETF 시뮬레이터<span>투자·절세</span></a></li>
-            <li><a href="/market">전국 5일장 지도<span>장날·주차</span></a></li>
-            <li><a href="/rest-area">고속도로 휴게소<span>노선·편의</span></a></li>
-            <li><a href="/noise">층간소음 측정기<span>실시간 dB</span></a></li>
-            <li><a href="/party">모임/회비 정산기<span>모임 정산</span></a></li>
-            <li><a href="/arcade">웹 아케이드<span>5종 게임</span></a></li>
-            </ul>
-            <a class="aside-cta-orange" href="/ko">실용 툴 전체 보기 →</a>
-          </div>
+    </div>
+
+    <section class="post-feed" data-blog-list aria-label="아카이브 글 목록">
+      <article class="post-card-minimal" data-track="finance">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/warren-buffett-compound-interest-legacy.webp" alt="평생 4천만 원대 집을 지킨 워런 버핏, 그가 남긴 진짜 유산은 &#x27;복리의 시간&#x27;입니다" loading="eager" fetchpriority="high" decoding="async">
         </div>
-      </aside>
-    </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--finance"><span class="cat-dot" aria-hidden="true"></span>이코노미</span>
+            <h2 class="post-title"><a href="/ko/blog/warren-buffett-compound-interest-legacy">평생 4천만 원대 집을 지킨 워런 버핏, 그가 남긴 진짜 유산은 &#x27;복리의 시간&#x27;입니다</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-12-06">2026.12.06</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="dev">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/personal-web-evolution.jpg" alt="기술은 돌고 돌아 다시 &#x27;개인 홈페이지&#x27;로 왔다: AI 시대 웹 생태계 변천사" loading="eager" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+            <h2 class="post-title"><a href="/ko/blog/personal-web-evolution-ai-era">기술은 돌고 돌아 다시 &#x27;개인 홈페이지&#x27;로 왔다: AI 시대 웹 생태계 변천사</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-12-02">2026.12.02</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="finance">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/retirement-isa-pension-tax-pipeline.jpg" alt="정년 퇴직 전 반드시 세팅해야 할 절세 통장 2가지: ISA와 연금저축 언제 열고 언제 깰까?" loading="eager" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--finance"><span class="cat-dot" aria-hidden="true"></span>이코노미</span>
+            <h2 class="post-title"><a href="/ko/blog/retirement-isa-pension-tax-pipeline">정년 퇴직 전 반드시 세팅해야 할 절세 통장 2가지: ISA와 연금저축 언제 열고 언제 깰까?</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-12-01">2026.12.01</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="finance">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/capitalism-survival-long-term-etf.jpg" alt="학교는 가르쳐주지 않는 자본주의 생존법: 우리가 지금 장기 투자에 눈을 떠야 하는 이유" loading="eager" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--finance"><span class="cat-dot" aria-hidden="true"></span>이코노미</span>
+            <h2 class="post-title"><a href="/ko/blog/capitalism-survival-long-term-etf">학교는 가르쳐주지 않는 자본주의 생존법: 우리가 지금 장기 투자에 눈을 떠야 하는 이유</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-12-01">2026.12.01</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="dev">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/ai-tool-nomad-stop-comparing.jpg" alt="AI 툴 유목민을 위한 현실 조언: 결국 뼈대는 서너 개, 하나만 제대로 파야 하는 이유" loading="eager" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+            <h2 class="post-title"><a href="/ko/blog/ai-tool-nomad-stop-comparing">AI 툴 유목민을 위한 현실 조언: 결국 뼈대는 서너 개, 하나만 제대로 파야 하는 이유</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-12-01">2026.12.01</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="dev">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/ai-idea-investor-reality-check.jpg" alt="내 아이디어는 무조건 잘 될 거라는 착각: 돈을 쓰기 전 반드시 거쳐야 할 &#x27;투자자 테스트&#x27;" loading="lazy" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+            <h2 class="post-title"><a href="/ko/blog/ai-idea-investor-reality-check">내 아이디어는 무조건 잘 될 거라는 착각: 돈을 쓰기 전 반드시 거쳐야 할 &#x27;투자자 테스트&#x27;</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-12-01">2026.12.01</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="dev">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/ai-gold-rush-survival-cost.jpg" alt="AI로 한 달에 몇 억 벌었다는 말의 함정: 99%가 나가떨어지는 시장에서 살아남는 법" loading="lazy" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+            <h2 class="post-title"><a href="/ko/blog/ai-gold-rush-survival-cost">AI로 한 달에 몇 억 벌었다는 말의 함정: 99%가 나가떨어지는 시장에서 살아남는 법</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-12-01">2026.12.01</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="finance">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/age-35-asset-allocation-policy-finance.jpg" alt="옛날엔 &#x27;재형저축&#x27;이 있었다면 지금은? 35세 전후로 달라지는 자산 관리 전략" loading="lazy" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--finance"><span class="cat-dot" aria-hidden="true"></span>이코노미</span>
+            <h2 class="post-title"><a href="/ko/blog/age-35-asset-allocation-policy-finance">옛날엔 &#x27;재형저축&#x27;이 있었다면 지금은? 35세 전후로 달라지는 자산 관리 전략</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-12-01">2026.12.01</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="dev">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/web-tool-adsense-approval-2days.jpg" alt="웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)" loading="lazy" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+            <h2 class="post-title"><a href="/ko/blog/web-tool-adsense-approval-2days">웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-11-30">2026.11.30</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="dev">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/market-dev-story.jpg" alt="비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기" loading="lazy" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+            <h2 class="post-title"><a href="/ko/blog/market-dev-story">비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-11-29">2026.11.29</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="finance">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/macro-economy-basics.jpg" alt="경제 뉴스 해독 기본기: 금리·환율·유동성이 내 계좌에 닿는 순서" loading="lazy" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--finance"><span class="cat-dot" aria-hidden="true"></span>이코노미</span>
+            <h2 class="post-title"><a href="/ko/blog/macro-economy-basics">경제 뉴스 해독 기본기: 금리·환율·유동성이 내 계좌에 닿는 순서</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-11-29">2026.11.29</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="finance">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/etf-total-return.jpg" alt="ETF 장기 투자의 진짜 핵심: 주가 차익이 아닌 Total Return(총수익률)" loading="lazy" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--finance"><span class="cat-dot" aria-hidden="true"></span>이코노미</span>
+            <h2 class="post-title"><a href="/ko/blog/etf-total-return">ETF 장기 투자의 진짜 핵심: 주가 차익이 아닌 Total Return(총수익률)</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-11-29">2026.11.29</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="dev">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/distribution-over-idea.jpg" alt="아이디어보다 ‘유통’이 먼저다: AI 시대 1인 개발자의 현실 생존 기준" loading="lazy" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+            <h2 class="post-title"><a href="/ko/blog/distribution-over-idea">아이디어보다 ‘유통’이 먼저다: AI 시대 1인 개발자의 현실 생존 기준</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-11-29">2026.11.29</time></p>
+        </div>
+      </article>
+
+      <article class="post-card-minimal" data-track="dev">
+        <div class="post-thumb">
+          <img src="/ko/blog/blog-images/avoid-login-and-db-trap.jpg" alt="초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계" loading="lazy" decoding="async">
+        </div>
+        <div class="post-content">
+          <div class="post-head">
+            <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+            <h2 class="post-title"><a href="/ko/blog/avoid-login-and-db-trap">초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계</a></h2>
+          </div>
+          <p class="post-byline">written by RB · <time datetime="2026-11-29">2026.11.29</time></p>
+        </div>
+      </article>
+    </section>
+
+    <nav class="blog-pagination" data-pagination aria-label="페이지 이동">
+      <button class="page-arrow" type="button" data-page-prev aria-label="이전 페이지" disabled>←</button>
+      <div class="page-numbers" data-page-numbers>
+        <button class="page-num active" type="button" data-page="1" aria-current="page">1</button>
+        <button class="page-num" type="button" data-page="2">2</button>
+        <button class="page-num" type="button" data-page="3">3</button>
+      </div>
+      <button class="page-arrow" type="button" data-page-next aria-label="다음 페이지">→</button>
+    </nav>
   </main>
+
   <footer class="site-footer" role="contentinfo">
-  <div class="footer-accent"><i></i></div>
-  <div class="footer-inner">
-    <nav class="footer-col footer-col--tools" aria-label="툴랩 주요 도구">
-      <h5>툴랩 주요 도구</h5>
-      <ul>
-        <li><a href="/etf">ETF 시뮬레이터</a></li>
-        <li><a href="/market">전국 5일장 지도</a></li>
-        <li><a href="/rest-area">고속도로 휴게소</a></li>
-        <li><a href="/noise">층간소음 측정기</a></li>
-        <li><a href="/party">모임/회비 정산기</a></li>
-        <li><a href="/arcade">퍼즐게임</a></li>
-        <li><a href="/ko">실용 툴 전체</a></li>
-      </ul>
-    </nav>
-    <nav class="footer-col" aria-label="소통 채널">
-      <h5>소통 채널</h5>
-      <ul>
-        <li><a href="https://cafe.naver.com/f-e/cafes/31814740/menus/15" target="_blank" rel="noopener">로드빌더 툴랩 네이버 카페</a></li>
-        <li><a href="https://www.threads.com/@novice_01_jw" target="_blank" rel="noopener">스레드 (Threads)</a></li>
-      </ul>
-    </nav>
-    <nav class="footer-col" aria-label="사이트 안내">
-      <h5>사이트 안내</h5>
-      <ul>
-        <li><button type="button" class="footer-link-btn" data-policy-tab="about">서비스 소개</button></li>
-        <li><button type="button" class="footer-link-btn" data-policy-tab="contact">공식 문의</button></li>
-        <li><button type="button" class="footer-link-btn" data-policy-tab="privacy">개인정보처리방침</button></li>
-        <li><button type="button" class="footer-link-btn" data-policy-tab="terms">이용약관</button></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="footer-legal-wrap">
-    <p class="footer-disclaimer"><strong>투자 및 데이터 면책 고지:</strong> Toollab by RB(ToolLab.org)에서 제공하는 모든 금융·경제 칼럼과 시뮬레이터 계산 결과는 학습 및 정보 제공을 목적으로 하며, 특정 금융상품에 대한 매수·매도 권유가 아닙니다. 세법·보수·배당률은 시점에 따라 변동될 수 있으므로 최종 투자 판단과 책임은 이용자 본인에게 있습니다.</p>
-    <div class="footer-bottom">
-      <span>© 2026 Toollab by RB · ToolLab.org (Built by 로드빌더 / JN Company). All rights reserved.</span>
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
     </div>
-  </div>
-</footer>
-  <script src="/ko/blog/blog.js?v=11"></script>
-  <script src="/js/ko-policy-modal.js?v=3" data-service-id="blog" defer></script>
+  </footer>
+
+  <script src="/ko/blog/blog.js?v=13"></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>

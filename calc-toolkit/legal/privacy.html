@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FCFCFA" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -34,15 +34,15 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/calc-toolkit.png" />
 
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
 
   <link rel="stylesheet" href="/calc-toolkit/assets/css/style.css?v=3" />
 </head>
-<body class="calc-light">
+<body class="calc-light" data-ci-theme="finance">
   <header class="site-header">
     <nav class="top-nav" aria-label="상단 탐색">
       <div class="top-nav-left">
@@ -53,7 +53,7 @@
         <a href="/calc-toolkit" class="nav-link">툴랩 금융계산기</a>
       </div>
       <div class="top-nav-right">
-        <span class="nav-tag">100% 브라우저 연산 · 서버 전송 없음</span>
+        <span class="nav-tag">설치·가입 없이 즉시 계산</span>
         <a href="/ko" class="home-hub-link">실용 툴 허브</a>
         <span data-pwa-install-slot></span>
       </div>
@@ -76,7 +76,7 @@
       <p>시행일자: 2026년 10월</p>
 
       <h2>1. 개인정보 수집 및 저장 금지</h2>
-      <p>툴랩 금융계산기는 100% 클라이언트 사이드 자바스크립트로 구동됩니다. 사용자가 입력하는 연봉, 퇴직금, 부동산 매매 대금, 계좌 정보 등의 모든 데이터는 사용자의 단말기 브라우저 메모리상에서만 일시 계산되며, 외부 데이터베이스나 웹 서버로 일체 전송 및 저장되지 않습니다.</p>
+      <p>툴랩 금융계산기는 브라우저 안에서 바로 계산되도록 만들어졌습니다. 사용자가 입력하는 연봉, 퇴직금, 부동산 매매 대금, 계좌 정보 등의 모든 데이터는 사용자의 단말기 브라우저 메모리상에서만 일시 계산되며, 외부 데이터베이스나 웹 서버로 일체 전송 및 저장되지 않습니다.</p>
 
       <h2>2. 로컬 스토리지(localStorage) 사용 안내</h2>
       <p>일부 브라우저 도구는 사용자의 편의를 위해 브라우저의 로컬 저장소(localStorage)에 비식별 환경 설정 정보만을 기록할 수 있습니다. 이는 개인정보와 무관하며 브라우저 캐시 삭제 시 즉시 초기화됩니다.</p>
@@ -86,18 +86,9 @@
     </div>
   </main>
 
-  <footer class="footer">
+    <footer class="site-footer" role="contentinfo">
     <div class="footer-inner">
-      <nav class="footer-links" aria-label="서비스 안내 및 정책">
-        <a href="/calc-toolkit/legal/about.html">서비스소개</a>
-        <span class="sep">|</span>
-        <a href="/calc-toolkit/legal/contact.html">문의</a>
-        <span class="sep">|</span>
-        <a href="/calc-toolkit/legal/privacy.html">개인정보처리방침</a>
-        <span class="sep">|</span>
-        <a href="/calc-toolkit/legal/terms.html">이용약관</a>
-      </nav>
-      <p>© 2026 Toollab by RB · ToolLab.org · 서버 전송 없는 100% 브라우저 연산 무료 금융계산기</p>
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
     </div>
   </footer>
   <script src="/js/pwa-install-button.js" data-app-name="툴랩 금융계산기" data-sw-scope="/calc-toolkit" defer></script>

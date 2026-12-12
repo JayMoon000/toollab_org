@@ -1,6 +1,6 @@
 /**
  * ToolLab.org Dynamic Cross-Linking & Recommendation Engine
- * Zero-Server execution: Computes relevant mesh links in-browser
+ * Computes relevant tool recommendations in-browser
  */
 (function() {
   const ALL_TOOLS = [
@@ -58,32 +58,24 @@
 
     // 렌더링 컨테이너 생성
     const section = document.createElement("section");
-    section.className = "w-full max-w-4xl mx-auto mt-12 pt-8 border-t border-slate-800 text-left";
+    section.className = "tl-related-section";
     section.innerHTML = `
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          Related Utilities You Might Need
+      <div class="tl-related-head">
+        <h3 class="tl-related-title">
+          <span class="tl-related-dot" aria-hidden="true"></span>
+          <span>Related Utilities You Might Need</span>
         </h3>
-        <a href="/" class="text-xs text-slate-500 hover:text-emerald-400 transition-colors">Explore All 18 Tools &rarr;</a>
+        <a href="/" class="tl-related-all">Explore All 18 Tools &rarr;</a>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="tl-related-grid">
         ${selected.map(tool => `
-          <a href="${tool.path}" class="group p-4 bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-xl transition-all flex flex-col justify-between shadow-sm">
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 group-hover:text-emerald-400 transition-colors">
-                  ${tool.badge}
-                </span>
-                <span class="text-slate-600 group-hover:text-emerald-400 transition-colors text-xs">&rarr;</span>
-              </div>
-              <div class="text-xs font-bold text-slate-200 group-hover:text-emerald-300 transition-colors">
-                ${tool.title}
-              </div>
-              <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
-                ${tool.desc}
-              </p>
+          <a href="${tool.path}" class="tl-related-card">
+            <div class="tl-related-card-top">
+              <span class="tl-related-tag">${tool.badge}</span>
+              <span class="tl-related-arrow" aria-hidden="true">&rarr;</span>
             </div>
+            <div class="tl-related-name">${tool.title}</div>
+            <p class="tl-related-desc">${tool.desc}</p>
           </a>
         `).join("")}
       </div>

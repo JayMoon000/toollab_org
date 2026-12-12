@@ -13,7 +13,7 @@
 
     gtag('config', 'G-MGL1YF5WFH');
   </script>
-  <meta name="theme-color" content="#FCFCFA" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -98,18 +98,18 @@
   </script>
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
 
-  <link rel="stylesheet" href="/party/style.css?v=3" />
+  <link rel="stylesheet" href="/party/style.css?v=4" />
   <meta name="google-adsense-account" content="ca-pub-1512367949140208" />
   <!-- Google AdSense Official Loader -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
 </head>
-<body class="party-light">
+<body class="party-light" data-ci-theme="utility">
   <div class="container">
     <nav class="top-nav no-print" aria-label="상단 탐색">
       <div class="top-nav-left">
@@ -120,7 +120,7 @@
         <a href="/ko" class="nav-link">실용 툴 허브</a>
       </div>
       <div class="top-nav-right">
-        <span class="nav-tag">브라우저 자동 저장 · 서버 전송 없음</span>
+        <span class="nav-tag">설치·가입 없이 즉시 계산</span>
         <span data-pwa-install-slot></span>
       </div>
     </nav>
@@ -298,12 +298,11 @@
     </section>
 
     <!-- 하단 아코디언형 사용 가이드 (기본 접힘 · UX + SEO) -->
-    <details class="guide-accordion no-print">
-      <summary class="guide-summary">
-        <span>📖 N빵 정산기 100% 활용법</span>
-        <span class="guide-chevron" aria-hidden="true"></span>
+    <details class="tl-guide-accordion guide-accordion no-print">
+      <summary class="tl-guide-summary">
+        <span>N빵 정산기 활용법 및 자주 묻는 질문</span>
       </summary>
-      <div class="guide-body">
+      <div class="tl-guide-body guide-body">
         <p class="guide-intro">
           동창회·산악회·동호회·부서 회식처럼 <strong>1차와 2차 참석 인원이 달라지거나 미리 참가비(선회비)를 걷고 시작하는 모임</strong>도 복잡한 엑셀 없이 투명하게 N빵 정산할 수 있습니다. 입력한 내역은 브라우저에 자동 저장되어 새로고침해도 유지됩니다.
         </p>
@@ -337,7 +336,7 @@
           </div>
           <div class="faq-item">
             <strong>Q2. 입력한 명단과 계좌번호가 외부 서버에 저장되나요?</strong>
-            <p>아니요. 모든 연산은 브라우저 내부에서만 100% 처리됩니다. 새로고침 보호용 자동 저장 역시 사용자 기기의 브라우저 <code>localStorage</code>에만 보관되며, 상단 <strong>[초기화]</strong> 버튼으로 언제든 한 번에 삭제할 수 있습니다.</p>
+            <p>아니요. 모든 정산 내역은 내 기기 안에서만 계산되며 외부로 전송되지 않습니다. 새로고침 보호용 자동 저장 역시 현재 브라우저에만 보관되며, 상단 <strong>[초기화]</strong> 버튼으로 언제든 한 번에 삭제할 수 있습니다.</p>
           </div>
           <div class="faq-item">
             <strong>Q3. 당일 불참(노쇼)한 인원의 선회비는 어떻게 반영하나요?</strong>
@@ -357,17 +356,10 @@
 
     <script src="/js/tool-engagement-bar.js" data-tool-id="party" data-title="모임·회비 N빵 정산기 | Toollab by RB" data-description="1차·2차·3차 참석자별 차등 N빵 정산부터 카톡 공지 복사, 영수증 인쇄·PDF 저장까지 한 번에 끝내세요." data-url="https://toollab.org/party" data-lang="ko"></script>
 
-    <footer class="footer no-print">
-      <nav class="footer-links" aria-label="서비스 안내 및 정책">
-        <button type="button" class="footer-link-btn" data-policy-tab="about">서비스소개</button>
-        <span class="sep">|</span>
-        <button type="button" class="footer-link-btn" data-policy-tab="contact">문의</button>
-        <span class="sep">|</span>
-        <button type="button" class="footer-link-btn" data-policy-tab="privacy">개인정보처리방침</button>
-        <span class="sep">|</span>
-        <button type="button" class="footer-link-btn" data-policy-tab="terms">이용약관</button>
-      </nav>
-      <p>© 2026 Toollab by RB · ToolLab.org · 서버 전송 없는 100% 브라우저 연산 무료 유틸리티</p>
+    <footer class="site-footer no-print" role="contentinfo">
+      <div class="footer-inner">
+        <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
+      </div>
     </footer>
   </div>
 

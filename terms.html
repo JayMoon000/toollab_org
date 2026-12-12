@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,11 +11,16 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/default.png" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./js/analytics.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-200 min-h-screen py-8 px-4 font-sans antialiased flex flex-col justify-between">
-  <div class="max-w-3xl mx-auto w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl">
+<body class="bg-slate-950 text-slate-200 min-h-screen py-8 px-4 font-sans antialiased flex flex-col justify-between" data-ci-theme="utility">
+  <div class="max-w-3xl mx-auto w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 ">
     
     <!-- Header -->
     <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-800">
@@ -45,7 +50,7 @@
 
       <section class="space-y-2">
         <h2 class="text-sm font-bold text-slate-200">4. Intellectual Property</h2>
-        <p>The layout, design, client-side scripts, and organizational structure of ToolLab.org are protected under intellectual property standards. You may not copy, scrape, or redistribute our proprietary source code without explicit permission.</p>
+        <p>The layout, design, browser tools, and organizational structure of ToolLab.org are protected under intellectual property standards. You may not copy, scrape, or redistribute our proprietary source code without explicit permission.</p>
       </section>
 
       <section class="space-y-2">
@@ -56,8 +61,10 @@
 
   </div>
 
-  <footer class="mt-8 text-center text-xs text-slate-600">
-    &copy; 2026 ToolLab.org. All rights reserved.
+    <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
+    </div>
   </footer>
 </body>
 </html>

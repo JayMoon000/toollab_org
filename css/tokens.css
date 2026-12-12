@@ -1,0 +1,48 @@
+/* ==========================================================================
+ * ToolLab.org — Master CI Design Tokens
+ * Path: /css/tokens.css
+ *
+ * Pure white canvas, 1px hairline structure, zero drop shadows, zero gradients.
+ * Typography: Wanted Sans (headings/UI, 400, 0em) + Pretendard (body, 300–400).
+ * Colors meet WCAG AA (>= 4.5:1) contrast for text on #FFFFFF.
+ * ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-base: #FFFFFF;
+  --bg-subtle: #F9FAFB;
+
+  /* Typography Ink */
+  --text-primary: #191F28;
+  --text-secondary: #6B7280;
+
+  /* Hairline Borders & Structure */
+  --border-hairline: #E5E7EB;
+  --border-strong: #D1D5DB;
+
+  /* Typography Families & Locked Heading Metrics */
+  --font-heading: 'Wanted Sans Variable', 'Wanted Sans', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --heading-weight: 400;
+  --heading-tracking: 0em;
+  --body-weight: 400;
+  --body-weight-light: 300;
+
+  /* Blog & Utility Accents (WCAG 4.5:1 compliant text tokens) */
+  --accent-green: #0E9F6E;
+  --accent-green-text: #047857;
+  --accent-orange: #F06418;
+  --accent-orange-text: #C2410C;
+
+  /* Financial Tool Reserve Colors (ETF / Calculators) */
+  --fin-gain: #00C853;
+  --fin-gain-text: #008236;
+  --fin-risk: #DC2626;
+
+  /* Layout & Geometry */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --container-blog: 860px;
+}

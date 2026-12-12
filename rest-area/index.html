@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -12,7 +12,7 @@
 
     gtag('config', 'G-MGL1YF5WFH');
   </script>
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -126,29 +126,34 @@
     }
   </script>
 
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <style>
     :root {
-      --bg-base: #0f172a;
-      --bg-surface: #1e293b;
-      --bg-surface-hover: #26354d;
-      --bg-elevated: rgba(15, 23, 42, 0.88);
-      --border-color: #334155;
-      --border-subtle: rgba(51, 65, 85, 0.65);
-      --accent-sky: #38bdf8;
-      --accent-sky-soft: rgba(56, 189, 248, 0.14);
-      --accent-amber: #f59e0b;
-      --accent-amber-soft: rgba(245, 158, 11, 0.15);
-      --accent-emerald: #34d399;
-      --accent-emerald-soft: rgba(52, 211, 153, 0.14);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --kakao-bg: #fee500;
+      --bg-base: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-surface-hover: #F9FAFB;
+      --bg-elevated: #FFFFFF;
+      --border-color: #E5E7EB;
+      --border-subtle: #E5E7EB;
+      --accent-sky: #0E9F6E;
+      --accent-sky-soft: #F9FAFB;
+      --accent-amber: #F06418;
+      --accent-amber-soft: #F9FAFB;
+      --accent-emerald: #047857;
+      --accent-emerald-soft: #F9FAFB;
+      --text-primary: #191F28;
+      --text-secondary: #191F28;
+      --text-muted: #6B7280;
+      --kakao-bg: #FEE500;
       --kakao-text: #191919;
-      --naver-bg: #03c75a;
-      --naver-text: #ffffff;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --naver-bg: #0E9F6E;
+      --naver-text: #FFFFFF;
+      --radius-md: 4px;
+      --radius-lg: 4px;
     }
 
     *,
@@ -276,7 +281,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.92);
+      background: #FFFFFF;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-subtle);
@@ -343,7 +348,7 @@
     }
 
     .route-select option {
-      background-color: #0f172a;
+      background-color: #FFFFFF;
       color: #f8fafc;
     }
 
@@ -446,13 +451,11 @@
       height: 8px;
       border-radius: 50%;
       background: var(--accent-sky);
-      box-shadow: 0 0 0 3px var(--accent-sky-soft);
       flex-shrink: 0;
     }
 
     .direction-dot.is-up {
       background: var(--accent-amber);
-      box-shadow: 0 0 0 3px var(--accent-amber-soft);
     }
 
     .direction-text {
@@ -544,7 +547,7 @@
     /* Accordion Filter */
     .facility-accordion {
       border-radius: 10px;
-      background: rgba(30, 41, 59, 0.72);
+      background: #F9FAFB;
       border: 1px solid var(--border-color);
       overflow: hidden;
     }
@@ -579,7 +582,7 @@
       padding: 0 5px;
       border-radius: 999px;
       background: var(--accent-amber);
-      color: #0f172a;
+      color: #FFFFFF;
       font-size: 11px;
       font-weight: 800;
     }
@@ -702,7 +705,7 @@
       top: 18px;
       bottom: -14px;
       width: 2px;
-      background: linear-gradient(180deg, var(--accent-sky) 0%, var(--border-color) 100%);
+      background: var(--border-hairline, #E5E7EB);
     }
 
     .pipeline-item:last-child::before {
@@ -719,18 +722,15 @@
       border-radius: 50%;
       background: var(--bg-base);
       border: 3px solid var(--accent-sky);
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14);
       z-index: 2;
     }
 
     .pipeline-item.is-shared .pipeline-node {
       border-color: var(--accent-amber);
-      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
     }
 
     .pipeline-item.is-behind .pipeline-node {
       border-color: #64748b;
-      box-shadow: none;
     }
 
     .interval-pill {
@@ -756,7 +756,6 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
-      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
@@ -871,7 +870,7 @@
       gap: 8px;
       padding: 8px 11px;
       border-radius: 10px;
-      background: rgba(15, 23, 42, 0.55);
+      background: #F9FAFB;
       border: 1px solid var(--border-subtle);
     }
 
@@ -912,7 +911,7 @@
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
-      background: rgba(15, 23, 42, 0.7);
+      background: #F9FAFB;
       border: 1px solid var(--border-color);
       border-radius: 7px;
       padding: 3px 8px;
@@ -1042,7 +1041,7 @@
     }
 
     .summary-table th {
-      background: rgba(15, 23, 42, 0.7);
+      background: #F9FAFB;
       color: var(--accent-sky);
       font-weight: 700;
       white-space: nowrap;
@@ -1202,7 +1201,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(25, 31, 40, 0.45);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
     }
@@ -1219,16 +1218,15 @@
       flex-direction: column;
       overflow: hidden;
       text-align: left;
-      background: #0f172a;
+      background: #FFFFFF;
       border: 1px solid var(--border-color);
       border-radius: 16px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
     }
 
     .legal-modal-header {
       padding: 20px 24px 0;
       border-bottom: 1px solid var(--border-color);
-      background: rgba(30, 41, 59, 0.55);
+      background: #F9FAFB;
     }
 
     .legal-modal-title-row {
@@ -1305,7 +1303,7 @@
     .legal-tab-btn.is-active {
       border-bottom-color: var(--accent-sky);
       color: var(--accent-sky);
-      background: #0f172a;
+      background: #FFFFFF;
     }
 
     .legal-modal-body {
@@ -1407,7 +1405,7 @@
     .legal-modal-footer {
       padding: 14px 24px;
       border-top: 1px solid var(--border-color);
-      background: rgba(30, 41, 59, 0.45);
+      background: #F9FAFB;
       display: flex;
       justify-content: flex-end;
     }
@@ -1445,12 +1443,11 @@
       width: max-content;
       padding: 10px 16px;
       border-radius: 12px;
-      background: #1e293b;
+      background: #191F28; color: #FFFFFF;
       border: 1px solid var(--accent-amber);
       color: var(--text-primary);
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1557,7 +1554,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
 </head>
-<body>
+<body data-ci-theme="utility">
   <div class="app-shell">
     <nav class="top-nav no-print" aria-label="허브 이동">
       <a href="/ko" class="nav-link">← ToolLab 한국어 유틸리티 허브</a>
@@ -1747,7 +1744,7 @@
     </main>
 
     <!-- SEO & Static Summary Area -->
-    <section class="seo-section" aria-label="고속도로 휴게소 편의시설 요약 및 자주 묻는 질문">
+    <section class="seo-section tl-guide-wrap" aria-label="고속도로 휴게소 편의시설 요약 및 자주 묻는 질문"><details class="tl-guide-accordion"><summary class="tl-guide-summary"><span>고속도로 휴게소 편의시설 요약 및 자주 묻는 질문 (FAQ)</span></summary><div class="tl-guide-body">
       <article>
         <h2 class="seo-block-title">📊 고속도로별 주요 편의시설 요약표</h2>
         <p class="seo-block-desc">
@@ -1796,7 +1793,7 @@
       <article>
         <h2 class="seo-block-title">❓ 자주 묻는 질문 (FAQ)</h2>
         <div class="faq-list">
-          <details class="faq-item" open>
+          <details class="faq-item">
             <summary>양방향 공용 휴게소는 상행과 하행 중 어느 쪽에서 보이나요?</summary>
             <p class="faq-answer">
               영동선 덕평자연휴게소, 서해안선 매송휴게소·행담도휴게소처럼 상·하행선 모두 이용할 수 있는 양방향 공용 거점 휴게소는 상행 또는 하행 중 어느 방향을 선택해도 목록에 함께 노출되며 상단 <strong>양방향</strong> 배지로 구분됩니다.
@@ -1805,7 +1802,7 @@
           <details class="faq-item">
             <summary>내 위치 거리순 기능은 위치 정보를 서버로 전송하나요?</summary>
             <p class="faq-answer">
-              아니요. 사용자의 GPS 좌표는 브라우저 내부의 순수 JavaScript 연산(Haversine 거리 계산 및 도로 굴곡 보정)에만 즉시 사용되며, 외부 서버로 전송되거나 저장되지 않습니다.
+              아니요. 사용자의 GPS 좌표는 현재 기기의 브라우저 안에서만 거리 계산에 일시적으로 사용되며, 외부 서버로 전송되거나 저장되지 않습니다.
             </p>
           </details>
           <details class="faq-item">
@@ -1821,47 +1818,15 @@
             </p>
           </details>
         </div>
-      </article>
+      </article></div></details>
     </section>
 
     <script src="/js/tool-engagement-bar.js" data-tool-id="rest-area" data-title="전국 고속도로 휴게소 노선별 검색기 | ToolLab" data-description="노선별·방향별 휴게소 위치, 24시간 화물차 라운지, 전기차·수소차 충전소 여부를 한눈에 확인하세요." data-url="https://toollab.org/rest-area" data-lang="ko"></script>
 
     <!-- 푸터 -->
-    <footer class="site-footer no-print">
-      <div class="site-footer-inner">
-        <!-- 정책 링크 4종 -->
-        <div class="site-footer-links">
-          <button type="button" onclick="openLegalModal('about')">
-            서비스소개
-          </button>
-          <span class="site-footer-sep" aria-hidden="true">|</span>
-          <button type="button" onclick="openLegalModal('contact')">
-            문의
-          </button>
-          <span class="site-footer-sep" aria-hidden="true">|</span>
-          <button type="button" onclick="openLegalModal('privacy')">
-            개인정보처리방침
-          </button>
-          <span class="site-footer-sep" aria-hidden="true">|</span>
-          <button type="button" onclick="openLegalModal('terms')">
-            이용약관
-          </button>
-        </div>
-
-        <!-- 서비스 설명 및 면책 조항 -->
-        <div class="site-footer-desc">
-          <p class="site-footer-title">
-            ToolLab 고속도로 휴게소 네트워크 뷰어 · 한국도로공사 표준데이터 기반 무설치 유틸리티
-          </p>
-          <p class="site-footer-disclaimer">
-            본 서비스는 한국도로공사 표준데이터를 기반으로 전국 고속도로 노선별 휴게소 및 편의시설 정보를 제공하는 참고용 툴킷입니다.
-            노선 공사, 기상 악화 및 입점 매장 사정에 따라 실제 운영 여부가 달라질 수 있으므로 현장 안내를 함께 확인해 주세요.
-          </p>
-        </div>
-
-        <p class="site-footer-copy">
-          © 2026 ToolLab.org. All rights reserved.
-        </p>
+        <footer class="site-footer no-print" role="contentinfo">
+      <div class="footer-inner">
+        <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
       </div>
     </footer>
   </div>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -23,6 +23,11 @@
   <meta name="keywords" content="json formatter, json beautifier, json validator, json minifier, format json online, json lint, ToolLab" />
   
       <!-- Tailwind CDN & Config -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -51,11 +56,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
 </head>
-<body class="bg-slate-950 text-slate-200 min-h-screen py-6 px-4 font-sans antialiased">
+<body class="bg-slate-950 text-slate-200 min-h-screen py-6 px-4 font-sans antialiased" data-ci-theme="utility">
   <div class="max-w-4xl mx-auto">
     
     <!-- Main Card -->
-    <div class="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 p-5 md:p-7">
+    <div class="bg-slate-900 rounded-2xl  border border-slate-800 p-5 md:p-7">
       
       <!-- Top Bar -->
       <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
@@ -80,7 +85,7 @@
       <!-- Action & Configuration Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4 bg-slate-950/60 p-3 rounded-xl border border-slate-800">
         <div class="flex flex-wrap items-center gap-2">
-          <button id="beautifyBtn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-sm">Beautify</button>
+          <button id="beautifyBtn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all ">Beautify</button>
           <button id="minifyBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all border border-slate-700">Minify</button>
           <select id="indentSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 font-bold outline-none">
             <option value="2">2 Spaces</option>
@@ -131,10 +136,13 @@
     </div>
 
     <!-- SEO & Technical Documentation -->
-    <article class="mt-8 space-y-6 text-xs md:text-sm text-slate-400 leading-relaxed">
+    <section class="tl-guide-wrap">
+      <details class="tl-guide-accordion">
+        <summary class="tl-guide-summary"><span>Detailed Usage Guide, Reference Table &amp; FAQ</span></summary>
+        <article class="tl-guide-body space-y-6">
       
       <!-- Comparison Reference Table -->
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 ">
         <h2 class="text-base font-extrabold text-slate-100 mb-3 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-blue-500"></span>
           Data Interchange Format Comparison Matrix
@@ -176,7 +184,7 @@
       </section>
 
       <!-- Practical Syntax Standards -->
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md space-y-3">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6  space-y-3">
         <h2 class="text-base font-extrabold text-slate-100 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           Common JSON Formatting Violations
@@ -198,7 +206,7 @@
       
 
       <!-- FAQ -->
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 ">
         <h2 class="text-base font-extrabold text-slate-100 mb-4 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
           Frequently Asked Questions
@@ -217,25 +225,15 @@
       </section>
 
     </article>
+      </details>
+    </section>
 
     <!-- Standard Minimal Footer -->
-    <footer class="mt-12 pt-6 pb-8 border-t border-slate-800 text-xs text-slate-500">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
-        <div class="space-y-0.5">
-          <p class="font-bold text-slate-400">ToolLab.org · Instant Micro Toolkit</p>
-          <p class="text-[11px]">Zero server latency · Client-side computational execution</p>
-        </div>
-        <div class="flex items-center gap-3 font-semibold text-slate-400">
-          <a href="../about.html" class="hover:text-emerald-400 transition-colors">About</a>
-        <span>·</span>
-        <a href="../contact.html" class="hover:text-emerald-400 transition-colors">Contact</a>
-        <span>·</span>
-        <a href="../privacy.html" class="hover:text-emerald-400 transition-colors">Privacy</a>
-        <span>·</span>
-        <a href="../terms.html" class="hover:text-emerald-400 transition-colors">Terms</a>
-        </div>
-      </div>
-    </footer>
+      <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
+    </div>
+  </footer>
 
   </div>
 
@@ -338,7 +336,7 @@
         name: "ToolLab Platform",
         version: "1.0.0",
         openSource: true,
-        features: ["zero-server-cost", "client-side", "ultra-fast"],
+        features: ["free instant", "in-browser", "ultra-fast"],
         metrics: {
           uptime: 100,
           targetExitTraffic: 500000

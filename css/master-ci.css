@@ -1,0 +1,572 @@
+/* ==========================================================================
+ * ToolLab.org — Master CI Phase 3 Shared Utility & Hub Stylesheet
+ * Path: /css/master-ci.css
+ *
+ * Depends on /css/tokens.css
+ * - Pure white canvas (#FFFFFF) + 1px hairline borders (#E5E7EB)
+ * - Zero box-shadow, zero gradients
+ * - Headings (h1, h2, h3), buttons & tab labels: Wanted Sans (400, 0em)
+ * - Body & input labels: Pretendard (#191F28)
+ * - Dual color system:
+ *     body[data-ci-theme="finance"] -> --fin-gain (#00C853), --fin-gain-text (#008236), --fin-risk (#DC2626)
+ *     body[data-ci-theme="utility"] -> --accent-green (#0E9F6E), --accent-orange (#F06418)
+ * ========================================================================== */
+
+:root {
+  --ci-accent: var(--accent-green, #0E9F6E);
+  --ci-accent-text: var(--accent-green-text, #047857);
+  --ci-accent-alt: var(--accent-orange, #F06418);
+  --ci-accent-alt-text: var(--accent-orange-text, #C2410C);
+  --ci-risk: var(--fin-risk, #DC2626);
+}
+
+body[data-ci-theme="finance"] {
+  --ci-accent: var(--fin-gain, #00C853);
+  --ci-accent-text: var(--fin-gain-text, #008236);
+  --ci-accent-alt: var(--fin-risk, #DC2626);
+  --ci-accent-alt-text: var(--fin-risk, #DC2626);
+  --ci-risk: var(--fin-risk, #DC2626);
+}
+
+body[data-ci-theme="utility"] {
+  --ci-accent: var(--accent-green, #0E9F6E);
+  --ci-accent-text: var(--accent-green-text, #047857);
+  --ci-accent-alt: var(--accent-orange, #F06418);
+  --ci-accent-alt-text: var(--accent-orange-text, #C2410C);
+  --ci-risk: var(--fin-risk, #DC2626);
+}
+
+/* ───────── Base Canvas & Zero Shadow / Zero Gradient Enforcement ───────── */
+html,
+body {
+  background-color: var(--bg-base, #FFFFFF) !important;
+  background-image: none !important;
+  color: var(--text-primary, #191F28) !important;
+  font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif) !important;
+  font-weight: var(--body-weight, 400);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+}
+
+/* ───────── Master CI Typography Lock ───────── */
+h1,
+h2,
+h3,
+button,
+[role="tab"],
+.calc-tab,
+.cat-filter,
+.filter-btn,
+.mode-btn,
+.tl-guide-summary,
+.guide-summary,
+.etf-guide-summary,
+.nav-links a {
+  font-family: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', 'Pretendard Variable', sans-serif) !important;
+  font-weight: var(--heading-weight, 400) !important;
+  letter-spacing: var(--heading-tracking, 0em) !important;
+}
+
+p,
+li,
+label,
+input,
+textarea,
+select,
+td,
+th,
+dd,
+dt {
+  font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+label {
+  color: var(--text-primary, #191F28);
+}
+
+input,
+textarea,
+select {
+  color: var(--text-primary, #191F28);
+  background-color: var(--bg-base, #FFFFFF);
+  border-color: var(--border-hairline, #E5E7EB);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary, #6B7280);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--ci-accent) !important;
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ci-accent) !important;
+  outline-offset: 2px;
+}
+
+/* ───────── Shared Collapsible Guide Accordion (UX + SEO) ───────── */
+.tl-guide-wrap {
+  width: 100%;
+  margin: 28px auto 0;
+}
+
+.tl-guide-accordion {
+  background: var(--bg-base, #FFFFFF);
+  border: 1px solid var(--border-hairline, #E5E7EB);
+  border-radius: var(--radius-md, 4px);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.tl-guide-accordion:hover,
+.tl-guide-accordion[open] {
+  border-color: var(--border-strong, #D1D5DB);
+}
+
+.tl-guide-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight, 400);
+  letter-spacing: var(--heading-tracking, 0em);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--text-primary, #191F28);
+  background: var(--bg-base, #FFFFFF);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tl-guide-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tl-guide-summary:hover {
+  background: var(--bg-subtle, #F9FAFB);
+  color: var(--ci-accent-text);
+}
+
+.tl-guide-summary::after {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-hairline, #E5E7EB);
+  border-radius: var(--radius-sm, 2px);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--text-secondary, #6B7280);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tl-guide-summary:hover::after {
+  border-color: var(--ci-accent);
+  color: var(--ci-accent-text);
+}
+
+.tl-guide-accordion[open] > .tl-guide-summary {
+  border-bottom: 1px solid var(--border-hairline, #E5E7EB);
+  background: var(--bg-subtle, #F9FAFB);
+  color: var(--ci-accent-text);
+}
+
+.tl-guide-accordion[open] > .tl-guide-summary::after {
+  content: "⌄";
+  transform: rotate(180deg);
+  border-color: var(--ci-accent);
+  color: var(--ci-accent-text);
+}
+
+.tl-guide-body {
+  padding: 20px;
+  background: var(--bg-base, #FFFFFF);
+  color: var(--text-primary, #191F28);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.tl-guide-body > * + * {
+  margin-top: 16px;
+}
+
+.tl-guide-body h2 {
+  font-size: 1.0625rem;
+  color: var(--text-primary, #191F28);
+  margin-bottom: 8px;
+}
+
+.tl-guide-body h3 {
+  font-size: 0.9375rem;
+  color: var(--text-primary, #191F28);
+  margin-bottom: 6px;
+}
+
+.tl-guide-body p,
+.tl-guide-body li {
+  color: var(--text-secondary, #6B7280);
+}
+
+.tl-guide-body a {
+  color: var(--ci-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ───────── Unified 1-Line Hairline Footer (Matches /ko/blog/index.html) ───────── */
+.site-footer {
+  width: 100%;
+  background: var(--bg-base, #FFFFFF) !important;
+  border-top: 1px solid var(--border-hairline, #E5E7EB) !important;
+  margin-top: auto;
+  padding: 0 !important;
+}
+
+.site-footer .footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.site-footer .footer-notice {
+  font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', sans-serif) !important;
+  font-weight: var(--body-weight, 400);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #6B7280) !important;
+  word-break: keep-all;
+  margin: 0;
+}
+
+/* ───────── Shared Related Tools Light Hairline Cards ───────── */
+.tl-related-section {
+  width: 100%;
+  max-width: 960px;
+  margin: 36px auto 24px;
+  padding: 24px 16px 0;
+  border-top: 1px solid var(--border-hairline, #E5E7EB);
+}
+
+.tl-related-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tl-related-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-primary, #191F28);
+}
+
+.tl-related-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ci-accent);
+  flex-shrink: 0;
+}
+
+.tl-related-all {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  color: var(--text-secondary, #6B7280);
+  text-decoration: none;
+}
+
+.tl-related-all:hover {
+  color: var(--ci-accent-text);
+}
+
+.tl-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .tl-related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tl-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--bg-base, #FFFFFF);
+  border: 1px solid var(--border-hairline, #E5E7EB);
+  border-radius: var(--radius-md, 4px);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tl-related-card:hover {
+  border-color: var(--ci-accent);
+  background: var(--bg-subtle, #F9FAFB);
+}
+
+.tl-related-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tl-related-tag {
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  color: var(--ci-accent-text);
+  border: 1px solid var(--border-hairline, #E5E7EB);
+  background: var(--bg-subtle, #F9FAFB);
+  padding: 2px 7px;
+  border-radius: var(--radius-sm, 2px);
+}
+
+.tl-related-arrow {
+  font-size: 0.75rem;
+  color: var(--text-secondary, #6B7280);
+}
+
+.tl-related-card:hover .tl-related-arrow {
+  color: var(--ci-accent-text);
+}
+
+.tl-related-name {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--text-primary, #191F28);
+}
+
+.tl-related-desc {
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--text-secondary, #6B7280);
+}
+
+/* ───────── Defensive Light-Mode Normalization for Dynamic Tailwind Classes ───────── */
+/* Ensures JS-toggled legacy dark utility classes never break legibility on #FFFFFF canvas */
+body[data-ci-theme] [class*="bg-gradient-"] {
+  background-image: none !important;
+}
+
+body[data-ci-theme] .bg-clip-text {
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--ci-accent-text) !important;
+  -webkit-text-fill-color: var(--ci-accent-text) !important;
+}
+
+body[data-ci-theme] .bg-slate-950,
+body[data-ci-theme] .bg-slate-950\/90,
+body[data-ci-theme] .bg-slate-950\/85,
+body[data-ci-theme] .bg-slate-950\/80,
+body[data-ci-theme] .bg-slate-950\/70,
+body[data-ci-theme] .bg-slate-950\/60,
+body[data-ci-theme] .bg-slate-950\/50,
+body[data-ci-theme] .bg-slate-950\/40,
+body[data-ci-theme] .bg-slate-900,
+body[data-ci-theme] .bg-slate-900\/95,
+body[data-ci-theme] .bg-slate-900\/90,
+body[data-ci-theme] .bg-slate-900\/85,
+body[data-ci-theme] .bg-slate-900\/80,
+body[data-ci-theme] .bg-slate-900\/75,
+body[data-ci-theme] .bg-slate-900\/65,
+body[data-ci-theme] .bg-slate-900\/60,
+body[data-ci-theme] .bg-slate-900\/40 {
+  background-color: var(--bg-base, #FFFFFF) !important;
+}
+
+body[data-ci-theme] .bg-slate-800,
+body[data-ci-theme] .bg-slate-800\/90,
+body[data-ci-theme] .bg-slate-800\/80,
+body[data-ci-theme] .bg-slate-800\/60,
+body[data-ci-theme] .bg-slate-800\/50 {
+  background-color: var(--bg-subtle, #F9FAFB) !important;
+}
+
+body[data-ci-theme] .border-slate-900,
+body[data-ci-theme] .border-slate-800,
+body[data-ci-theme] .border-slate-800\/90,
+body[data-ci-theme] .border-slate-800\/80,
+body[data-ci-theme] .border-slate-800\/60,
+body[data-ci-theme] .border-slate-700,
+body[data-ci-theme] .border-slate-700\/90,
+body[data-ci-theme] .border-slate-700\/80,
+body[data-ci-theme] .divide-slate-800 > :not([hidden]) ~ :not([hidden]),
+body[data-ci-theme] .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-hairline, #E5E7EB) !important;
+}
+
+body[data-ci-theme] .text-slate-100,
+body[data-ci-theme] .text-slate-200,
+body[data-ci-theme] .text-slate-300 {
+  color: var(--text-primary, #191F28) !important;
+}
+
+body[data-ci-theme] .text-slate-400,
+body[data-ci-theme] .text-slate-500,
+body[data-ci-theme] .text-slate-600 {
+  color: var(--text-secondary, #6B7280) !important;
+}
+
+/* Keep white ink on solid accent buttons */
+body[data-ci-theme] .bg-emerald-600,
+body[data-ci-theme] .bg-emerald-500,
+body[data-ci-theme] .bg-green-600,
+body[data-ci-theme] .bg-orange-600,
+body[data-ci-theme] .bg-red-600,
+body[data-ci-theme] .bg-rose-600,
+body[data-ci-theme] .bg-blue-600,
+body[data-ci-theme] .bg-indigo-600,
+body[data-ci-theme] .bg-sky-600,
+body[data-ci-theme] .bg-violet-600,
+body[data-ci-theme] .bg-purple-600 {
+  color: #FFFFFF !important;
+}
+
+/* Finance dual-color enforcement */
+body[data-ci-theme="finance"] .bg-indigo-600,
+body[data-ci-theme="finance"] .bg-indigo-500,
+body[data-ci-theme="finance"] .bg-blue-600,
+body[data-ci-theme="finance"] .bg-blue-500,
+body[data-ci-theme="finance"] .bg-emerald-600,
+body[data-ci-theme="finance"] .bg-emerald-500 {
+  background-color: var(--fin-gain-text, #008236) !important;
+  border-color: var(--fin-gain-text, #008236) !important;
+  color: #FFFFFF !important;
+}
+
+body[data-ci-theme="finance"] .text-indigo-600,
+body[data-ci-theme="finance"] .text-indigo-500,
+body[data-ci-theme="finance"] .text-indigo-400,
+body[data-ci-theme="finance"] .text-blue-600,
+body[data-ci-theme="finance"] .text-blue-500,
+body[data-ci-theme="finance"] .text-blue-400,
+body[data-ci-theme="finance"] .text-emerald-600,
+body[data-ci-theme="finance"] .text-emerald-500,
+body[data-ci-theme="finance"] .text-emerald-400 {
+  color: var(--fin-gain-text, #008236) !important;
+}
+
+body[data-ci-theme="finance"] .text-rose-500,
+body[data-ci-theme="finance"] .text-rose-400,
+body[data-ci-theme="finance"] .text-red-500,
+body[data-ci-theme="finance"] .text-red-600,
+body[data-ci-theme="finance"] .text-amber-500,
+body[data-ci-theme="finance"] .text-amber-400 {
+  color: var(--fin-risk, #DC2626) !important;
+}
+
+/* Utility dual-color enforcement (Editorial Green + Orange, zero blue/purple/indigo) */
+body[data-ci-theme="utility"] .bg-indigo-600,
+body[data-ci-theme="utility"] .bg-indigo-500,
+body[data-ci-theme="utility"] .bg-blue-600,
+body[data-ci-theme="utility"] .bg-blue-500,
+body[data-ci-theme="utility"] .bg-sky-600,
+body[data-ci-theme="utility"] .bg-sky-500,
+body[data-ci-theme="utility"] .bg-emerald-600,
+body[data-ci-theme="utility"] .bg-emerald-500 {
+  background-color: var(--accent-green, #0E9F6E) !important;
+  border-color: var(--accent-green, #0E9F6E) !important;
+  color: #FFFFFF !important;
+}
+
+body[data-ci-theme="utility"] .bg-violet-600,
+body[data-ci-theme="utility"] .bg-purple-600,
+body[data-ci-theme="utility"] .bg-amber-600,
+body[data-ci-theme="utility"] .bg-amber-500,
+body[data-ci-theme="utility"] .bg-orange-600,
+body[data-ci-theme="utility"] .bg-orange-500 {
+  background-color: var(--accent-orange, #F06418) !important;
+  border-color: var(--accent-orange, #F06418) !important;
+  color: #FFFFFF !important;
+}
+
+body[data-ci-theme="utility"] .text-indigo-400,
+body[data-ci-theme="utility"] .text-indigo-500,
+body[data-ci-theme="utility"] .text-blue-400,
+body[data-ci-theme="utility"] .text-blue-500,
+body[data-ci-theme="utility"] .text-sky-400,
+body[data-ci-theme="utility"] .text-sky-300,
+body[data-ci-theme="utility"] .text-emerald-400,
+body[data-ci-theme="utility"] .text-emerald-300,
+body[data-ci-theme="utility"] .text-teal-400 {
+  color: var(--accent-green-text, #047857) !important;
+}
+
+body[data-ci-theme="utility"] .text-amber-400,
+body[data-ci-theme="utility"] .text-amber-300,
+body[data-ci-theme="utility"] .text-orange-400,
+body[data-ci-theme="utility"] .text-violet-400,
+body[data-ci-theme="utility"] .text-violet-300,
+body[data-ci-theme="utility"] .text-purple-400 {
+  color: var(--accent-orange-text, #C2410C) !important;
+}
+
+body[data-ci-theme] .bg-emerald-950,
+body[data-ci-theme] .bg-emerald-950\/80,
+body[data-ci-theme] .bg-emerald-950\/70,
+body[data-ci-theme] .bg-emerald-950\/60,
+body[data-ci-theme] .bg-emerald-950\/40,
+body[data-ci-theme] .bg-sky-950,
+body[data-ci-theme] .bg-sky-950\/60,
+body[data-ci-theme] .bg-sky-950\/40,
+body[data-ci-theme] .bg-blue-950,
+body[data-ci-theme] .bg-indigo-950,
+body[data-ci-theme] .bg-violet-950,
+body[data-ci-theme] .bg-amber-950\/40,
+body[data-ci-theme] .bg-rose-950\/60,
+body[data-ci-theme] .bg-blue-600\/20,
+body[data-ci-theme] .bg-emerald-500\/15 {
+  background-color: var(--bg-subtle, #F9FAFB) !important;
+}
+
+body[data-ci-theme] .border-emerald-800,
+body[data-ci-theme] .border-emerald-800\/80,
+body[data-ci-theme] .border-emerald-800\/40,
+body[data-ci-theme] .border-emerald-700\/60,
+body[data-ci-theme] .border-emerald-500\/50,
+body[data-ci-theme] .border-sky-800,
+body[data-ci-theme] .border-sky-800\/80,
+body[data-ci-theme] .border-sky-800\/60,
+body[data-ci-theme] .border-sky-400\/45,
+body[data-ci-theme] .border-blue-800\/60,
+body[data-ci-theme] .border-violet-800\/80,
+body[data-ci-theme] .border-amber-800\/80 {
+  border-color: var(--border-hairline, #E5E7EB) !important;
+}
+
+@media print {
+  .tl-guide-wrap,
+  .tl-related-section,
+  .site-footer {
+    display: none !important;
+  }
+}

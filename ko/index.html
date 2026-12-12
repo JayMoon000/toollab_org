@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ToolLab.org 한국어 | 서버비 $0 초경량 브라우저 웹 유틸리티</title>
-  <meta name="description" content="서버 전송 없이 브라우저 메모리 100%로 안전하게 동작하는 무료 웹 툴킷. 전국 5일장 지도, ETF 배당·절세 계산기, 금융 계산기, 텍스트·개발자 도구, 이미지 변환기를 즉시 사용하세요." />
+  <title>ToolLab.org 한국어 | 설치·가입 없이 바로 쓰는 실전 웹 유틸리티</title>
+  <meta name="description" content="설치와 회원가입 없이 브라우저에서 즉시 안전하게 동작하는 무료 웹 툴킷. 전국 5일장 지도, ETF 배당·절세 계산기, 금융 계산기, 텍스트·개발자 도구, 이미지 변환기를 즉시 사용하세요." />
   <meta name="keywords" content="5일장 지도, ETF 절세 계산기, 글자수 세기, 단위 변환기, 퍼센트 계산기, JSON 포맷터, QR코드 생성기, 이미지 압축, 툴랩, toollab" />
   <link rel="canonical" href="https://toollab.org/ko" />
-  
+
   <link rel="alternate" hreflang="ko" href="https://toollab.org/ko" />
   <link rel="alternate" hreflang="en" href="https://toollab.org/" />
   <link rel="alternate" hreflang="x-default" href="https://toollab.org/" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="google-adsense-account" content="ca-pub-1512367949140208">
-  
+
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ToolLab" />
-  <meta property="og:title" content="ToolLab.org 한국어 | 100% 브라우저 단독 연산 웹 도구 모음" />
-  <meta property="og:description" content="로그인 없음, 서버 업로드 없음, 지연 시간 0초. 내 기기 안에서 안전하게 연산되는 실전 유틸리티." />
+  <meta property="og:title" content="ToolLab.org 한국어 | 설치·가입 없이 바로 쓰는 실전 웹 도구 모음" />
+  <meta property="og:description" content="로그인 없음, 설치 없음. 내 기기 안에서 안전하게 바로 계산되는 실전 유틸리티." />
   <meta property="og:url" content="https://toollab.org/ko" />
   <meta property="og:image" content="https://toollab.org/og/ko.png" />
   <meta property="og:image:width" content="1200" />
@@ -28,209 +28,240 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/ko.png" />
 
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/analytics.js"></script>
   <!-- Google AdSense Official Loader -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
   <style>
-    header .ko-header-inner {
-      min-height: 4rem;
+    .hub-header {
+      background: var(--bg-base);
+      border-bottom: 1px solid var(--border-hairline);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .hub-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 16px;
     }
-
-    header .ko-header-brand {
-      flex-shrink: 0;
+    .hub-brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: var(--font-heading);
+      font-weight: 400;
+      letter-spacing: 0em;
+      font-size: 1.125rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
     }
-
-    header .ko-header-nav {
+    .hub-brand-by {
+      color: var(--accent-green-text);
+      font-size: 0.9375rem;
+    }
+    .hub-nav {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-
-    header .ko-header-btn {
+    .hub-nav a {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      letter-spacing: 0em;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
       white-space: nowrap;
-      flex-shrink: 0;
     }
-
-    @media (min-width: 640px) {
-      header .ko-header-nav {
-        gap: 0.625rem;
-      }
+    .hub-nav a:hover,
+    .hub-nav a.is-active {
+      color: var(--text-primary);
     }
-
-    @media (max-width: 480px) {
-      header .ko-header-inner {
-        height: auto;
-        min-height: 0;
+    .hub-nav a.is-active {
+      border-bottom-color: var(--text-primary);
+    }
+    .hub-nav-pill {
+      padding: 5px 10px !important;
+      border: 1px solid var(--border-hairline) !important;
+      border-radius: var(--radius-md);
+      background: var(--bg-base);
+      color: var(--text-primary) !important;
+      font-size: 0.8125rem !important;
+    }
+    .hub-nav-pill:hover {
+      border-color: var(--accent-green) !important;
+      color: var(--accent-green-text) !important;
+    }
+    .hub-cat-btn {
+      padding: 7px 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-base);
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+    .hub-cat-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .hub-cat-btn.is-active {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .hub-card:hover {
+      border-color: var(--accent-green);
+      background: var(--bg-subtle);
+    }
+    .hub-card--orange:hover {
+      border-color: var(--accent-orange);
+    }
+    .hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--accent-green-text);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+    }
+    .hub-badge--orange {
+      color: var(--accent-orange-text);
+    }
+    .hub-badge--neutral {
+      color: var(--text-secondary);
+    }
+    @media (max-width: 640px) {
+      .hub-header-inner {
         flex-direction: column;
         align-items: flex-start;
-        justify-content: center;
-        gap: 0.625rem;
-        padding-top: 0.625rem;
-        padding-bottom: 0.625rem;
-      }
-
-      header .ko-header-nav {
-        width: 100%;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        gap: 0.375rem;
-      }
-
-      header .ko-header-btn {
-        padding: 0.35rem 0.65rem;
-        font-size: 0.72rem;
-        line-height: 1.25;
-        gap: 0.25rem;
+        gap: 10px;
       }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-200 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-600 selection:text-white">
+<body data-ci-theme="utility" class="min-h-screen flex flex-col">
 
   <!-- Top Global Header -->
-  <header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur sticky top-0 z-40">
-    <div class="ko-header-inner max-w-6xl mx-auto px-4 flex items-center justify-between">
-      <a href="/ko" class="ko-header-brand flex items-center gap-2.5 sm:gap-3 select-none group">
-        <svg class="w-9 h-9 transform group-hover:scale-105 transition-transform duration-200 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="tlGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#34D399" />
-              <stop offset="100%" stop-color="#10B981" />
-            </linearGradient>
-            <linearGradient id="tlFluidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#6EE7B7" />
-              <stop offset="100%" stop-color="#2DD4BF" />
-            </linearGradient>
-            <filter id="tlGreenGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#10B981" flood-opacity="0.35" />
-            </filter>
-          </defs>
-          <rect width="36" height="36" rx="9" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
-          <g filter="url(#tlGreenGlow)">
-            <path d="M15 9H21M16.5 9V14.5L11 23.5C9.8 25.5 11.2 27.5 13.5 27.5H22.5C24.8 27.5 26.2 25.5 25 23.5L19.5 14.5V9" 
-                  stroke="url(#tlGreenGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M13.5 23.5C15 22 17 22 18.5 23.5C20 25 22 23.5 23 23" 
-                  stroke="url(#tlFluidGrad)" stroke-width="1.8" stroke-linecap="round" />
-            <circle cx="18" cy="18" r="1.3" fill="#A7F3D0" />
-            <circle cx="15.5" cy="20.5" r="0.8" fill="#6EE7B7" opacity="0.8" />
-          </g>
-        </svg>
-
-        <div class="flex flex-col justify-center">
-          <div class="flex items-center text-lg font-black tracking-tight leading-none whitespace-nowrap">
-            <span class="text-slate-100 font-mono">Tool</span>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300 font-sans">Lab</span>
-            <span class="text-xs text-emerald-400 font-mono ml-0.5 font-bold">.org</span>
-          </div>
-          <span class="text-[9px] font-mono tracking-widest text-emerald-500/80 uppercase mt-1 whitespace-nowrap">Client-Side Engine</span>
-        </div>
+  <header class="hub-header">
+    <div class="hub-header-inner">
+      <a href="/ko" class="hub-brand" aria-label="Toollab by RB 한국어 유틸리티 허브">
+        <span>Toollab</span><span class="hub-brand-by">by RB</span>
       </a>
 
-      <nav class="ko-header-nav sm:gap-2.5" aria-label="주요 메뉴">
-        <!-- 1. 영문판 전환 버튼 (영문 툴) -->
-        <a href="/" 
-           class="ko-header-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 text-xs font-semibold text-slate-300 bg-slate-800/80 border border-slate-700 rounded-full hover:bg-slate-700 hover:text-white transition-all shadow-xs whitespace-nowrap shrink-0">
-          <span aria-hidden="true">🌐</span>
-          <span>영문 툴</span>
-        </a>
-
-        <!-- 아케이드 게임 바로가기 버튼 -->
-        <a href="/arcade" 
-           class="ko-header-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 text-xs font-bold text-amber-300 bg-amber-950/40 border border-amber-800/80 rounded-full hover:bg-amber-900/40 hover:border-amber-600 transition-all shadow-xs whitespace-nowrap shrink-0">
-          <span aria-hidden="true">🎮</span>
-          <span>아케이드 게임</span>
-        </a>
-
-        <!-- 블로그 바로가기 버튼 -->
-        <a href="/ko/blog" 
-           class="ko-header-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 text-xs font-bold text-sky-400 bg-sky-950/40 border border-sky-400/45 rounded-full hover:bg-sky-900/40 hover:border-sky-400 transition-all shadow-xs whitespace-nowrap shrink-0">
-          <span aria-hidden="true">📝</span>
-          <span>블로그</span>
-        </a>
-
-        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-800 whitespace-nowrap shrink-0">
-          ● 서버비 $0 아키텍처
-        </span>
+      <nav class="hub-nav" aria-label="주요 메뉴">
+        <a href="/ko" class="is-active" aria-current="page">실용 툴</a>
+        <a href="/etf">ETF 시뮬레이터</a>
+        <a href="/calc-toolkit">금융계산기</a>
+        <a href="/arcade">아케이드</a>
+        <a href="/ko/blog">블로그</a>
+        <a href="/" class="hub-nav-pill">English</a>
       </nav>
     </div>
   </header>
 
   <!-- Hero & Instant Search Bar -->
-  <section class="max-w-6xl mx-auto px-4 pt-12 pb-8 text-center w-full">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-800/80 text-emerald-400 text-xs font-semibold mb-4">
-      <span>⚡ 100% 브라우저 메모리 연산</span>
+  <section class="max-w-[1080px] mx-auto px-5 pt-12 pb-8 text-center w-full">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-[#E5E7EB] bg-[#F9FAFB] text-[#047857] text-xs mb-4">
+      <span>설치·가입 없이 즉시 계산</span>
       <span>·</span>
-      <span>개인정보 서버 전송 제로</span>
+      <span>외부 데이터 전송 없음</span>
     </div>
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-100 tracking-tight max-w-2xl mx-auto leading-tight">
-      빠르고 안전한 <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">무설치 실전 웹 유틸리티</span>
+    <h1 class="text-3xl sm:text-4xl text-[#191F28] max-w-2xl mx-auto leading-snug">
+      빠르고 안전한 <span class="text-[#047857]">무설치 실전 웹 유틸리티</span>
     </h1>
-    <p class="text-sm md:text-base text-slate-400 mt-3 max-w-xl mx-auto leading-relaxed">
-      회원가입과 서버 전송 대기시간이 없습니다. 일상생활, 재테크, 개발, 이미지 가공에 필요한 모든 연산을 브라우저에서 즉각 처리합니다.
+    <p class="text-sm sm:text-base text-[#6B7280] mt-3 max-w-xl mx-auto leading-relaxed">
+      회원가입이나 프로그램 설치 없이 바로 실행됩니다. 일상생활, 재테크, 문서 정리, 이미지 변환에 필요한 도구를 한곳에서 이용해 보세요.
     </p>
 
-    <div class="mt-8 max-w-xl mx-auto relative">
-      <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+    <div class="mt-7 max-w-xl mx-auto relative">
+      <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#6B7280]">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
       </div>
-      <input type="text" id="toolSearch" placeholder="도구 이름, 키워드 검색 (예: 5일장, etf, 글자수, 단위, qr, 아케이드)..." 
-        class="w-full pl-11 pr-4 py-3.5 bg-slate-900 border border-slate-800 rounded-2xl text-slate-100 placeholder-slate-500 text-sm outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all shadow-lg shadow-slate-950/50" />
+      <input type="text" id="toolSearch" placeholder="도구 이름, 키워드 검색 (예: 5일장, etf, 글자수, 단위, qr, 아케이드)..."
+        class="w-full pl-11 pr-4 py-3 bg-white border border-[#E5E7EB] rounded text-[#191F28] placeholder-[#6B7280] text-sm outline-none transition-colors" />
     </div>
 
     <!-- Category Pill Filters -->
-    <div class="flex flex-wrap items-center justify-center gap-2 mt-5 text-xs font-bold text-slate-400">
-      <button class="cat-filter px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition-colors cursor-pointer" data-category="all">전체보기 (24)</button>
-      <button class="cat-filter px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-category="featured">🔥 한국 특화</button>
-      <button class="cat-filter px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-category="finance">금융 &amp; 수치</button>
-      <button class="cat-filter px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-category="developer">개발 &amp; 텍스트</button>
-      <button class="cat-filter px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-category="media">이미지 &amp; 미디어</button>
-      <button class="cat-filter px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer" data-category="games">두뇌 퍼즐</button>
+    <div class="flex flex-wrap items-center justify-center gap-2 mt-5">
+      <button class="cat-filter hub-cat-btn is-active" type="button" data-category="all">전체보기 (24)</button>
+      <button class="cat-filter hub-cat-btn" type="button" data-category="featured">한국 특화</button>
+      <button class="cat-filter hub-cat-btn" type="button" data-category="finance">금융 &amp; 수치</button>
+      <button class="cat-filter hub-cat-btn" type="button" data-category="developer">텍스트 &amp; 문서</button>
+      <button class="cat-filter hub-cat-btn" type="button" data-category="media">이미지 &amp; 미디어</button>
+      <button class="cat-filter hub-cat-btn" type="button" data-category="games">두뇌 퍼즐</button>
     </div>
   </section>
 
   <!-- Tools Grid -->
-  <main class="max-w-6xl mx-auto px-4 pb-16 flex-1 w-full">
+  <main class="max-w-[1080px] mx-auto px-5 pb-14 flex-1 w-full">
     <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       <!-- 동적 렌더링 -->
     </div>
 
-    <div id="noResults" class="hidden text-center py-16 text-slate-500 text-sm">
+    <div id="noResults" class="hidden text-center py-14 text-[#6B7280] text-sm border border-[#E5E7EB] rounded">
       일치하는 도구를 찾지 못했습니다. 다른 검색어로 찾아보세요.
     </div>
+
     <!-- 데스크톱 네이티브 유틸리티 섹션 (Windows 64bit 무설치) -->
-    <section class="mt-12 pt-8 border-t border-slate-800/80">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-base sm:text-lg font-bold text-slate-100 flex items-center gap-2">
-          <span>💻</span> 데스크톱 네이티브 앱 <span class="text-xs font-normal text-slate-400">(Windows 64bit 무설치 포터블)</span>
+    <section class="mt-12 pt-8 border-t border-[#E5E7EB]">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-lg text-[#191F28]">
+          데스크톱 포터블 앱 <span class="text-xs text-[#6B7280]">(Windows 64bit 무설치)</span>
         </h2>
-        <span class="text-xs text-sky-400 font-semibold">초경량 · 100% 로컬 연산</span>
+        <span class="text-xs text-[#047857]">초경량 단독 실행 파일</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- 1. Notepad-- 카드 -->
-        <div class="p-4 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 hover:border-sky-500/50 transition-all flex flex-col justify-between shadow-sm">
+        <div class="hub-card">
           <div>
             <div class="flex items-center gap-1.5 mb-2.5">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/80">데스크톱 앱</span>
-              <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">Windows x64</span>
+              <span class="hub-badge">데스크톱 앱</span>
+              <span class="hub-badge hub-badge--neutral">Windows x64</span>
             </div>
-            <h3 class="text-sm font-bold text-slate-100">Notepad--</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              군더더기를 뺀 초경량 개발자 에디터. 눈이 편안한 딥 다크 모드, 마크다운 실시간 분할 뷰어, 고대비 코드 하이라이트 내장.
+            <h3 class="text-base text-[#191F28]">Notepad--</h3>
+            <p class="text-xs text-[#6B7280] mt-1.5 leading-relaxed">
+              군더더기를 뺀 초경량 문서·코드 에디터. 마크다운 실시간 분할 뷰어와 고대비 문법 하이라이트를 기본 내장했습니다.
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-            <span class="text-[11px] font-mono text-slate-500 truncate">v0.1.0 · 단독 실행 파일</span>
-            <a href="https://github.com/JayMoon000/toollab_org/releases/download/v0.1.0/notepad-nm.exe" 
-               class="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold text-white bg-sky-600 hover:bg-sky-500 rounded-lg transition-colors shadow-xs shrink-0" 
+          <div class="mt-4 pt-3 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono text-[#6B7280] truncate">v0.1.0 · 단독 실행 파일</span>
+            <a href="https://github.com/JayMoon000/toollab_org/releases/download/v0.1.0/notepad-nm.exe"
+               class="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-white bg-[#0E9F6E] hover:bg-[#047857] rounded transition-colors shrink-0"
                download>
               <span>다운로드 (.exe)</span>
               <span>↓</span>
@@ -239,21 +270,21 @@
         </div>
 
         <!-- 2. Micro Image Studio 카드 -->
-        <div class="p-4 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 hover:border-emerald-500/50 transition-all flex flex-col justify-between shadow-sm">
+        <div class="hub-card">
           <div>
             <div class="flex items-center gap-1.5 mb-2.5">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/80">데스크톱 앱</span>
-              <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">Windows x64</span>
+              <span class="hub-badge">데스크톱 앱</span>
+              <span class="hub-badge hub-badge--neutral">Windows x64</span>
             </div>
-            <h3 class="text-sm font-bold text-slate-100">Micro Image Studio</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              서버 전송 없는 100% 로컬 이미지 압축·WebP 일괄 변환·Exif 개인정보 제거기. 빠르고 안전한 무손실 배치 처리.
+            <h3 class="text-base text-[#191F28]">Micro Image Studio</h3>
+            <p class="text-xs text-[#6B7280] mt-1.5 leading-relaxed">
+              내 PC 안에서 안전하게 이미지 압축·WebP 일괄 변환·Exif 위치정보 제거를 한 번에 끝내는 초경량 도구입니다.
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-            <span class="text-[11px] font-mono text-slate-500 truncate">v0.1.0 · 단독 실행 파일</span>
-            <a href="https://github.com/JayMoon000/toollab_org/releases/download/v0.1.0/micro-image-studio.exe" 
-               class="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors shadow-xs shrink-0" 
+          <div class="mt-4 pt-3 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono text-[#6B7280] truncate">v0.1.0 · 단독 실행 파일</span>
+            <a href="https://github.com/JayMoon000/toollab_org/releases/download/v0.1.0/micro-image-studio.exe"
+               class="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-white bg-[#0E9F6E] hover:bg-[#047857] rounded transition-colors shrink-0"
                download>
               <span>다운로드 (.exe)</span>
               <span>↓</span>
@@ -262,21 +293,21 @@
         </div>
 
         <!-- 3. EasyFolder 카드 -->
-        <div class="p-4 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 hover:border-violet-500/50 transition-all flex flex-col justify-between shadow-sm">
+        <div class="hub-card hub-card--orange">
           <div>
             <div class="flex items-center gap-1.5 mb-2.5">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-violet-950 text-violet-300 border border-violet-800/80">데스크톱 앱</span>
-              <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">Windows x64</span>
+              <span class="hub-badge hub-badge--orange">데스크톱 앱</span>
+              <span class="hub-badge hub-badge--neutral">Windows x64</span>
             </div>
-            <h3 class="text-sm font-bold text-slate-100">EasyFolder</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              복잡한 설정 없이 폴더 선택부터 확장자·날짜별 자동 분류, 파일명 일괄 변경, 작업 되돌리기(Undo)까지 한 번에 처리하는 초보자용 정리 도구.
+            <h3 class="text-base text-[#191F28]">EasyFolder</h3>
+            <p class="text-xs text-[#6B7280] mt-1.5 leading-relaxed">
+              복잡한 설정 없이 폴더 선택부터 확장자·날짜별 자동 분류, 파일명 일괄 변경, 작업 되돌리기(Undo)까지 한 번에 처리합니다.
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-            <span class="text-[11px] font-mono text-slate-500 truncate">v1.0.0 · 단독 실행 파일</span>
-            <a href="https://github.com/JayMoon000/toollab_org/releases/download/v0.1.0/easy-folder-organizer.exe" 
-               class="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold text-white bg-violet-600 hover:bg-violet-500 rounded-lg transition-colors shadow-xs shrink-0" 
+          <div class="mt-4 pt-3 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono text-[#6B7280] truncate">v1.0.0 · 단독 실행 파일</span>
+            <a href="https://github.com/JayMoon000/toollab_org/releases/download/v0.1.0/easy-folder-organizer.exe"
+               class="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-white bg-[#F06418] hover:bg-[#C2410C] rounded transition-colors shrink-0"
                download>
               <span>다운로드 (.exe)</span>
               <span>↓</span>
@@ -285,67 +316,49 @@
         </div>
       </div>
     </section>
+
+    <!-- Collapsible Service Guide & FAQ (SEO preserved in DOM) -->
+    <section class="tl-guide-wrap" aria-label="ToolLab 이용 안내 및 자주 묻는 질문">
+      <details class="tl-guide-accordion">
+        <summary class="tl-guide-summary">
+          <span>ToolLab 이용 안내 및 자주 묻는 질문 (FAQ)</span>
+        </summary>
+        <div class="tl-guide-body">
+          <h2>설치·가입 없이 브라우저에서 바로 안전하게 이용하는 이유</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
+            <div class="p-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded space-y-1.5">
+              <h3>안심 프라이버시 보호</h3>
+              <p class="text-xs">입력한 금융 데이터, 민감한 텍스트, 개인 사진은 외부로 전송되지 않고 내 기기 브라우저 안에서만 안전하게 처리됩니다.</p>
+            </div>
+            <div class="p-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded space-y-1.5">
+              <h3>기다림 없는 즉시 실행</h3>
+              <p class="text-xs">파일 업로드나 대기 시간 없이 클릭과 동시에 바로 계산 결과를 확인할 수 있습니다.</p>
+            </div>
+            <div class="p-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded space-y-1.5">
+              <h3>무료 · 이용 제한 없음</h3>
+              <p class="text-xs">회원가입, 로그인, 일일 변환 한도 없이 누구나 언제든지 무료로 무제한 사용할 수 있습니다.</p>
+            </div>
+          </div>
+
+          <h2 class="mt-6">자주 묻는 질문 (FAQ)</h2>
+          <div class="space-y-3 mt-2">
+            <div class="p-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded">
+              <h3>Q. 입력한 데이터나 파일이 어딘가에 저장되나요?</h3>
+              <p class="text-xs mt-1">저장되지 않습니다. ToolLab은 입력하신 내용을 수집하거나 보관하지 않으며, 탭을 닫거나 새로고침하면 모든 내용이 즉시 사라집니다.</p>
+            </div>
+            <div class="p-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded">
+              <h3>Q. 인터넷이 느리거나 끊겨도 사용할 수 있나요?</h3>
+              <p class="text-xs mt-1">네. 한 번 페이지가 열리면 기본 계산 및 변환 기능은 별도 통신 없이 바로 작동합니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
   </main>
 
-  <!-- Architectural Authority & SEO Content Block -->
-  <article class="border-t border-slate-800 bg-slate-900/40 py-12">
-    <div class="max-w-5xl mx-auto px-4 space-y-8 text-xs md:text-sm text-slate-400 leading-relaxed">
-      <section>
-        <h2 class="text-lg font-extrabold text-slate-100 mb-4 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          ToolLab이 100% 클라이언트 브라우저 연산 구조를 고집하는 이유
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 bg-slate-950/60 border border-slate-800 rounded-xl space-y-1.5">
-            <h3 class="font-bold text-slate-200 text-sm">100% 프라이버시 보호</h3>
-            <p>입력한 금융 데이터, 민감한 텍스트, 개인 사진은 단 1바이트도 외부 서버로 전송되지 않습니다. 모든 연산은 오직 브라우저 내부 메모리 샌드박스에서만 처리됩니다.</p>
-          </div>
-          <div class="p-4 bg-slate-950/60 border border-slate-800 rounded-xl space-y-1.5">
-            <h3 class="font-bold text-slate-200 text-sm">네트워크 대기 시간 0초</h3>
-            <p>서버 업로드와 큐잉 대기 시간이 없어 클릭과 동시에 기기 하드웨어 성능으로 즉시 계산됩니다. 오프라인이나 느린 네트워크에서도 쾌적하게 작동합니다.</p>
-          </div>
-          <div class="p-4 bg-slate-950/60 border border-slate-800 rounded-xl space-y-1.5">
-            <h3 class="font-bold text-slate-200 text-sm">유료 결제 및 이용 제한 제로</h3>
-            <p>회원가입, 로그인, 일일 변환 한도가 없습니다. 모던 HTML5, Canvas, WebAssembly 표준을 활용해 누구나 무료로 무제한 사용할 수 있습니다.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="bg-slate-950/80 border border-slate-800 rounded-2xl p-6">
-        <h2 class="text-base font-extrabold text-slate-100 mb-4">자주 묻는 질문 (FAQ)</h2>
-        <div class="space-y-4">
-          <div>
-            <h3 class="font-bold text-slate-200 mb-1">Q. 입력한 데이터나 파일이 서버 데이터베이스에 저장되나요?</h3>
-            <p class="text-slate-400">전혀 저장되지 않습니다. ToolLab은 유저 데이터를 수집하는 백엔드 DB 자체를 운영하지 않으며, 탭을 닫거나 새로고침하면 모든 연산 데이터는 브라우저 메모리에서 안전하게 즉시 파기됩니다.</p>
-          </div>
-          <div class="border-t border-slate-800 pt-3">
-            <h3 class="font-bold text-slate-200 mb-1">Q. 인터넷이 끊겨도 사용할 수 있나요?</h3>
-            <p class="text-slate-400">네. 최초 1회 브라우저에 정적 파일이 캐시되고 나면, 외부 API를 호출하지 않는 순수 계산 및 변환 기능은 오프라인 상태에서도 온전히 작동합니다.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-  </article>
-
-  <!-- Global Footer (인페이지 탭 모달 연결) -->
-  <footer class="border-t border-slate-800 bg-slate-950 py-8 text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-      <div class="space-y-1">
-        <p class="font-bold text-slate-400">ToolLab.org · 초경량 마이크로 유틸리티 툴킷</p>
-        <p class="text-[11px]">Zero server latency · Client-side computational execution</p>
-      </div>
-	  
-      <nav class="flex flex-wrap items-center justify-center md:justify-end gap-3 font-medium text-slate-400" aria-label="서비스 안내 및 정책">
-        <a href="/ko/blog" class="hover:text-emerald-400 hover:underline transition-colors">블로그</a>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="footer-link-btn hover:text-emerald-400 hover:underline transition-colors cursor-pointer" data-policy-tab="about">서비스소개</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="footer-link-btn hover:text-emerald-400 hover:underline transition-colors cursor-pointer" data-policy-tab="contact">문의</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="footer-link-btn hover:text-emerald-400 hover:underline transition-colors cursor-pointer" data-policy-tab="privacy">개인정보처리방침</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" class="footer-link-btn hover:text-emerald-400 hover:underline transition-colors cursor-pointer" data-policy-tab="terms">이용약관</button>
-      </nav>
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
     </div>
   </footer>
 
@@ -372,7 +385,6 @@
           highlight: true,
           keywords: "모임 정산기 N빵 정산기 회비 정산 차등 정산 더치페이 선회비 공금 이월 1차 2차 정산 영수증 PDF"
         },
-      // 2. 한국 특화 대표 툴 ('좌판' 제거 완료)
       {
         id: "market-viewer",
         title: "전국 5일장 지도 & 오늘 열리는 장터 캘린더",
@@ -409,7 +421,6 @@
         desc: "애로우 아웃, 네모로직, 워터 소트, 블록 9×9, 개도쿠까지 5종 두뇌 퍼즐 컬렉션",
         category: "games",
         path: "/arcade",
-        icon: "🎮",
         badge: "GAME · 무설치",
         subBadge: "NEW",
         isArcade: true,
@@ -426,7 +437,7 @@
         path: "/calc-toolkit",
         badge: "금융 계산기",
         highlight: true,
-        keywords: "툴랩 금융계산기 연봉 실수령액 퇴직금 시급 주휴수당 예금 적금 이자 부동산 중개보수 복비 4대보험 최저시급 계산기 calc toolkit",
+        keywords: "툴랩 금융계산기 연봉 실수령액 퇴직금 시급 주휴수당 예금 적금 이자 부동산 중개보수 복비 4대보험 최저시급 계산기 calc toolkit"
       },
       {
         id: "percentage-calc",
@@ -452,7 +463,7 @@
         desc: "면적(평↔㎡), 길이, 무게, 부피, 온도를 미터법과 야드파운드법 간에 정밀 변환합니다.",
         category: "finance",
         path: "/ko/tools/unit-converter.html",
-        badge: "NIST 표준",
+        badge: "단위 변환",
         keywords: "단위 변환 평수 제곱미터 미터 인치 파운드 킬로그램 섭씨 화씨 unit"
       },
       {
@@ -543,10 +554,10 @@
       {
         id: "image-compressor",
         title: "이미지 무손실 압축기 (WebP 지원)",
-        desc: "서버 업로드 없이 브라우저 Canvas 연산으로 JPG, PNG, WebP 용량을 최대 80% 줄입니다.",
+        desc: "별도 업로드 없이 브라우저에서 바로 JPG, PNG, WebP 용량을 최대 80% 줄입니다.",
         category: "media",
         path: "/ko/tools/image-compressor.html",
-        badge: "Canvas 엔진",
+        badge: "이미지 최적화",
         keywords: "이미지 압축 용량 줄이기 사진 최적화 webp jpg png compress"
       },
       {
@@ -573,16 +584,16 @@
         desc: "웹사이트 로고 이미지 하나로 16x16, 32x32, 180x180 모바일 및 PWA용 파비콘 ZIP을 자동 생성합니다.",
         category: "media",
         path: "/ko/tools/favicon-generator.html",
-        badge: "PWA 지원",
+        badge: "아이콘 패키지",
         keywords: "파비콘 favicon 아이콘 webmanifest 애플터치아이콘 생성기"
       },
       {
         id: "background-remover",
         title: "AI 이미지 배경 제거기 (누끼 따기)",
-        desc: "WebAssembly 기반 온디바이스 인공지능이 서버 전송 없이 내 컴퓨터 안에서 배경을 투명하게 잘라냅니다.",
+        desc: "설치나 회원가입 없이 브라우저 안에서 바로 사진 배경을 투명하게 잘라냅니다.",
         category: "media",
         path: "/ko/tools/background-remover.html",
-        badge: "온디바이스 AI",
+        badge: "AI 누끼",
         keywords: "누끼 배경제거 투명배경 ai wasm background remover 사진 누끼"
       }
     ];
@@ -599,15 +610,15 @@
     function renderTools() {
       try {
         const filtered = TOOLS.filter(tool => {
-          const matchesCat = currentCat === "all" || 
+          const matchesCat = currentCat === "all" ||
             (currentCat === "featured" ? tool.highlight : tool.category === currentCat);
-          
+
           const q = searchQuery.toLowerCase().trim();
-          const matchesQuery = !q || 
-            tool.title.toLowerCase().includes(q) || 
-            tool.desc.toLowerCase().includes(q) || 
+          const matchesQuery = !q ||
+            tool.title.toLowerCase().includes(q) ||
+            tool.desc.toLowerCase().includes(q) ||
             tool.keywords.toLowerCase().includes(q);
-            
+
           return matchesCat && matchesQuery;
         });
 
@@ -622,45 +633,32 @@
         filtered.forEach(tool => {
           const card = document.createElement("a");
           card.href = tool.path;
-          
-          const cardTone = tool.isArcade
-            ? "border-amber-500/45 hover:border-amber-400 bg-gradient-to-b from-slate-900 to-amber-950/20 shadow-md shadow-amber-950/20 hover:shadow-amber-950/40"
-            : tool.highlight
-              ? "border-emerald-500/50 hover:border-emerald-400 bg-slate-900/95 shadow-md shadow-emerald-950/20 hover:shadow-emerald-950/30"
-              : "border-slate-800 hover:border-emerald-500/40 bg-slate-900/80 hover:shadow-emerald-950/30";
-          const badgeColor = tool.isArcade
-            ? "bg-amber-950/70 text-amber-300 border border-amber-700/80"
-            : tool.highlight
-              ? "bg-emerald-950 text-emerald-300 border border-emerald-800/80"
-              : "bg-slate-800 text-slate-400 group-hover:text-emerald-400";
-          const accentHoverText = tool.isArcade ? "group-hover:text-amber-300" : "group-hover:text-emerald-400";
-          const arrowColor = tool.isArcade ? "text-amber-400" : "text-emerald-400";
+
+          const isOrange = tool.isArcade || tool.category === "media" || tool.category === "games";
+          const badgeClass = isOrange ? "hub-badge hub-badge--orange" : "hub-badge";
+          const arrowColor = isOrange ? "text-[#C2410C]" : "text-[#047857]";
           const subBadgeHtml = tool.subBadge
-            ? `<span class="text-[10px] font-extrabold tracking-wider px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/80">${tool.subBadge}</span>`
+            ? `<span class="hub-badge hub-badge--orange">${tool.subBadge}</span>`
             : "";
 
-          card.className = `group p-5 hover:bg-slate-900 border rounded-2xl transition-all shadow-sm hover:shadow-lg flex flex-col justify-between ${cardTone}`;
+          card.className = `hub-card group ${isOrange ? "hub-card--orange" : ""}`;
           card.innerHTML = `
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider px-2 py-0.5 rounded transition-colors ${badgeColor}">
-                    ${tool.icon ? `<span aria-hidden="true">${tool.icon}</span>` : ""}<span>${tool.badge}</span>
-                  </span>
+                  <span class="${badgeClass}">${tool.badge}</span>
                   ${subBadgeHtml}
                 </div>
-                <svg class="w-4 h-4 text-slate-600 ${accentHoverText} transition-colors transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                </svg>
+                <span class="text-xs ${arrowColor}">&rarr;</span>
               </div>
-              <h3 class="text-base font-bold text-slate-100 ${accentHoverText} transition-colors">
+              <h3 class="text-base text-[#191F28] transition-colors">
                 ${tool.title}
               </h3>
-              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              <p class="text-xs text-[#6B7280] mt-1.5 leading-relaxed">
                 ${tool.desc}
               </p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between text-[11px] font-medium text-slate-500 group-hover:text-slate-300 transition-colors">
+            <div class="mt-4 pt-3 border-t border-[#E5E7EB] flex items-center justify-between text-xs text-[#6B7280]">
               <span>${tool.cta || "도구 바로 실행"}</span>
               <span class="${arrowColor}">&rarr;</span>
             </div>
@@ -691,10 +689,8 @@
 
     catButtons.forEach(btn => {
       btn.addEventListener("click", () => {
-        catButtons.forEach(b => {
-          b.className = "cat-filter px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-slate-200 transition-colors cursor-pointer";
-        });
-        btn.className = "cat-filter px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition-colors cursor-pointer";
+        catButtons.forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
         currentCat = btn.dataset.category;
         renderTools();
       });
@@ -702,7 +698,7 @@
 
     renderTools();
   </script>
-  <script src="/js/ko-policy-modal.js?v=2" data-service-id="ko" defer></script>
+  <script src="/js/ko-policy-modal.js?v=3" data-service-id="ko" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
 </body>
 </html>

@@ -75,34 +75,26 @@
     const filtered = TOOLS_KO.filter(t => !currentPath.includes(t.id));
     const selected = filtered.slice(0, 3);
 
-    const container = document.createElement('div');
-    container.className = 'w-full max-w-4xl mx-auto px-4 mt-12 mb-8 space-y-4';
+    const container = document.createElement('section');
+    container.className = 'tl-related-section';
 
     container.innerHTML = `
-      <div class="flex items-center justify-between">
-        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      <div class="tl-related-head">
+        <h3 class="tl-related-title">
+          <span class="tl-related-dot" aria-hidden="true"></span>
           <span>함께 쓰면 유용한 추천 도구</span>
         </h3>
-        <a href="/ko" class="text-xs text-slate-500 hover:text-emerald-400 font-medium transition">
-          전체 도구 보기 →
-        </a>
+        <a href="/ko" class="tl-related-all">전체 도구 보기 →</a>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="tl-related-grid">
         ${selected.map(tool => `
-          <a href="${tool.path}" class="group block p-4 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl transition space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold text-emerald-400 font-mono tracking-wider bg-emerald-950/40 border border-emerald-800/40 px-2 py-0.5 rounded-md">
-                ${tool.tag}
-              </span>
-              <span class="text-xs text-slate-600 group-hover:text-emerald-400 transition-transform group-hover:translate-x-0.5">→</span>
+          <a href="${tool.path}" class="tl-related-card">
+            <div class="tl-related-card-top">
+              <span class="tl-related-tag">${tool.tag}</span>
+              <span class="tl-related-arrow" aria-hidden="true">→</span>
             </div>
-            <h4 class="text-xs font-bold text-slate-200 group-hover:text-emerald-300 transition">
-              ${tool.title}
-            </h4>
-            <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
-              ${tool.desc}
-            </p>
+            <div class="tl-related-name">${tool.title}</div>
+            <p class="tl-related-desc">${tool.desc}</p>
           </a>
         `).join('')}
       </div>

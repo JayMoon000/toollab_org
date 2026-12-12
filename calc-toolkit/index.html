@@ -12,7 +12,7 @@
 
     gtag('config', 'G-YLJ01C9RJQ');
   </script>
-  <meta name="theme-color" content="#FCFCFA" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -43,11 +43,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/calc-toolkit.png" />
 
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
 
   <link rel="stylesheet" href="/calc-toolkit/assets/css/style.css?v=3" />
   <meta name="google-adsense-account" content="ca-pub-1512367949140208" />
@@ -73,7 +73,7 @@
         "name": "입력한 금융 정보나 개인 데이터가 서버에 저장되나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "아닙니다. 툴랩 금융계산기의 모든 도구는 100% 클라이언트 사이드(브라우저 내부)에서만 연산됩니다. 입력값은 외부 서버로 전송되지 않으며 페이지를 닫는 즉시 완전히 파기됩니다."
+          "text": "아닙니다. 툴랩 금융계산기의 모든 도구는 브라우저 안에서만 바로 계산됩니다. 입력값은 외부 서버로 전송되지 않으며 페이지를 닫는 즉시 완전히 파기됩니다."
         }
       },
       {
@@ -88,7 +88,7 @@
   }
   </script>
 </head>
-<body class="calc-light">
+<body class="calc-light" data-ci-theme="finance">
   <header class="site-header">
     <nav class="top-nav" aria-label="상단 탐색">
       <div class="top-nav-left">
@@ -99,7 +99,7 @@
         <a href="/calc-toolkit" class="nav-link">툴랩 금융계산기</a>
       </div>
       <div class="top-nav-right">
-        <span class="nav-tag">100% 브라우저 연산 · 서버 전송 없음</span>
+        <span class="nav-tag">설치·가입 없이 즉시 계산</span>
         <a href="/ko" class="home-hub-link">실용 툴 허브</a>
         <span data-pwa-install-slot></span>
       </div>
@@ -123,7 +123,7 @@
         <span class="badge badge--outline">2026년 최신 요율 반영</span>
       </div>
       <h1>툴랩 금융계산기</h1>
-      <p>2026년 최신 기준 반영, 브라우저에서 100% 안전하게 연산되는 무료 금융 계산기 툴킷입니다.</p>
+      <p>2026년 최신 기준 반영, 설치·가입 없이 즉시 계산할 수 있는 무료 금융 계산기 모음입니다.</p>
     </section>
 
     <!-- 세무 및 급여 -->
@@ -191,7 +191,7 @@
             </div>
             <div class="feature-card">
               <h3>철저한 개인정보 보호</h3>
-              <p>모든 금융 및 급여 계산은 사용자의 로컬 브라우저 메모리상에서만 연산되며 외부 서버로 절대 전송되지 않습니다.</p>
+              <p>모든 금융 및 급여 계산은 입력한 내용은 외부로 전송되지 않고 기기 내에서 바로 안전하게 계산됩니다.</p>
             </div>
             <div class="feature-card">
               <h3>크로스 플랫폼 최적화</h3>
@@ -231,18 +231,9 @@
 
   <script src="/js/tool-engagement-bar.js" data-tool-id="calc-toolkit" data-title="툴랩 금융계산기 | Toollab by RB" data-description="2026년 최신 요율 기준 연봉 실수령액, 퇴직금, 시급·주휴수당, 예·적금 이자, 부동산 중개보수를 브라우저에서 바로 계산하세요." data-url="https://toollab.org/calc-toolkit" data-lang="ko"></script>
 
-  <footer class="footer">
+    <footer class="site-footer" role="contentinfo">
     <div class="footer-inner">
-      <nav class="footer-links" aria-label="서비스 안내 및 정책">
-        <button type="button" class="footer-link-btn" data-policy-tab="about">서비스소개</button>
-        <span class="sep">|</span>
-        <button type="button" class="footer-link-btn" data-policy-tab="contact">문의</button>
-        <span class="sep">|</span>
-        <button type="button" class="footer-link-btn" data-policy-tab="privacy">개인정보처리방침</button>
-        <span class="sep">|</span>
-        <button type="button" class="footer-link-btn" data-policy-tab="terms">이용약관</button>
-      </nav>
-      <p>© 2026 Toollab by RB · ToolLab.org · 서버 전송 없는 100% 브라우저 연산 무료 금융계산기</p>
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
     </div>
   </footer>
   <script src="/js/ko-policy-modal.js?v=2" data-service-id="calc-toolkit" defer></script>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -70,6 +70,11 @@
   }
   </script>
   
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <!-- Tailwind CSS CDN -->
@@ -80,9 +85,9 @@
       theme: {
         extend: {
           colors: {
-            darkBg: '#0b1120',
-            darkCard: '#1e293b',
-            accent: '#38bdf8',
+            darkBg: '#FFFFFF',
+            darkCard: '#FFFFFF',
+            accent: '#0E9F6E',
             todayBadge: '#ef4444'
           }
         }
@@ -91,78 +96,35 @@
   </script>
 
   <style>
-    /* 지도 타일을 브라우저 CSS로 다크모드 반전 */
-    .dark-tiles .leaflet-tile {
-      filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7);
-    }
-    
-    /* 지도 팝업 다크모드 */
     .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background-color: #1e293b !important;
-      color: #f8fafc !important;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      background-color: #FFFFFF !important;
+      color: #191F28 !important;
+      border: 1px solid #E5E7EB;
+      border-radius: 4px;
     }
     .leaflet-container {
-      background: #0f172a;
+      background: #F9FAFB;
     }
-    
-    /* 활성화된 카드 스타일 및 아코디언 */
     .market-card.active {
-      border-color: #38bdf8 !important;
-      background-color: #1e293b !important;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+      border-color: var(--accent-green, #0E9F6E) !important;
+      background-color: var(--bg-subtle, #F9FAFB) !important;
     }
-    .market-card .card-expanded-content {
-      display: none;
-    }
-    .market-card.active .card-expanded-content {
-      display: block;
-    }
-    .market-card.active .expand-indicator {
-      transform: rotate(180deg);
-    }
-
-    /* 지도 영역 터치 제스처 완전 격리 */
-    #map {
-      touch-action: none !important;
-    }
-
-    /* 가로 스크롤바 숨김 유틸 */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* 스크롤바 미니멀 스타일 */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
-    }
+    .market-card .card-expanded-content { display: none; }
+    .market-card.active .card-expanded-content { display: block; }
+    .market-card.active .expand-indicator { transform: rotate(180deg); }
+    #map { touch-action: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
   <meta name="google-adsense-account" content="ca-pub-1512367949140208" />
   <!-- Google AdSense Official Loader -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
 </head>
-<body class="bg-darkBg text-slate-100 flex flex-col min-h-screen font-sans">
+<body data-ci-theme="utility" class="flex flex-col min-h-screen">
 
   <!-- 상단 고정 영역 -->
-  <div class="sticky top-0 z-30 bg-slate-900 shadow-lg">
+  <div class="sticky top-0 z-30 bg-slate-900 ">
     <!-- 헤더 -->
     <header class="border-b border-slate-800 px-4 py-3 flex flex-wrap justify-between items-center gap-2">
       <div class="flex items-center justify-between sm:justify-start gap-2.5 w-full sm:w-auto">
@@ -189,7 +151,7 @@
       <!-- 1행: 상태 필터 + 장터 카운트 -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
         <span class="text-slate-400 shrink-0 font-medium">필터:</span>
-        <button class="filter-btn active bg-sky-500 text-slate-950 font-bold px-3 py-1.5 rounded-full transition shrink-0 whitespace-nowrap cursor-pointer" data-filter="all">전체보기</button>
+        <button class="filter-btn active bg-[#0E9F6E] text-white font-bold px-3 py-1.5 rounded-full transition shrink-0 whitespace-nowrap cursor-pointer" data-filter="all">전체보기</button>
         <button class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-full border border-slate-700 transition shrink-0 whitespace-nowrap cursor-pointer" data-filter="today">🔥 오늘 열리는 장</button>
         <button class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-full border border-slate-700 transition shrink-0 whitespace-nowrap cursor-pointer" data-filter="tomorrow">내일 열리는 장</button>
         <span id="marketCount" class="ml-auto text-slate-400 shrink-0 whitespace-nowrap font-medium pl-2">0개 장터</span>
@@ -241,12 +203,17 @@
 
     <!-- 우측 지도 뷰 -->
     <div id="mapViewPanel" class="hidden md:block w-full md:flex-1 h-[65dvh] min-h-[420px] md:h-full relative z-0">
-      <div id="map" class="w-full h-full dark-tiles"></div>
+      <div id="map" class="w-full h-full"></div>
     </div>
   </section>
 
   <!-- [SEO 핵심 콘텐츠] 가이드 및 FAQ -->
-  <article class="max-w-5xl mx-auto w-full px-4 py-8 space-y-8 text-slate-300 leading-relaxed text-sm">
+  <section class="max-w-5xl mx-auto w-full px-4 py-6 tl-guide-wrap" aria-label="전국 5일장 이용 가이드">
+    <details class="tl-guide-accordion">
+      <summary class="tl-guide-summary">
+        <span>전국 5일장 장날 계산법 및 주기별 대표 장터 안내</span>
+      </summary>
+      <article class="tl-guide-body space-y-6">
     <section class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6">
       <h2 class="text-lg font-bold text-slate-100 mb-3 flex items-center gap-2">
         <span class="text-sky-400">💡</span> 전국 5일장 장날 계산법과 이용 팁
@@ -302,45 +269,15 @@
       </div>
     </section>
   </article>
+    </details>
+  </section>
 
   <script src="/js/tool-engagement-bar.js" data-tool-id="market" data-title="전국 5일장·전통시장 장날 검색기 | ToolLab" data-description="오늘 열리는 전국 5일장 일정, 내 주변 전통시장 위치와 길찾기를 바로 확인해 보세요." data-url="https://toollab.org/market" data-lang="ko"></script>
 
   <!-- 푸터 -->
-  <footer class="no-print border-t border-slate-800 bg-slate-950/70 py-8 mt-12 text-center text-xs text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 space-y-3">
-      <!-- 정책 링크 4종 -->
-      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300">
-        <button type="button" onclick="openLegalModal('about')" class="hover:text-sky-400 hover:underline transition-colors cursor-pointer">
-          서비스소개
-        </button>
-        <span class="text-slate-700">|</span>
-        <button type="button" onclick="openLegalModal('contact')" class="hover:text-sky-400 hover:underline transition-colors cursor-pointer">
-          문의
-        </button>
-        <span class="text-slate-700">|</span>
-        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-sky-400 hover:underline transition-colors cursor-pointer">
-          개인정보처리방침
-        </button>
-        <span class="text-slate-700">|</span>
-        <button type="button" onclick="openLegalModal('terms')" class="hover:text-sky-400 hover:underline transition-colors cursor-pointer">
-          이용약관
-        </button>
-      </div>
-
-      <!-- 서비스 설명 및 면책 조항 -->
-      <div class="space-y-1">
-        <p class="font-medium text-slate-200">
-          ToolLab 전국 5일장 검색기 · 공공데이터 기반 무설치 마이크로 유틸리티
-        </p>
-        <p class="text-[11px] text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          본 서비스는 전국 전통 5일장 일정 및 편의시설 정보를 제공하는 참고용 툴킷입니다. 
-          기상 악화, 지자체 축제 및 명절 연휴 등에 따라 실제 개장 여부가 변동될 수 있으므로 방문 전 지자체 확인을 권장합니다.
-        </p>
-      </div>
-
-      <p class="text-[11px] text-slate-500 pt-2 border-t border-slate-800/80">
-        © 2026 ToolLab.org. All rights reserved.
-      </p>
+    <footer class="site-footer no-print" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
     </div>
   </footer>
 
@@ -456,7 +393,7 @@
       const size = isToday ? 14 : 10;
       return L.divIcon({
         className: 'custom-pin',
-        html: `<div style="background-color: ${color}; width: ${size}px; height: ${size}px; border-radius: 50%; border: 2px solid #ffffff; box-shadow: 0 0 8px ${color};"></div>`,
+        html: `<div style="background-color: ${color}; width: ${size}px; height: ${size}px; border-radius: 50%; border: 2px solid #ffffff;"></div>`,
         iconSize: [size, size],
         iconAnchor: [size / 2, size / 2],
         popupAnchor: [0, -size]

@@ -20,25 +20,25 @@
     ko: {
       about: `
         <h4>ToolLab 한국어 웹 유틸리티 허브 &amp; 블로그 아카이브 소개</h4>
-        <p><strong>Toollab by RB (ToolLab.org)</strong>는 회원가입이나 서버 전송 없이 브라우저에서 즉시 동작하는 <strong>서버비 $0 기반의 초경량 웹 유틸리티 툴킷</strong>이자, 거시경제·ETF 장기투자 원리와 1인 개발 생존 노트를 기록하는 <strong>Toollab by RB 아카이브(블로그)</strong>를 함께 운영합니다.</p>
+        <p><strong>Toollab by RB (ToolLab.org)</strong>는 설치나 회원가입 없이 브라우저에서 즉시 이용할 수 있는 <strong>무료 실용 웹 유틸리티 툴킷</strong>이자, 거시경제·ETF 장기투자 원리와 1인 개발 생존 노트를 기록하는 <strong>Toollab by RB 아카이브(블로그)</strong>를 함께 운영합니다.</p>
         <p>미국 배당 ETF 계산기, 전국 5일장 지도, 고속도로 휴게소 뷰어, 모임/회비 정산기, 층간소음 측정기 등 실생활·재테크 도구와 깊이 있는 에버그린 칼럼을 설치 없이 한곳에서 이용하실 수 있습니다.</p>
         <div class="tlkm-box">
-          <strong>핵심 개발 원칙</strong>
+          <strong>핵심 이용 원칙</strong>
           <ul>
-            <li><strong>Zero-Server-Cost:</strong> 일체의 서버 데이터베이스 없이 사용자 브라우저 상에서만 100% 독립 연산</li>
-            <li><strong>Zero-Barrier UX:</strong> 회원가입, 로그인, 개인정보 수집 없이 누구나 접속 즉시 무제한 사용</li>
-            <li><strong>Client-Side Privacy:</strong> 입력한 금융 수치, 텍스트, 이미지 데이터를 외부 서버로 전송하지 않는 안전한 구조</li>
+            <li><strong>설치·가입 없이 즉시 계산:</strong> 번거로운 로그인이나 프로그램 설치 없이 웹에서 바로 실행</li>
+            <li><strong>누구나 무료로 무제한 이용:</strong> 개인정보 입력이나 유료 결제 없이 언제든 편리하게 사용</li>
+            <li><strong>안심 프라이버시 보호:</strong> 입력한 금융 수치, 텍스트, 이미지 데이터는 외부로 전송되지 않습니다</li>
           </ul>
         </div>
       `,
       privacy: `
-        <h4>개인정보처리방침 (Zero Data Storage 정책)</h4>
-        <p><strong>ToolLab.org</strong>는 이용자의 개인정보 보호를 최우선으로 하며, 별도의 회원가입 절차나 백엔드 데이터베이스를 운영하지 않습니다.</p>
+        <h4>개인정보처리방침</h4>
+        <p><strong>ToolLab.org</strong>는 이용자의 개인정보 보호를 최우선으로 하며, 별도의 회원가입이나 입력 정보 저장을 하지 않습니다.</p>
         <div class="tlkm-box">
-          <strong>1. 개인정보 수집 및 서버 전송 없음</strong>
+          <strong>1. 개인정보 수집 및 외부 전송 없음</strong>
           <ul>
-            <li>사용자가 입력하는 텍스트, 금융 계산 수치, 위치정보(GPS), 이미지 및 오디오 파일 등 모든 데이터는 <strong>오직 사용자의 웹 브라우저 메모리 내부(Client-Side)에서만</strong> 일시적으로 연산됩니다.</li>
-            <li>입력된 데이터는 외부 서버로 전송되거나 저장되지 않으며, 브라우저 탭을 닫거나 새로고침하면 메모리에서 즉시 소멸됩니다.</li>
+            <li>사용자가 입력하는 텍스트, 금융 계산 수치, 위치정보(GPS), 이미지 및 오디오 파일 등 모든 데이터는 <strong>오직 사용자의 브라우저 안에서만</strong> 일시적으로 계산됩니다.</li>
+            <li>입력된 데이터는 외부 서버로 전송되거나 저장되지 않으며, 브라우저 탭을 닫거나 새로고침하면 즉시 삭제됩니다.</li>
           </ul>
         </div>
         <div class="tlkm-box">
@@ -75,9 +75,9 @@
         <div class="tlkm-box">
           <strong>서비스 핵심 원칙</strong>
           <ul>
-            <li><strong>Zero-Server-Cost:</strong> 별도 서버 DB나 추적 없이 브라우저 메모리(Client-Side)에서 100% 독립 연산</li>
-            <li><strong>Zero-Barrier UX:</strong> 로그인이나 앱 설치 없이 주행 중·출발 전 3초 안에 노선·방향별 휴게소 조회</li>
-            <li><strong>Verified Highway Data:</strong> 한국도로공사 표준데이터 기반 이정표(kmPost) 및 양방향 공용 거점 휴게소 반영</li>
+            <li><strong>즉시 조회·개인정보 보호:</strong> 별도 기록이나 추적 없이 브라우저에서 바로 안전하게 계산</li>
+            <li><strong>설치·가입 없이 즉시 이용:</strong> 로그인이나 앱 설치 없이 주행 중·출발 전 3초 안에 노선·방향별 휴게소 조회</li>
+            <li><strong>공공데이터 기반 정보:</strong> 한국도로공사 표준데이터 기반 이정표(kmPost) 및 양방향 공용 거점 휴게소 반영</li>
           </ul>
         </div>
       `,
@@ -122,9 +122,9 @@
         <div class="tlkm-box">
           <strong>서비스 핵심 원칙</strong>
           <ul>
-            <li><strong>Zero-Server-Cost:</strong> 일체의 사용자 추적 DB 없이 순수 브라우저(Client-Side) 100% 필터링 연산</li>
-            <li><strong>Zero-Barrier UX:</strong> 앱 설치나 권한 요구 없이 즉시 날짜별·지역별 장터 확인</li>
-            <li><strong>Verified Local Data:</strong> 공공데이터포털 검증 좌표와 정제된 로컬 인프라 정보 매핑</li>
+            <li><strong>즉시 필터링·안심 이용:</strong> 별도 기록이나 추적 없이 브라우저에서 바로 장터 정보를 검색</li>
+            <li><strong>설치·가입 없이 즉시 이용:</strong> 앱 설치나 회원가입 없이 날짜별·지역별 장터 확인</li>
+            <li><strong>검증된 공공데이터:</strong> 공공데이터포털 좌표와 정제된 전통시장 편의시설 정보 제공</li>
           </ul>
         </div>
       `,
@@ -164,25 +164,25 @@
     party: {
       about: `
         <h4>Toollab by RB 모임·회비 N빵 정산기 소개</h4>
-        <p><strong>Toollab by RB (ToolLab.org)</strong>는 회원가입이나 서버 전송 대기시간 없이 브라우저에서 즉시 동작하는 <strong>서버비 $0 기반의 초경량 웹 유틸리티 툴킷</strong>입니다.</p>
+        <p><strong>Toollab by RB (ToolLab.org)</strong>는 회원가입이나 설치 없이 브라우저에서 즉시 이용할 수 있는 <strong>초경량 무료 웹 유틸리티 툴킷</strong>입니다.</p>
         <p>모임·회비 N빵 정산기는 동창회, 동호회, 부서 회식에서 자주 발생하는 1·2·3차 인원 변동 차등 정산과 선회비 예치 후 환급·공금 이월 결산을 엑셀 없이 10초 만에 처리하고, 단톡방 공지문과 A4 영수증 인쇄·PDF·PNG 리포트를 즉시 생성할 수 있도록 설계되었습니다.</p>
         <div class="tlkm-box">
-          <strong>핵심 개발 원칙</strong>
+          <strong>핵심 이용 원칙</strong>
           <ul>
-            <li><strong>Zero-Server-Cost:</strong> 일체의 서버 데이터베이스 없이 사용자 브라우저 상에서만 100% 독립 연산</li>
-            <li><strong>Zero-Barrier UX:</strong> 회원가입, 로그인, 개인정보 수집 없이 누구나 접속 즉시 무제한 사용</li>
-            <li><strong>Transparent Accounting:</strong> 차수별 1/N 누적 후 최종 1회 절사·반올림으로 회계 오차 최소화</li>
+            <li><strong>설치·가입 없이 즉시 계산:</strong> 입력한 정산 내역은 외부로 전송되지 않고 내 기기 안에서만 처리</li>
+            <li><strong>누구나 무료로 무제한 이용:</strong> 회원가입, 로그인, 개인정보 수집 없이 접속 즉시 사용</li>
+            <li><strong>투명한 회계 정산:</strong> 차수별 1/N 누적 후 최종 1회 절사·반올림으로 회계 오차 최소화</li>
           </ul>
         </div>
       `,
       privacy: `
-        <h4>개인정보처리방침 (Zero Server Storage 정책)</h4>
-        <p><strong>Toollab by RB (ToolLab.org)</strong>는 이용자의 개인정보 보호를 최우선으로 하며, 별도의 회원가입 절차나 백엔드 데이터베이스를 운영하지 않습니다.</p>
+        <h4>개인정보처리방침</h4>
+        <p><strong>Toollab by RB (ToolLab.org)</strong>는 이용자의 개인정보 보호를 최우선으로 하며, 별도의 회원가입이나 입력 정보 저장을 하지 않습니다.</p>
         <div class="tlkm-box">
-          <strong>1. 개인정보 수집 및 서버 전송 없음</strong>
+          <strong>1. 개인정보 수집 및 외부 전송 없음</strong>
           <ul>
-            <li>사용자가 입력하는 참석자 이름, 카드 승인 문자 내역, 결제 금액, 계좌번호 등 모든 데이터는 <strong>오직 사용자의 웹 브라우저 내부(Client-Side)에서만</strong> 연산됩니다.</li>
-            <li>새로고침 시 입력 유실 방지를 위한 자동 저장 기능도 사용자 기기의 브라우저 <code>localStorage</code>에만 보관되며 외부 서버로 전송되지 않습니다. 상단 [초기화] 버튼으로 언제든 즉시 삭제할 수 있습니다.</li>
+            <li>사용자가 입력하는 참석자 이름, 카드 승인 문자 내역, 결제 금액, 계좌번호 등 모든 데이터는 <strong>오직 사용자의 브라우저 내부에서만</strong> 계산됩니다.</li>
+            <li>새로고침 시 입력 유실 방지를 위한 자동 저장 기능도 사용자 기기의 브라우저 저장소에만 보관되며 외부로 전송되지 않습니다. 상단 [초기화] 버튼으로 언제든 즉시 삭제할 수 있습니다.</li>
           </ul>
         </div>
         <div class="tlkm-box">
@@ -226,9 +226,9 @@
           </ul>
         </div>
         <div class="tlkm-box">
-          <strong>2. 100% 브라우저 로컬 메모리 처리 및 마이크 권한 해제</strong>
+          <strong>2. 브라우저 내부 즉시 처리 및 마이크 권한 해제</strong>
           <ul>
-            <li>모든 음성 분석과 PDF 렌더링 연산은 사용자 기기의 웹 브라우저 내부 메모리(Client-Side)에서만 일시적으로 수행되며, 브라우저 탭을 닫거나 새로고침하는 즉시 모든 데이터는 영구 삭제됩니다.</li>
+            <li>모든 음성 분석과 PDF 리포트 생성은 사용자 기기의 브라우저 안에서만 일시적으로 수행되며, 브라우저 탭을 닫거나 새로고침하는 즉시 모든 데이터는 삭제됩니다.</li>
             <li>마이크 접근 권한은 오직 사용자가 측정 시작 버튼을 눌렀을 때만 활성화되며, 측정 종료 즉시 기기 연결이 해제되고 기본 통화 설정으로 원상복구됩니다.</li>
           </ul>
         </div>
@@ -268,7 +268,7 @@
         <div class="tlkm-box">
           <strong>1. 키워드 조회 프록시 및 브라우저 단독 저장</strong>
           <ul>
-            <li>씨드 키워드 조회는 네이버 공식 검색광고/블로그 검색 API 연동용 프록시를 경유할 뿐, 조회 내역이나 사용자 식별 정보를 서버 DB에 기록하지 않습니다.</li>
+            <li>씨드 키워드 조회는 네이버 공식 검색광고/블로그 검색 API 연동용 프록시를 경유할 뿐, 조회 내역이나 사용자 식별 정보를 저장하지 않습니다.</li>
             <li>제외어 블랙리스트와 선택 입력하는 본인 Gemini API 키는 오직 사용자 브라우저 내부(<code>localStorage</code>)에만 저장되며 ToolLab 서버로 전송되지 않습니다.</li>
           </ul>
         </div>
@@ -293,14 +293,14 @@
     etf: {
       about: `
         <h4>ToolLab ETF 실전 배당·절세 시뮬레이터 소개</h4>
-        <p>ToolLab은 복잡한 금융 수식과 무분별한 테마성 정보에 지친 투자자들을 위해 설계된 <strong>서버비 $0 기반의 초경량 브라우저 유틸리티 툴킷</strong>입니다.</p>
+        <p>ToolLab은 복잡한 금융 수식과 무분별한 테마성 정보에 지친 투자자들을 위해 설계된 <strong>설치·가입 없이 즉시 계산하는 무료 금융 유틸리티</strong>입니다.</p>
         <p>검증된 대표 ETF 바구니 종목을 기준으로 숨겨진 실부담비용(TER + 매매중개수수료)과 4대 절세 계좌(해외직투, 일반계좌, ISA, 연금저축/IRP)의 세후 실수령액 및 원금 회수(Payback) 골든크로스를 투명하고 직관적으로 시뮬레이션합니다.</p>
         <div class="tlkm-box">
-          <strong>핵심 개발 원칙</strong>
+          <strong>핵심 이용 원칙</strong>
           <ul>
-            <li><strong>Zero-Server-Cost:</strong> 일체의 서버 데이터베이스 없이 사용자 브라우저 메모리상에서 100% 독립 연산</li>
-            <li><strong>Zero-Barrier UX:</strong> 회원가입, 로그인, 개인정보 요구 없이 누구나 3초 안에 즉시 계산</li>
-            <li><strong>Transparent Tax Logic:</strong> 최신 세법 기준(22% 양도세, ISA 비과세/분리과세, 연금소득세) 반영</li>
+            <li><strong>브라우저 즉시 계산:</strong> 입력한 투자 금액과 시뮬레이션 정보는 외부로 전송되지 않고 기기 내에서 바로 계산</li>
+            <li><strong>설치·가입 없이 이용:</strong> 회원가입, 로그인, 개인정보 요구 없이 누구나 3초 안에 즉시 계산</li>
+            <li><strong>투명한 세제 로직:</strong> 최신 세법 기준(22% 양도세, ISA 비과세/분리과세, 연금소득세) 반영</li>
           </ul>
         </div>
       `,
@@ -310,7 +310,7 @@
         <div class="tlkm-box">
           <strong>1. 금융 데이터 및 개인정보 미수집 원칙</strong>
           <ul>
-            <li>본 서비스는 사용자가 시뮬레이터에 입력한 투자 금액, 적립 기간, 포트폴리오 선택 종목 등 일체의 시뮬레이션 데이터를 서버로 전송하거나 데이터베이스에 저장하지 않습니다. 모든 계산은 사용자의 로컬 브라우저(Client-Side) 메모리에서만 처리되며 창을 닫으면 즉시 파기됩니다.</li>
+            <li>본 서비스는 사용자가 시뮬레이터에 입력한 투자 금액, 적립 기간, 포트폴리오 선택 종목 등 일체의 시뮬레이션 데이터를 외부 서버로 전송하거나 저장하지 않습니다. 모든 계산은 사용자의 브라우저 안에서만 처리되며 창을 닫으면 즉시 삭제됩니다.</li>
           </ul>
         </div>
         <div class="tlkm-box">
@@ -356,7 +356,7 @@
         <div class="tlkm-box">
           <strong>1. 금융 입력 데이터 미수집 원칙</strong>
           <ul>
-            <li>사용자가 입력하는 급여, 재직 기간, 예·적금 원금, 부동산 거래 금액 등 모든 수치는 <strong>오직 사용자의 웹 브라우저 내부(Client-Side)</strong>에서만 계산되며 외부 서버로 전송·저장되지 않습니다.</li>
+            <li>사용자가 입력하는 급여, 재직 기간, 예·적금 원금, 부동산 거래 금액 등 모든 수치는 <strong>오직 사용자의 브라우저 안에서만</strong> 계산되며 외부 서버로 전송·저장되지 않습니다.</li>
           </ul>
         </div>
         <div class="tlkm-box">
@@ -386,14 +386,14 @@
     blog: {
       about: `
         <h4>Toollab by RB (ToolLab.org) 블로그 &amp; 웹 툴킷 소개</h4>
-        <p><strong>Toollab by RB (ToolLab.org)</strong>는 <strong>거시경제·ETF 장기투자 원리</strong>와 <strong>서버비 $0 1인 개발 현실 생존 노트</strong>를 기록하는 에버그린 아카이브이자, 회원가입 없이 브라우저에서 즉시 실행되는 무료 실용 웹 유틸리티 허브입니다.</p>
+        <p><strong>Toollab by RB (ToolLab.org)</strong>는 <strong>거시경제·ETF 장기투자 원리</strong>와 <strong>1인 개발 현실 생존 노트</strong>를 기록하는 에버그린 아카이브이자, 회원가입 없이 브라우저에서 즉시 실행되는 무료 실용 웹 유틸리티 허브입니다.</p>
         <p>블로그 칼럼에서 다룬 복리·절세·유동성 개념과 1인 개발 설계 원칙을 미국 배당 ETF 계산기, 툴랩 금융계산기, 전국 5일장 지도, 모임/회비 정산기 등 실제 도구와 연결해 바로 검증하고 활용할 수 있도록 구성되어 있습니다.</p>
         <div class="tlkm-box">
           <strong>핵심 운영 원칙</strong>
           <ul>
             <li><strong>에버그린 아카이브:</strong> 일시적 유행보다 오래 남는 경제 원리와 실전 1인 개발 아키텍처 기록</li>
             <li><strong>툴과 콘텐츠의 결합:</strong> 칼럼 속 수치를 브라우저 단독 연산 계산기·시뮬레이터로 즉시 확인</li>
-            <li><strong>Zero-Server-Cost &amp; Privacy:</strong> 회원 가입·로그인 없이 누구나 자유롭게 열람 및 도구 이용</li>
+            <li><strong>설치·가입 없이 즉시 이용:</strong> 회원 가입·로그인 없이 누구나 자유롭게 열람 및 도구 이용</li>
           </ul>
         </div>
       `,
@@ -403,7 +403,7 @@
         <div class="tlkm-box">
           <strong>1. 개인정보 수집 및 서버 저장 없음</strong>
           <ul>
-            <li>블로그 콘텐츠 열람과 연결된 웹 도구에서 입력하는 계산·시뮬레이션 데이터는 <strong>오직 사용자의 웹 브라우저 내부(Client-Side)</strong>에서만 처리되며 외부 서버로 전송·저장되지 않습니다.</li>
+            <li>블로그 콘텐츠 열람과 연결된 웹 도구에서 입력하는 계산·시뮬레이션 데이터는 <strong>오직 사용자의 브라우저 내부에서만</strong> 처리되며 외부 서버로 전송·저장되지 않습니다.</li>
           </ul>
         </div>
         <div class="tlkm-box">
@@ -495,10 +495,8 @@
         align-items: center;
         justify-content: center;
         padding: 16px;
-        background: rgba(2, 6, 23, 0.8);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        font-family: -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+        background: rgba(25, 31, 40, 0.45);
+        font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif);
         text-align: left;
       }
       .tlkm-backdrop.tlkm-hidden {
@@ -508,21 +506,21 @@
         width: 100%;
         max-width: 672px;
         max-height: 86vh;
-        background: #0f172a;
-        border: 1px solid rgba(51, 65, 85, 0.9);
-        border-radius: 16px;
+        background: var(--bg-base, #FFFFFF);
+        border: 1px solid var(--border-hairline, #E5E7EB);
+        border-radius: var(--radius-md, 4px);
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
-        color: #cbd5e1;
+        color: var(--text-primary, #191F28);
       }
       .tlkm-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 16px 20px;
-        border-bottom: 1px solid #1e293b;
+        border-bottom: 1px solid var(--border-hairline, #E5E7EB);
+        background: var(--bg-base, #FFFFFF);
       }
       .tlkm-title-row {
         display: flex;
@@ -531,33 +529,35 @@
       }
       .tlkm-title {
         margin: 0;
+        font-family: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', sans-serif);
         font-size: 17px;
-        font-weight: 800;
-        color: #f1f5f9;
+        font-weight: 400;
+        letter-spacing: 0em;
+        color: var(--text-primary, #191F28);
         line-height: 1.3;
       }
       .tlkm-close {
         appearance: none;
         background: transparent;
-        border: none;
-        color: #94a3b8;
-        font-size: 16px;
+        border: 1px solid var(--border-hairline, #E5E7EB);
+        color: var(--text-secondary, #6B7280);
+        font-size: 15px;
         line-height: 1;
         padding: 6px 8px;
-        border-radius: 8px;
+        border-radius: var(--radius-sm, 2px);
         cursor: pointer;
         transition: background-color 0.15s, color 0.15s;
       }
       .tlkm-close:hover {
-        color: #ffffff;
-        background: #1e293b;
+        color: var(--text-primary, #191F28);
+        background: var(--bg-subtle, #F9FAFB);
       }
       .tlkm-tabs {
         display: flex;
         gap: 4px;
         padding: 0 20px;
-        border-bottom: 1px solid #1e293b;
-        background: rgba(2, 6, 23, 0.5);
+        border-bottom: 1px solid var(--border-hairline, #E5E7EB);
+        background: var(--bg-subtle, #F9FAFB);
         overflow-x: auto;
       }
       .tlkm-tab {
@@ -566,27 +566,28 @@
         border: none;
         border-bottom: 2px solid transparent;
         padding: 12px 14px;
-        font-family: inherit;
+        font-family: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', sans-serif);
         font-size: 13px;
-        font-weight: 600;
-        color: #94a3b8;
+        font-weight: 400;
+        letter-spacing: 0em;
+        color: var(--text-secondary, #6B7280);
         white-space: nowrap;
         cursor: pointer;
         transition: color 0.15s, border-color 0.15s;
       }
       .tlkm-tab:hover {
-        color: #e2e8f0;
+        color: var(--text-primary, #191F28);
       }
       .tlkm-tab.is-active {
-        color: #38bdf8;
-        border-bottom-color: #38bdf8;
+        color: var(--ci-accent-text, #047857);
+        border-bottom-color: var(--ci-accent, #0E9F6E);
       }
       .tlkm-body {
         padding: 20px;
         overflow-y: auto;
         font-size: 13.5px;
         line-height: 1.65;
-        color: #cbd5e1;
+        color: var(--text-primary, #191F28);
       }
       .tlkm-panel {
         display: none;
@@ -596,31 +597,34 @@
       }
       .tlkm-panel h4 {
         margin: 0 0 10px;
+        font-family: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', sans-serif);
         font-size: 16px;
-        font-weight: 700;
-        color: #f1f5f9;
+        font-weight: 400;
+        letter-spacing: 0em;
+        color: var(--text-primary, #191F28);
       }
       .tlkm-panel p {
         margin: 0 0 12px;
+        color: var(--text-secondary, #6B7280);
       }
       .tlkm-panel p:last-child {
         margin-bottom: 0;
       }
       .tlkm-panel strong {
-        color: #f1f5f9;
+        color: var(--text-primary, #191F28);
       }
       .tlkm-box {
-        background: #020617;
-        border: 1px solid #1e293b;
-        border-radius: 12px;
+        background: var(--bg-subtle, #F9FAFB);
+        border: 1px solid var(--border-hairline, #E5E7EB);
+        border-radius: var(--radius-md, 4px);
         padding: 14px 16px;
         margin: 12px 0;
       }
       .tlkm-box > strong {
         display: block;
-        font-size: 12px;
-        font-weight: 700;
-        color: #38bdf8;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ci-accent-text, #047857);
         margin-bottom: 6px;
       }
       .tlkm-box ul {
@@ -628,7 +632,7 @@
         padding-left: 18px;
         list-style: disc;
         font-size: 12.5px;
-        color: #94a3b8;
+        color: var(--text-secondary, #6B7280);
       }
       .tlkm-box li {
         margin-bottom: 5px;
@@ -637,42 +641,43 @@
         margin-bottom: 0;
       }
       .tlkm-box li strong {
-        color: #e2e8f0;
+        color: var(--text-primary, #191F28);
       }
       .tlkm-box a {
-        color: #38bdf8;
+        color: var(--ci-accent-text, #047857);
         text-decoration: underline;
-        font-weight: 600;
+        font-weight: 500;
       }
       .tlkm-box a:hover {
-        color: #7dd3fc;
+        color: var(--text-primary, #191F28);
       }
       .tlkm-note {
         font-size: 12px;
-        color: #94a3b8;
+        color: var(--text-secondary, #6B7280);
       }
       .tlkm-footer {
         padding: 14px 20px;
-        border-top: 1px solid #1e293b;
-        background: rgba(2, 6, 23, 0.4);
+        border-top: 1px solid var(--border-hairline, #E5E7EB);
+        background: var(--bg-subtle, #F9FAFB);
         display: flex;
         justify-content: flex-end;
       }
       .tlkm-confirm-btn {
         appearance: none;
-        border: none;
+        border: 1px solid var(--ci-accent, #0E9F6E);
         padding: 8px 16px;
-        border-radius: 8px;
-        background: #38bdf8;
-        color: #020617;
-        font-family: inherit;
+        border-radius: var(--radius-md, 4px);
+        background: var(--ci-accent, #0E9F6E);
+        color: #FFFFFF;
+        font-family: var(--font-heading, 'Wanted Sans Variable', 'Wanted Sans', sans-serif);
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 400;
+        letter-spacing: 0em;
         cursor: pointer;
-        transition: background-color 0.15s;
+        transition: opacity 0.15s;
       }
       .tlkm-confirm-btn:hover {
-        background: #0ea5e9;
+        opacity: 0.9;
       }
       @media print {
         .tlkm-backdrop {

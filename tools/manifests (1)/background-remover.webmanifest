@@ -1,0 +1,48 @@
+{
+  "id": "/tools/background-remover",
+  "name": "AI Background Remover | ToolLab",
+  "short_name": "BG Remover",
+  "description": "Remove image backgrounds locally in your browser with on-device WebAssembly AI and zero server uploads.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/tools/background-remover",
+  "scope": "/tools/background-remover",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "graphics",
+    "photo",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/background-remover/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/background-remover/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/background-remover/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/background-remover/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

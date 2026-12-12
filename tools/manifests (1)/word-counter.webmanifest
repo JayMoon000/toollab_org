@@ -1,0 +1,47 @@
+{
+  "id": "/tools/word-counter",
+  "name": "Word & Character Counter | ToolLab",
+  "short_name": "Word Counter",
+  "description": "Count words, characters with or without spaces, UTF-8 bytes, and reading time in real time.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/tools/word-counter",
+  "scope": "/tools/word-counter",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/word-counter/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/word-counter/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/word-counter/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/word-counter/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -25,6 +25,11 @@
   <meta name="keywords" content="unit converter, metric to imperial converter, precision unit converter, converter units of measure, imperial system calculator, convert to imperial units, imperial converter, sqft to sqm, lbs to kg, feet to meters, fahrenheit to celsius, ToolLab" />
   
   <!-- Tailwind CDN & Config -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -104,11 +109,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
 </head>
-<body class="bg-slate-950 text-slate-200 min-h-screen py-6 px-4 font-sans antialiased">
+<body class="bg-slate-950 text-slate-200 min-h-screen py-6 px-4 font-sans antialiased" data-ci-theme="utility">
   <div class="max-w-2xl mx-auto">
     
     <!-- Main Converter Card -->
-    <div class="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 p-5 md:p-7">
+    <div class="bg-slate-900 rounded-2xl  border border-slate-800 p-5 md:p-7">
       
       <!-- Header Navigation -->
       <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-800">
@@ -153,7 +158,7 @@
 
         <!-- Swap Button -->
         <div class="flex justify-center -my-2 relative z-10">
-          <button id="swapBtn" class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 shadow-md hover:border-blue-500 hover:text-blue-400 flex items-center justify-center text-slate-300 transition-all active:scale-95" title="Swap Units">
+          <button id="swapBtn" class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700  hover:border-blue-500 hover:text-blue-400 flex items-center justify-center text-slate-300 transition-all active:scale-95" title="Swap Units">
             ⇅
           </button>
         </div>
@@ -177,10 +182,13 @@
     </div>
 
     <!-- SEO / Reference Article Section -->
-    <article class="mt-8 space-y-6 text-xs md:text-sm text-slate-400 leading-relaxed">
+    <section class="tl-guide-wrap">
+      <details class="tl-guide-accordion">
+        <summary class="tl-guide-summary"><span>Detailed Usage Guide, Reference Table &amp; FAQ</span></summary>
+        <article class="tl-guide-body space-y-6">
       
       <!-- 0. Comprehensive Measurement Overview (SEO Boost) -->
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md space-y-3">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6  space-y-3">
         <h2 class="text-base font-extrabold text-slate-100 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-blue-400"></span>
           Precision Multi-Unit Conversion Engine
@@ -194,12 +202,12 @@
           <div class="bg-slate-950/50 p-2 rounded border border-slate-800/60">• <strong>Area:</strong> sq ft, sq m, acre, hectare</div>
           <div class="bg-slate-950/50 p-2 rounded border border-slate-800/60">• <strong>Volume:</strong> mL, L, gal, fl oz, cup</div>
           <div class="bg-slate-950/50 p-2 rounded border border-slate-800/60">• <strong>Temperature:</strong> °C, °F, Kelvin</div>
-          <div class="bg-slate-950/50 p-2 rounded border border-slate-800/60">• <strong>Privacy:</strong> 100% Client-side JS</div>
+          <div class="bg-slate-950/50 p-2 rounded border border-slate-800/60">• <strong>Privacy:</strong> 설치·가입 없이 브라우저 즉시 계산</div>
         </div>
       </section>
 
       <!-- 1. Real Estate & Floor Space Reference Table -->
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 ">
         <h2 class="text-base font-extrabold text-slate-100 mb-3 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-blue-500"></span>
           Standard Area & Real Estate Conversion Reference
@@ -247,7 +255,7 @@
       </section>
 
       <!-- 2. Essential Cross-Border Conversion Guide -->
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md space-y-3">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6  space-y-3">
         <h2 class="text-base font-extrabold text-slate-100 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           Essential Practical Conversion Guides
@@ -272,7 +280,7 @@
       </section>
 
       <!-- 3. Frequently Asked Questions -->
-      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 shadow-md">
+      <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 md:p-6 ">
         <h2 class="text-base font-extrabold text-slate-100 mb-4 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
           Frequently Asked Questions (FAQ)
@@ -281,7 +289,7 @@
         <div class="space-y-3.5 text-xs">
           <div>
             <h3 class="font-bold text-slate-200 mb-1">Q. Does this tool require data transmission to an external server?</h3>
-            <p class="text-slate-400">No. All calculations execute 100% locally inside your browser via client-side JavaScript. No data or input values are ever sent across a network, ensuring zero latency and total privacy.</p>
+            <p class="text-slate-400">No. All calculations execute 100% locally inside your browser via your browser. No data or input values are ever sent across a network, ensuring zero latency and total privacy.</p>
           </div>
           <div class="border-t border-slate-800 pt-3">
             <h3 class="font-bold text-slate-200 mb-1">Q. How accurate are the conversion coefficients used here?</h3>
@@ -295,27 +303,17 @@
       </section>
 
     </article>
+      </details>
+    </section>
 
     <!-- Standard Minimal Footer -->
     
 
-      <footer class="mt-12 pt-6 pb-8 border-t border-slate-800 text-xs text-slate-500">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
-        <div class="space-y-0.5">
-          <p class="font-bold text-slate-400">ToolLab.org · Ultra-lightweight Utility Toolkit</p>
-          <p class="text-[11px]">Compliant with CGPM International System of Units (SI) & NIST conversion standards.</p>
-        </div>
-        <div class="flex items-center gap-3 font-semibold text-slate-400">
-          <a href="../about.html" class="hover:text-emerald-400 transition-colors">About</a>
-        <span>·</span>
-        <a href="../contact.html" class="hover:text-emerald-400 transition-colors">Contact</a>
-        <span>·</span>
-        <a href="../privacy.html" class="hover:text-emerald-400 transition-colors">Privacy</a>
-        <span>·</span>
-        <a href="../terms.html" class="hover:text-emerald-400 transition-colors">Terms</a>
-        </div>
-      </div>
-    </footer>
+        <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
+    </div>
+  </footer>
 
   </div>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -29,6 +29,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://toollab.org/og/noise.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310b981'%3E%3Cpath d='M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="/css/master-ci.css?v=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -44,11 +49,11 @@
     };
   </script>
   <style>
-    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    
 
     body {
-      background-color: #060911;
-      color: #f1f5f9;
+      background-color: #FFFFFF;
+      color: #191F28;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -82,7 +87,6 @@
         background: #ffffff !important;
         color: #0f172a !important;
         border: none !important;
-        box-shadow: none !important;
         padding: 0 !important;
         margin: 0 !important;
       }
@@ -110,7 +114,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/css/global-bottom-ad-banner.css" />
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body data-ci-theme="utility" class="min-h-screen flex flex-col antialiased">
 
   <!-- 상단 헤더 (360px 모바일 대응 반응형) -->
   <header class="w-full max-w-2xl mx-auto pt-4 pb-3 px-4 no-print">
@@ -127,7 +131,7 @@
             층간소음 측정 &amp; 소명 리포트
           </h1>
           <p class="text-[11px] sm:text-xs text-slate-400 leading-tight mt-0.5">
-            100% Client-Side · 서버 전송 없음 · 무료 A4 PDF 발급
+            설치·가입 없이 즉시 측정 · 무료 A4 PDF 발급
           </p>
         </div>
       </div>
@@ -290,7 +294,7 @@
           </div>
         </label>
 
-        <button id="btnStartMeasure" type="button" disabled class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/10 disabled:shadow-none cursor-pointer disabled:cursor-not-allowed">
+        <button id="btnStartMeasure" type="button" disabled class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-bold text-sm transition   disabled: cursor-pointer disabled:cursor-not-allowed">
           체크리스트 4항목 확인 후 측정 시작
         </button>
       </div>
@@ -420,7 +424,7 @@
       </div>
 
       <!-- ==================== A4 소명 리포트 미리보기 & 인쇄 시트 ==================== -->
-      <article id="reportPrintSheet" class="rounded-2xl bg-white text-slate-900 border border-slate-300 p-5 sm:p-7 space-y-4 shadow-xl">
+      <article id="reportPrintSheet" class="rounded-2xl bg-white text-slate-900 border border-slate-300 p-5 sm:p-7 space-y-4 ">
 
         <!-- 1. 상단 헤더 & 기본 정보 박스 -->
         <div class="border-b-2 border-slate-900 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -538,7 +542,12 @@
     </section>
 
     <!-- ==================== SEO / GEO 상세 가이드 및 FAQ 섹션 (화면 하단) ==================== -->
-    <article class="rounded-2xl bg-slate-900/60 border border-slate-800/90 p-5 sm:p-6 space-y-5 text-xs sm:text-[13px] text-slate-300 leading-relaxed no-print">
+    <section class="tl-guide-wrap no-print" aria-label="층간소음 측정 가이드 및 법적 기준">
+      <details class="tl-guide-accordion">
+        <summary class="tl-guide-summary">
+          <span>올바른 층간소음 측정 방법 · 법적 기준 및 FAQ 안내</span>
+        </summary>
+        <article class="tl-guide-body space-y-5">
       <div class="border-b border-slate-800 pb-3">
         <span class="text-[11px] font-semibold text-emerald-400 tracking-wide">GUIDE &amp; LEGAL STANDARDS</span>
         <h2 class="text-base sm:text-lg font-bold text-slate-100 mt-0.5">올바른 층간소음 측정 방법 및 법적 기준 완벽 가이드</h2>
@@ -573,9 +582,9 @@
 
       <!-- 3. 개인정보 비저장 아키텍처 -->
       <section class="space-y-2">
-        <h3 class="text-sm font-bold text-slate-100">3. 100% Client-Side 프라이버시 보호 구조</h3>
+        <h3 class="text-sm font-bold text-slate-100">3. 안심 프라이버시 보호 안내</h3>
         <p class="text-slate-400">
-          층간소음 측정 과정에서는 집안 내부의 소리나 거주지 주소가 노출될 우려가 있습니다. 본 서비스는 별도의 백엔드 서버나 데이터베이스를 운영하지 않으며, 모든 실시간 데시벨 연산·그래프 렌더링·현장음 녹음·A4 PDF 문서 생성이 사용자 기기의 웹 브라우저 메모리 내부에서만 100% 독립적으로 처리됩니다. 브라우저 탭을 닫거나 새로고침하면 모든 임시 데이터는 즉시 소멸합니다.
+          층간소음 측정 과정에서는 집안 내부의 소리나 거주지 주소가 노출될 우려가 있습니다. 별도의 회원가입이나 외부 저장 없이, 모든 실시간 데시벨 측정·그래프·현장음 녹음·A4 PDF 리포트 생성이 내 기기 브라우저 안에서만 안전하게 처리됩니다. 브라우저 탭을 닫거나 새로고침하면 모든 임시 데이터는 즉시 소멸합니다.
         </p>
       </section>
 
@@ -604,27 +613,17 @@
         </div>
       </section>
     </article>
+      </details>
+    </section>
 
   </main>
 
   <script src="/js/tool-engagement-bar.js" data-tool-id="noise" data-title="실시간 층간소음 측정기 (dB 데시벨 측정) | ToolLab" data-description="별도 앱 설치 없이 스마트폰·PC 마이크로 현재 주변 소음(dB)을 즉시 측정해 보세요." data-url="https://toollab.org/noise" data-lang="ko"></script>
 
   <!-- ==================== 하단 푸터 (SEO/GEO 신뢰도 필수 요소) ==================== -->
-  <footer class="w-full max-w-2xl mx-auto px-4 pb-10 pt-2 no-print">
-    <div class="border-t border-slate-800/90 pt-5 space-y-3 text-center">
-      <nav aria-label="사이트 정책 및 안내" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-400">
-        <button type="button" onclick="openPolicyModal('about')" class="hover:text-emerald-400 transition cursor-pointer">서비스소개</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" onclick="openPolicyModal('contact')" class="hover:text-emerald-400 transition cursor-pointer">문의</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" onclick="openPolicyModal('privacy')" class="hover:text-emerald-400 transition cursor-pointer">개인정보처리방침</button>
-        <span class="text-slate-700">|</span>
-        <button type="button" onclick="openPolicyModal('terms')" class="hover:text-emerald-400 transition cursor-pointer">이용약관</button>
-      </nav>
-      <p class="text-[11px] text-slate-500 leading-relaxed">
-        본 도구는 100% 브라우저 로컬 연산으로 동작하며 어떠한 음성 데이터나 개인정보도 서버에 저장하지 않습니다.<br />
-        &copy; 2026 ToolLab · 층간소음 측정 &amp; 소명 리포트 생성기. All rights reserved.
-      </p>
+    <footer class="site-footer no-print" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
     </div>
   </footer>
 

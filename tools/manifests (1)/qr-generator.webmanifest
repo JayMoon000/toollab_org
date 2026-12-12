@@ -1,0 +1,47 @@
+{
+  "id": "/tools/qr-generator",
+  "name": "Vector QR Code Generator | ToolLab",
+  "short_name": "QR Code",
+  "description": "Create permanent static QR codes for URLs, Wi-Fi, and vCards in crisp SVG and PNG formats.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/tools/qr-generator",
+  "scope": "/tools/qr-generator",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/qr-generator/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/qr-generator/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/qr-generator/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/qr-generator/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "/ko/tools/word-counter",
+  "name": "글자수 세기 & 텍스트 분석기 | ToolLab",
+  "short_name": "글자수 세기",
+  "description": "공백 포함/제외 글자수, 단어수, UTF-8 바이트 수 및 예상 읽기 시간을 실시간으로 측정하는 무료 분석기",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/ko/tools/word-counter",
+  "scope": "/ko/tools/word-counter",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/tools/word-counter/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/word-counter/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/tools/word-counter/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/tools/word-counter/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
