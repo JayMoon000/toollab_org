@@ -192,7 +192,7 @@
         align-items: center;
         justify-content: center;
         padding: 16px;
-        background: rgba(25, 31, 40, 0.45);
+        background: rgba(15, 23, 42, 0.45);
         font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', sans-serif);
         box-sizing: border-box;
       }
@@ -202,10 +202,10 @@
       .tl-pwa-modal-dialog {
         width: 100%;
         max-width: 360px;
-        background: var(--bg-base, #FFFFFF);
-        border: 1px solid var(--border-hairline, #E5E7EB);
-        border-radius: var(--radius-md, 4px);
-        color: var(--text-primary, #191F28);
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 10px;
+        color: #0F172A !important;
         overflow: hidden;
       }
       .tl-pwa-modal-header {
@@ -214,40 +214,40 @@
         justify-content: space-between;
         gap: 12px;
         padding: 16px 18px 12px;
-        border-bottom: 1px solid var(--border-hairline, #E5E7EB);
-        background: var(--bg-subtle, #F9FAFB);
+        border-bottom: 1px solid #E2E8F0 !important;
+        background: #FCFCFA !important;
       }
       .tl-pwa-modal-kicker {
         display: inline-flex;
         align-items: center;
         padding: 2px 8px;
-        border-radius: var(--radius-sm, 2px);
-        background: var(--bg-base, #FFFFFF);
-        border: 1px solid var(--border-hairline, #E5E7EB);
-        color: var(--ci-accent-text, #047857);
+        border-radius: 4px;
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        color: var(--ci-accent-text, #047857) !important;
         font-family: var(--font-heading, 'Wanted Sans Variable', sans-serif);
         font-size: 10.5px;
-        font-weight: 400;
+        font-weight: 500;
         margin-bottom: 6px;
       }
       .tl-pwa-modal-title {
         margin: 0;
         font-family: var(--font-heading, 'Wanted Sans Variable', sans-serif);
         font-size: 15.5px;
-        font-weight: 400;
-        color: var(--text-primary, #191F28);
-        letter-spacing: 0em;
+        font-weight: 600;
+        color: #0F172A !important;
+        letter-spacing: -0.01em;
         line-height: 1.3;
       }
       .tl-pwa-modal-close {
         appearance: none;
         -webkit-appearance: none;
-        border: 1px solid var(--border-hairline, #E5E7EB);
-        background: var(--bg-base, #FFFFFF);
-        color: var(--text-secondary, #6B7280);
+        border: 1px solid #E2E8F0 !important;
+        background: #FFFFFF !important;
+        color: #475569 !important;
         width: 30px;
         height: 30px;
-        border-radius: var(--radius-sm, 2px);
+        border-radius: 6px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -258,28 +258,29 @@
         transition: background-color 0.15s ease, color 0.15s ease;
       }
       .tl-pwa-modal-close:hover {
-        background: var(--bg-subtle, #F9FAFB);
-        color: var(--text-primary, #191F28);
+        background: #F1F5F9 !important;
+        color: #0F172A !important;
       }
       .tl-pwa-modal-body {
         padding: 16px 18px;
         display: flex;
         flex-direction: column;
         gap: 12px;
+        background: #FFFFFF !important;
       }
       .tl-pwa-modal-highlight {
         padding: 12px 14px;
-        border-radius: var(--radius-md, 4px);
-        background: var(--bg-subtle, #F9FAFB);
-        border: 1px solid var(--border-hairline, #E5E7EB);
+        border-radius: 8px;
+        background: #FCFCFA !important;
+        border: 1px solid #E2E8F0 !important;
         font-size: 13px;
         line-height: 1.55;
-        color: var(--text-primary, #191F28);
+        color: #0F172A !important;
         text-align: center;
         word-break: keep-all;
       }
       .tl-pwa-modal-highlight strong {
-        color: var(--ci-accent-text, #047857);
+        color: var(--ci-accent-text, #047857) !important;
         font-weight: 600;
       }
       .tl-pwa-share-glyph {
@@ -290,10 +291,10 @@
         height: 22px;
         padding: 0 5px;
         margin: 0 2px;
-        border-radius: var(--radius-sm, 2px);
-        background: var(--bg-base, #FFFFFF);
-        border: 1px solid var(--border-strong, #D1D5DB);
-        color: var(--ci-accent-text, #047857);
+        border-radius: 4px;
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        color: var(--ci-accent-text, #047857) !important;
         font-size: 13px;
         font-weight: 600;
         vertical-align: middle;
@@ -306,7 +307,7 @@
         flex-direction: column;
         gap: 8px;
         font-size: 12.5px;
-        color: var(--text-secondary, #6B7280);
+        color: #475569 !important;
       }
       .tl-pwa-steps li {
         display: flex;
@@ -317,9 +318,9 @@
         width: 20px;
         height: 20px;
         border-radius: 9999px;
-        background: var(--bg-subtle, #F9FAFB);
-        border: 1px solid var(--border-strong, #D1D5DB);
-        color: var(--ci-accent-text, #047857);
+        background: #FCFCFA !important;
+        border: 1px solid #CBD5E1 !important;
+        color: var(--ci-accent-text, #047857) !important;
         font-size: 11px;
         font-weight: 600;
         display: inline-flex;
@@ -329,7 +330,8 @@
       }
       .tl-pwa-modal-footer {
         padding: 12px 18px 16px;
-        border-top: 1px solid var(--border-hairline, #E5E7EB);
+        border-top: 1px solid #E2E8F0 !important;
+        background: #FCFCFA !important;
         display: flex;
         justify-content: flex-end;
       }
@@ -338,13 +340,13 @@
         -webkit-appearance: none;
         width: 100%;
         padding: 10px 14px;
-        border-radius: var(--radius-md, 4px);
-        border: 1px solid var(--ci-accent, #0E9F6E);
-        background: var(--ci-accent, #0E9F6E);
-        color: #FFFFFF;
+        border-radius: 6px;
+        border: 1px solid var(--ci-accent, #0E9F6E) !important;
+        background: var(--ci-accent, #0E9F6E) !important;
+        color: #FFFFFF !important;
         font-family: var(--font-heading, 'Wanted Sans Variable', sans-serif);
         font-size: 13px;
-        font-weight: 400;
+        font-weight: 500;
         letter-spacing: 0em;
         cursor: pointer;
         transition: opacity 0.15s ease;
