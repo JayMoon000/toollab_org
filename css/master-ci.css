@@ -533,6 +533,7 @@ body[data-ci-theme="studio"] .tl-light-box {
   border-top: 1px solid #E2E8F0 !important;
   margin-top: 48px !important;
   padding: 24px 0 40px !important;
+  font-family: var(--font-body, 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif) !important;
   font-size: 12px !important;
   line-height: 1.6 !important;
   color: #64748B !important;
