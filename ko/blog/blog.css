@@ -8,6 +8,13 @@
  * - Body / Meta: Pretendard (300–400), primary ink #191F28
  * ========================================================================== */
 
+/* ───────── Blog Brand & Webzine Tokens ───────── */
+:root {
+  --brand-ink: #0F172A;
+  --accent-pink: #DB2777;
+  --accent-pink-text: #BE185D;
+}
+
 /* ───────── Base Reset ───────── */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -93,20 +100,24 @@ button {
   align-items: baseline;
   gap: 6px;
   font-family: var(--font-heading);
-  font-weight: var(--heading-weight);
-  letter-spacing: var(--heading-tracking);
-  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 1.25rem;
   line-height: 1;
   white-space: nowrap;
 }
 
 .brand-main {
-  color: var(--text-primary);
+  color: var(--brand-ink);
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .brand-by {
-  color: var(--accent-green-text);
-  font-size: 0.9375rem;
+  color: var(--accent-pink);
+  font-weight: 400;
+  font-size: 0.65em;
+  letter-spacing: 0.02em;
 }
 
 .nav-links {
@@ -262,17 +273,19 @@ button {
 
 .blog-masthead h1 {
   font-family: var(--font-heading);
-  font-weight: var(--heading-weight);
-  letter-spacing: var(--heading-tracking);
+  font-weight: 800;
+  letter-spacing: -0.02em;
   font-size: clamp(1.75rem, 3vw, 2.125rem);
   line-height: 1.3;
-  color: var(--text-primary);
+  color: var(--brand-ink);
   margin-bottom: 10px;
 }
 
 .blog-masthead h1 .brand-by {
-  color: var(--accent-green-text);
-  font-size: 0.78em;
+  color: var(--accent-pink);
+  font-weight: 400;
+  font-size: 0.65em;
+  letter-spacing: 0.02em;
 }
 
 .masthead-desc {
@@ -435,16 +448,8 @@ button {
 }
 
 .post-card-minimal:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent-pink);
   background: var(--bg-subtle);
-}
-
-.post-card-minimal[data-track="dev"]:hover {
-  border-color: var(--accent-green);
-}
-
-.post-card-minimal[data-track="finance"]:hover {
-  border-color: var(--accent-orange);
 }
 
 .post-thumb {
@@ -506,12 +511,8 @@ button {
   inset: 0;
 }
 
-.post-card-minimal[data-track="dev"]:hover .post-title a {
-  color: var(--accent-green-text);
-}
-
-.post-card-minimal[data-track="finance"]:hover .post-title a {
-  color: var(--accent-orange-text);
+.post-card-minimal:hover .post-title a {
+  color: var(--accent-pink);
 }
 
 /* ───────── Arrow Pagination ───────── */
@@ -755,7 +756,7 @@ body.blog-article[data-track="finance"] {
   left: 0;
   width: 32px;
   height: 2px;
-  background: var(--article-accent);
+  background: var(--accent-pink);
 }
 
 .article-body h3 {
@@ -837,7 +838,7 @@ body.blog-article[data-track="finance"] {
   color: var(--text-primary);
   background: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
-  border-left: 2px solid var(--article-accent);
+  border-left: 3px solid var(--accent-pink);
   border-radius: var(--radius-md);
   padding: 18px 22px;
   margin: 28px 0;
@@ -1135,16 +1136,8 @@ body.blog-article[data-track="finance"] {
 }
 
 .related-card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent-pink);
   background: var(--bg-subtle);
-}
-
-.related-card[data-track="dev"]:hover {
-  border-color: var(--accent-green);
-}
-
-.related-card[data-track="finance"]:hover {
-  border-color: var(--accent-orange);
 }
 
 .related-thumb {
@@ -1180,12 +1173,8 @@ body.blog-article[data-track="finance"] {
   line-height: 1.48;
 }
 
-.related-card[data-track="dev"]:hover .post-title a {
-  color: var(--accent-green-text);
-}
-
-.related-card[data-track="finance"]:hover .post-title a {
-  color: var(--accent-orange-text);
+.related-card:hover .post-title a {
+  color: var(--accent-pink);
 }
 
 .article-back-wrap {
@@ -1293,9 +1282,9 @@ body.blog-article[data-track="finance"] {
   }
 
   .blog-masthead h1 {
-    font-size: 1.625rem;
-    font-weight: 400;
-    letter-spacing: 0em;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
   .masthead-desc {
