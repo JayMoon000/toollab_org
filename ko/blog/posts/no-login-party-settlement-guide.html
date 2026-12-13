@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&quot;1차·2차 인원이 다른데?&quot; 로그인 없는 N빵 정산기 | Toollab by RB</title>
+  <meta name="description" content="1차·2차 참석 멤버와 선납 회비가 달라도 로그인 없이 10초 만에 최종 정산액과 단톡방 영수증까지 정리하는 모임·회비 N빵 정산기 활용법입니다.">
+  <link rel="canonical" href="https://toollab.org/ko/blog/no-login-party-settlement-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="&quot;1차·2차 인원이 다른데?&quot; 로그인 없는 N빵 정산기 | Toollab by RB">
+  <meta property="og:description" content="1차·2차 참석 멤버와 선납 회비가 달라도 로그인 없이 10초 만에 최종 정산액과 단톡방 영수증까지 정리하는 모임·회비 N빵 정산기 활용법입니다.">
+  <meta property="og:url" content="https://toollab.org/ko/blog/no-login-party-settlement-guide">
+  <meta property="og:image" content="https://toollab.org/ko/blog/blog-images/party-settlement-screen.webp">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/css/tokens.css?v=1">
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=14">
+  <link rel="stylesheet" href="/css/global-bottom-ad-banner.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "\"1차·2차 인원이 다른데?\" 로그인 없는 N빵 정산기",
+        "description": "1차·2차 참석 멤버와 선납 회비가 달라도 로그인 없이 10초 만에 최종 정산액과 단톡방 영수증까지 정리하는 모임·회비 N빵 정산기 활용법입니다.",
+        "image": "https://toollab.org/ko/blog/blog-images/party-settlement-screen.webp",
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "author": {"@type": "Person", "name": "로드빌더"},
+        "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"},
+        "mainEntityOfPage": "https://toollab.org/ko/blog/no-login-party-settlement-guide"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="blog-article" data-track="dev">
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/ko/blog" aria-label="Toollab by RB 홈"><span class="brand-main">Toollab</span><span class="brand-by">by RB</span></a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="/ko">실용 툴</a>
+        <a href="/etf">ETF 시뮬레이터</a>
+        <a href="/calc-toolkit">금융계산기</a>
+        <a href="/arcade">퍼즐게임</a>
+        <a href="/ko/blog" class="active">블로그</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <div class="article-layout">
+      <article class="article-main">
+        <header class="article-header">
+          <div class="article-meta-top">
+            <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+          </div>
+          <h1>&quot;1차·2차 인원이 다른데?&quot; 로그인 없는 N빵 정산기</h1>
+          <p class="article-sub">1차·2차 참석 멤버와 선납 회비가 달라도 로그인 없이 10초 만에 최종 정산액과 단톡방 영수증까지 정리하는 모임·회비 N빵 정산기 활용법입니다.</p>
+          <p class="post-byline">written by RB · <time datetime="2026-12-13">2026.12.13</time></p>
+        </header>
+        <details class="toc-mobile"><summary>목차 보기</summary><ul class="toc-list"><li><a href="#sec-1">1. 단순 1/N 계산이 모임 현장에서 무너지는 이유</a></li><li><a href="#sec-2">2. 카드 문자 자동 추출과 브라우저 로컬 저장 설계</a></li><li><a href="#sec-3">3. 단톡방 공유용 영수증 뷰와 계좌·송금 안내</a></li></ul></details>
+        <div class="article-body">
+        <p>1차 고깃집은 6명이 함께 먹었는데 2차 호프집엔 4명만 남고, 여기에 모임 전에 회비까지 미리 걷어둔 상태라면 계산기를 두드리는 순간 머리가 지끈거리죠. 앱 설치나 회원가입 없이 <strong>10초 만에 최종 환급·추징액까지 딱 떨어지게 결산하는 방법</strong>을 소개합니다.</p>
+        <p>기존 정산 앱은 모임원 전체에게 앱 설치나 로그인을 요구해 현장에서 쓰기 번거롭고, 메모장이나 엑셀로 수기 계산을 하자니 반올림 오차와 입력 실수가 잦거든요. 이런 불편을 해결하려고 브라우저만 열면 바로 돌아가는 <a href="/party" target="_blank" rel="noopener">모임·회비 N빵 정산기</a>를 직접 제작했습니다.</p>
+
+        <figure class="post-image-box" style="text-align: center; margin: 2rem 0;">
+          <img src="/ko/blog/blog-images/party-settlement-screen.webp"
+               alt="모임·회비 N빵 정산기에서 사후 N빵·선회비 예치 모드 선택과 카드 승인 문자 자동 추출을 지원하는 입력 화면"
+               style="width: 100%; max-width: 650px; height: auto; border-radius: 4px; border: 1px solid #E5E7EB; margin: 0 auto;"
+               loading="eager" decoding="async">
+          <figcaption>사후 N빵·선회비 예치 모드 선택부터 카드 승인 문자 붙여넣기까지 지원하는 입력 화면</figcaption>
+        </figure>
+
+        <h2 id="sec-1">1. 단순 1/N 계산이 모임 현장에서 무너지는 이유</h2>
+        <p>동창회, 산악회, 동호회 뒷풀이처럼 여러 차수로 이어지는 모임에서는 모두가 처음부터 끝까지 같은 금액을 쓰지 않습니다. 1차만 먹고 먼저 귀가하는 멤버도 있고, 2차에 중간 합류하는 멤버도 생기죠. 여기에 선회비를 5만 원씩 미리 걷어두었는데 누군가는 3만 원만 냈거나 찬조금을 보탠 상황까지 겹치면 단순 1/N 공식은 금세 무너져 버려요.</p>
+        <p>더 번거로운 지점은 결제 건수가 여러 개로 늘어날 때입니다. 차수마다 1인당 금액을 따로 나눠서 반올림하다 보면 수백 원에서 수천 원까지 자투리 오차가 쌓이고, 결제 문자를 보며 숫자를 옮겨 적다 오타가 나기도 쉽거든요. 기존 수기 방식과 툴랩 N빵 정산기의 처리 차이를 한눈에 정리해 보았습니다.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>모임 현장 상황</th>
+              <th>기존 수기·단순 1/N 방식</th>
+              <th>툴랩 N빵 정산기 처리 방식</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>중간 합류·조기 귀가</strong></td>
+              <td>차수별 1/N을 각각 구한 뒤 사람마다 수동 합산</td>
+              <td>차수 카드에서 빠진 멤버 이름 칩만 터치해 즉시 제외·복구</td>
+            </tr>
+            <tr>
+              <td><strong>선회비 예치 vs 사후 정산</strong></td>
+              <td>사전 입금액·미납·찬조금을 메모장에서 별도 차감</td>
+              <td>사후 N빵·선회비 예치 모드 전환 및 개인별 선납액 일괄·개별 수정</td>
+            </tr>
+            <tr>
+              <td><strong>여러 건의 카드 결제 내역</strong></td>
+              <td>문자·카톡을 오가며 상호명과 금액을 일일이 타이핑</td>
+              <td>카드 승인 문자·알림을 통째로 붙여넣어 상호·금액 자동 추출</td>
+            </tr>
+            <tr>
+              <td><strong>단위 절사·반올림 오차</strong></td>
+              <td>차수마다 반올림을 반복해 총합과 실제 청구액 불일치</td>
+              <td>차수별 원금액을 누적한 뒤 최종 합계에서 1회만 절사·반올림 적용</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="ad-slot" aria-label="광고 영역"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1512367949140208" data-ad-slot="9110707750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+        <h2 id="sec-2">2. 카드 문자 자동 추출과 브라우저 로컬 저장 설계</h2>
+        <p>모임이 끝나고 집에 돌아가는 길에 스마트폰으로 영수증 숫자를 하나씩 입력하는 일은 생각보다 피곤합니다. 그래서 3단계 지출 입력란에 <strong>카드 승인 문자나 카카오톡 결제 알림을 통째로 붙여넣는 자동 추출 기능</strong>을 넣었어요. 여러 줄의 결제 문자를 한꺼번에 복사해 넣어도 버튼 한 번이면 상호명과 결제 금액을 자동으로 파싱해 차수 목록으로 등록해 줍니다.</p>
+        <p>설계 단계에서 가장 신경 쓴 부분은 데이터 보안과 가벼움이었습니다. 모임 참석자 실명과 입금 계좌번호는 외부 서버에 남기기에 찜찜한 개인 정보잖아요. 툴랩 N빵 정산기는 입력한 명단, 지출 내역, 계좌 정보를 외부 서버로 단 1바이트도 전송하지 않는 <strong>100% 브라우저 클라이언트 사이드 연산</strong>으로 동작합니다.</p>
+        <p>대신 실수로 화면을 새로고침하거나 브라우저 탭을 닫아도 입력 중이던 내용이 날아가지 않도록 브라우저 내부의 로컬 스토리지(<code>localStorage</code>)에만 자동 저장되도록 구성했어요. 정산이 끝난 뒤 상단의 <code>초기화</code> 버튼을 누르면 내 기기에 남아 있던 기록도 깔끔하게 지워집니다. 왜 실용 웹 도구에서 로그인과 서버 DB를 덜어내는 것이 사용자와 개발자 모두에게 유리한지는 <a href="/ko/blog/avoid-login-and-db-trap" target="_blank" rel="noopener">회원가입과 서버 DB를 배제한 무로그인 1인 개발 설계 원칙</a>에서도 자세히 다룬 바 있습니다.</p>
+        <p>앞서 일상의 번거로움을 줄이기 위해 직접 만들어 올렸던 <a href="/ko/blog/market-dev-story" target="_blank" rel="noopener">전국 오일장 검색기 개발기</a>와 마찬가지로, 이번 정산기 역시 누구나 링크 하나만 열어 바로 쓰고 닫을 수 있는 가벼운 웹 유틸리티 철학을 그대로 이어받았습니다.</p>
+
+        <div class="ad-slot" aria-label="광고 영역"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1512367949140208" data-ad-slot="9110707750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+        <h2 id="sec-3">3. 단톡방 공유용 영수증 뷰와 계좌·송금 안내</h2>
+        <p>계산을 아무리 정확하게 마쳐도 단톡방에 "인당 63,600원씩 보내주세요"라고 숫자 한 줄만 올리면 참석자 입장에서는 내역이 한눈에 들어오지 않습니다. 1차와 2차에 누가 참석했고, 선납 회비에서 얼마를 써서 왜 이 금액이 나왔는지 투명하게 보여줘야 불필요한 확인 연락도 줄어들거든요.</p>
+        <p>툴랩 N빵 정산기는 상단 요약 카드에 <strong>총 선납 회비, 총 지출 금액, 추가 징수 합계, 환급 후 잔액(차액)</strong>을 한눈에 보여주고, 그 아래로 차수별 참석 인원과 1인당 부담액, 참석자별 추가 입금·환급액을 표로 깔끔하게 정리해 줍니다. 여기에 입금 계좌 정보와 카카오톡·토스 간편송금 안내 문구까지 함께 담아 한 장의 영수증으로 출력할 수 있어요.</p>
+        <p>완성된 결과는 <strong>카톡 공지방 텍스트 복사</strong> 버튼으로 단톡방에 바로 붙여넣거나, <strong>영수증형 결산 리포트(PNG) 저장</strong> 및 <strong>A4 인쇄·PDF 저장</strong> 기능으로 이미지·문서 형태로 공유할 수 있어 모임 마무리가 훨씬 매끄러워집니다.</p>
+
+        <figure class="post-image-box" style="text-align: center; margin: 2rem 0;">
+          <img src="/ko/blog/blog-images/party-settlement-report.webp"
+               alt="총 선납 회비와 차수별 지출 상세 내역, 개인별 최종 정산액, 입금 계좌 및 송금 안내가 담긴 정산 영수증 출력 화면"
+               style="width: 100%; max-width: 650px; height: auto; border-radius: 4px; border: 1px solid #E5E7EB; margin: 0 auto;"
+               loading="lazy" decoding="async">
+          <figcaption>차수별 지출 내역과 개인별 최종 정산액, 입금 계좌까지 한 장으로 출력되는 정산 영수증</figcaption>
+        </figure>
+
+        <p>모임 회비 정산 외에도 일상에서 비율 계산이나 예·적금 이자, 실수령액 확인이 필요할 때는 <a href="/calc-toolkit" target="_blank" rel="noopener">툴랩 스마트 금융계산기 모음</a>도 함께 열어두고 편하게 활용해 보세요. 연말 송년회와 다가오는 신년회 모임 정산이 조금이라도 가볍고 깔끔해지길 바랍니다.</p>
+
+        <div class="tool-cta-card">
+          <div class="tool-cta-info">
+            <h4>모임·회비 N빵 정산기 바로 실행하기</h4>
+            <p>1차·2차 차등 참석과 선회비 예치 결산, 카드 승인 문자 자동 추출부터 단톡방 영수증 출력까지 로그인 없이 10초 만에 정리해 보세요.</p>
+          </div>
+          <a class="tool-cta-btn" href="/party" target="_blank" rel="noopener">모임·회비 N빵 정산기 열기 →</a>
+        </div>
+        </div>
+      </article>
+      <aside class="article-aside" data-tool="party" aria-label="목차 및 추천 도구">
+        <div class="aside-sticky">
+          <nav class="toc-aside" aria-label="목차"><div class="aside-title">On this page</div><ul class="toc-list"><li><a href="#sec-1">1. 단순 1/N 계산이 모임 현장에서 무너지는 이유</a></li><li><a href="#sec-2">2. 카드 문자 자동 추출과 브라우저 로컬 저장 설계</a></li><li><a href="#sec-3">3. 단톡방 공유용 영수증 뷰와 계좌·송금 안내</a></li></ul></nav>
+          <div class="aside-tool">
+            <div class="aside-title">Related Tool</div>
+            <h4>모임·회비 N빵 정산기</h4>
+            <p>1·2차 차등 참석부터 선회비 예치·환급, 카드 승인 문자 자동 추출과 단톡방 영수증 출력까지 로그인 없이 바로 정산하세요.</p>
+            <a class="btn" href="/party">정산기 실행 →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <section class="article-footer-box">
+      <div class="cafe-banner">
+        <div>
+          <h4>로드빌더 툴랩 (1인 개발 &amp; 툴킷 커뮤니티)</h4>
+          <p>개발 일지, 업데이트 소식, 새로운 계산기·게임 아이디어 제안을 함께 나눕니다.</p>
+        </div>
+        <a class="cafe-btn" href="https://cafe.naver.com/f-e/cafes/31814740/menus/15" target="_blank" rel="noopener">카페 사랑방 가기 →</a>
+      </div>
+      <div class="related-section">
+        <h2 class="related-title">이어서 읽기</h2>
+        <div class="related-grid">
+          <article class="related-card" data-track="dev">
+            <div class="related-thumb">
+              <img src="/ko/blog/blog-images/avoid-login-and-db-trap.jpg" alt="초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계" loading="lazy" decoding="async">
+            </div>
+            <div class="related-content">
+              <div class="post-head">
+                <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+                <h3 class="post-title"><a href="/ko/blog/avoid-login-and-db-trap">초보 1인 개발자가 가장 먼저 빠지는 함정: 습관적 로그인과 DB 설계</a></h3>
+              </div>
+              <p class="post-byline">written by RB · <time datetime="2026-11-29">2026.11.29</time></p>
+            </div>
+          </article>
+          <article class="related-card" data-track="dev">
+            <div class="related-thumb">
+              <img src="/ko/blog/blog-images/market-dev-story.jpg" alt="비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기" loading="lazy" decoding="async">
+            </div>
+            <div class="related-content">
+              <div class="post-head">
+                <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+                <h3 class="post-title"><a href="/ko/blog/market-dev-story">비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기</a></h3>
+              </div>
+              <p class="post-byline">written by RB · <time datetime="2026-11-29">2026.11.29</time></p>
+            </div>
+          </article>
+          <article class="related-card" data-track="dev">
+            <div class="related-thumb">
+              <img src="/ko/blog/blog-images/web-tool-adsense-approval-2days.jpg" alt="웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)" loading="lazy" decoding="async">
+            </div>
+            <div class="related-content">
+              <div class="post-head">
+                <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+                <h3 class="post-title"><a href="/ko/blog/web-tool-adsense-approval-2days">웹 툴 사이트 애드센스 이틀 만에 승인받은 구조적 이유 (feat. 두 달째 고전 중인 첫 도메인)</a></h3>
+              </div>
+              <p class="post-byline">written by RB · <time datetime="2026-11-30">2026.11.30</time></p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="article-back-wrap"><a class="back-link" href="/ko/blog">← 블로그 전체 목록으로 돌아가기</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
+    <nav class="footer-links" aria-label="서비스 안내 및 정책">
+      <a href="/ko/about.html">소개</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="/ko/contact.html">문의</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="/ko/privacy.html">개인정보처리방침</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="/ko/terms.html">이용약관</a>
+    </nav>
+  </div>
+</footer>
+
+  <script src="/ko/blog/blog.js?v=13"></script>
+  <script src="/js/ko-policy-modal.js?v=4" data-service-id="blog" defer></script>
+  <script src="/js/global-bottom-ad-banner.js" defer></script>
+</body>
+</html>

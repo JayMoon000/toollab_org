@@ -1,5 +1,15 @@
 [
   {
+    "slug": "no-login-party-settlement-guide",
+    "title": "\"1차·2차 인원이 다른데?\" 로그인 없는 N빵 정산기",
+    "description": "1차·2차 참석 멤버와 선납 회비가 달라도 로그인 없이 10초 만에 최종 정산액과 단톡방 영수증까지 정리하는 모임·회비 N빵 정산기 활용법입니다.",
+    "date": "2026-12-13",
+    "track": "dev",
+    "trackLabel": "1인 개발",
+    "tool": "party",
+    "image": "/ko/blog/blog-images/party-settlement-screen.webp"
+  },
+  {
     "slug": "warren-buffett-compound-interest-legacy",
     "title": "평생 4천만 원대 집을 지킨 워런 버핏, 그가 남긴 진짜 유산은 '복리의 시간'입니다",
     "description": "향년 96세로 별세한 투자의 전설 워런 버핏. 1958년 매입한 오마하 자택을 평생 지킨 절제와 80년 복리 투자의 핵심 원칙을 정리했습니다.",
