@@ -1096,11 +1096,11 @@ body.party-light .tlkm-confirm-btn:hover {
   }
 }
 
-/* ───────── A4 영수증 스타일 인쇄 / PDF 출력 ───────── */
+/* ───────── A4 영수증 스타일 인쇄 / PDF 출력 (1페이지 압축 최적화) ───────── */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 0;
+    margin: 10mm 12mm;
   }
 
   * {
@@ -1109,11 +1109,19 @@ body.party-light .tlkm-confirm-btn:hover {
   }
 
   html,
-  body {
-    background: var(--surface) !important;
+  html:has(body[data-ci-theme]),
+  body,
+  body[data-ci-theme],
+  body.party-light,
+  body.has-global-bottom-ad {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     color: var(--text) !important;
-    padding: 14mm 15mm !important;
+    padding: 0 !important;
     margin: 0 !important;
+    line-height: 1.35 !important;
+    height: auto !important;
+    min-height: 0 !important;
   }
 
   .container {
@@ -1122,18 +1130,38 @@ body.party-light .tlkm-confirm-btn:hover {
     padding: 0 !important;
   }
 
+  body > *:not(.container),
+  .container > *:not(#printReceipt),
   .no-print,
   .top-nav,
   .header,
   .card,
   .guide-accordion,
+  .tl-guide-accordion,
   .footer,
+  .site-footer,
+  .result-actions,
+  .export-actions,
   .teb-host-wrap,
   .teb-toast,
+  tool-engagement-bar,
+  html body div.teb-host-wrap,
+  html body[data-ci-theme] div.teb-host-wrap,
+  html body[data-ci-theme].party-light div.teb-host-wrap,
+  html body tool-engagement-bar,
+  html body[data-ci-theme] tool-engagement-bar,
+  html body[data-ci-theme].party-light tool-engagement-bar,
   .global-bottom-ad-banner,
+  #global-bottom-ad-banner,
   ins.adsbygoogle,
   .tlkm-backdrop,
-  .tl-pwa-install-btn {
+  #toollab-ko-policy-modal,
+  .tl-pwa-modal-backdrop,
+  #toollab-pwa-ios-modal,
+  .tl-pwa-install-btn,
+  html body[data-ci-theme].party-light button.tl-pwa-install-btn,
+  html body[data-ci-theme].party-light button.pwa-install-btn,
+  html body[data-ci-theme].party-light [data-pwa-install-btn] {
     display: none !important;
     visibility: hidden !important;
   }
@@ -1143,11 +1171,15 @@ body.party-light .tlkm-confirm-btn:hover {
     display: block !important;
     visibility: visible !important;
     width: 100% !important;
-    background: var(--surface) !important;
+    background: #FFFFFF !important;
     color: var(--text) !important;
     border: 1.5px solid var(--text) !important;
     border-radius: 0 !important;
-    padding: 22px 24px !important;
+    padding: 13px 16px !important;
+    margin: 0 !important;
+    line-height: 1.35 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   #printReceipt *,
@@ -1156,63 +1188,74 @@ body.party-light .tlkm-confirm-btn:hover {
   }
 
   .pr-header {
-    border-top: 3px solid var(--text);
-    border-bottom: 1.5px dashed var(--border-strong);
-    padding: 14px 0 16px;
-    margin-bottom: 16px;
+    border-top: 2.5px solid var(--text);
+    border-bottom: 1px dashed var(--border-strong);
+    padding: 8px 0 9px;
+    margin-bottom: 10px;
     text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .pr-brand {
     display: inline-block;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
+    line-height: 1.2;
     color: var(--accent-green);
-    margin-bottom: 6px;
+    margin-bottom: 3px;
     text-align: center;
   }
 
   .pr-title {
     font-family: var(--font-serif);
-    font-size: 21px;
+    font-size: 17px;
     font-weight: 700;
+    line-height: 1.25;
     color: var(--text);
-    margin-bottom: 6px;
+    margin-bottom: 3px;
     text-align: center;
   }
 
   .pr-meta {
-    font-size: 12px;
+    font-size: 10.5px;
+    line-height: 1.3;
     color: var(--text-muted);
     text-align: center;
   }
 
   .pr-summary {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 18px;
+    flex-wrap: nowrap;
+    gap: 7px;
+    margin-bottom: 11px;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .pr-stat {
-    flex: 1 1 120px;
+    flex: 1 1 0;
+    min-width: 0;
     border: 1px solid var(--border);
-    background: var(--bg);
-    padding: 9px 11px;
+    background: var(--surface-alt);
+    padding: 6px 9px;
   }
 
   .pr-stat-label {
-    font-size: 11px;
+    font-size: 10px;
+    line-height: 1.25;
     color: var(--text-muted);
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
   .pr-stat-val {
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 800;
+    line-height: 1.25;
     color: var(--text);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .pr-stat-val--accent {
@@ -1220,28 +1263,42 @@ body.party-light .tlkm-confirm-btn:hover {
   }
 
   .pr-section {
-    margin-bottom: 18px;
+    margin-bottom: 11px;
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
-  .pr-section h3 {
-    font-size: 13.5px;
-    font-weight: 700;
+  #printReceipt .pr-section h3 {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.3;
     color: var(--text);
-    padding-bottom: 6px;
-    margin-bottom: 8px;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
     border-bottom: 1.5px solid var(--text);
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   .pr-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12.5px;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+
+  .pr-table thead {
+    display: table-header-group;
+  }
+
+  .pr-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .pr-table th,
   .pr-table td {
-    padding: 7px 8px;
+    padding: 4px 6px;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
   }
@@ -1249,13 +1306,19 @@ body.party-light .tlkm-confirm-btn:hover {
   .pr-table th {
     background: var(--surface-alt);
     color: var(--text-muted);
+    font-size: 11px;
     font-weight: 700;
     text-align: center;
     word-break: keep-all;
+    padding: 4.5px 6px;
   }
 
   .pr-table td {
     font-variant-numeric: tabular-nums;
+  }
+
+  .pr-table tbody tr:last-child td {
+    border-bottom-color: var(--border-strong);
   }
 
   .pr-table td.num {
@@ -1269,43 +1332,51 @@ body.party-light .tlkm-confirm-btn:hover {
   }
 
   .pr-attendee-note {
-    font-size: 11px;
+    font-size: 10px;
+    line-height: 1.25;
     color: var(--text-muted);
-    margin-top: 2px;
+    margin-top: 1px;
   }
 
   .pr-bank {
     border: 1px dashed var(--accent-green);
-    background: var(--bg);
-    padding: 11px 14px;
-    margin-bottom: 16px;
+    background: var(--accent-green-soft);
+    padding: 7px 11px;
+    margin-bottom: 9px;
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .pr-bank-title {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
+    line-height: 1.25;
     color: var(--accent-green-ink);
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
 
   .pr-bank-line {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
     color: var(--text);
   }
 
   .pr-bank-note {
-    font-size: 12px;
+    font-size: 10.5px;
+    line-height: 1.3;
     color: var(--text-muted);
-    margin-top: 3px;
+    margin-top: 2px;
   }
 
   .pr-footer {
-    border-top: 1.5px dashed var(--border-strong);
-    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+    padding-top: 7px;
     text-align: center;
-    font-size: 11px;
+    font-size: 10px;
+    line-height: 1.3;
     color: var(--text-muted);
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
