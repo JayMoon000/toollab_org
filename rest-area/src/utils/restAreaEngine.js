@@ -536,6 +536,59 @@ export function evaluateForwardDistance(restArea, userLocation, direction = 'dow
 }
 
 /**
+ * 휴게소명·노선명·대표 시그니처 메뉴 키워드 통합 검색 매칭
+ * @param {Object} item - 휴게소 데이터 객체
+ * @param {string} rawQuery - 검색어
+ * @returns {boolean}
+ */
+export function matchesSearchQuery(item, rawQuery) {
+  const trimmed = String(rawQuery || '').trim().toLowerCase();
+  if (!trimmed) return true;
+
+  const compactQuery = trimmed.replace(/\s+/g, '');
+  const normalizedRouteQuery =
+    compactQuery.length > 4 && compactQuery.includes('고속도로')
+      ? compactQuery.replace(/고속도로/g, '선')
+      : compactQuery;
+
+  const name = String(item?.name || '').toLowerCase();
+  const route = String(item?.route || '').toLowerCase();
+  const menus = Array.isArray(item?.signatureMenus)
+    ? item.signatureMenus.map((m) => String(m || '').toLowerCase())
+    : [];
+
+  const compactName = name.replace(/\s+/g, '');
+  const compactRoute = route.replace(/\s+/g, '');
+  const compactMenus = menus.map((m) => m.replace(/\s+/g, ''));
+
+  if (
+    name.includes(trimmed) ||
+    compactName.includes(compactQuery) ||
+    route.includes(trimmed) ||
+    compactRoute.includes(compactQuery) ||
+    compactRoute.includes(normalizedRouteQuery) ||
+    menus.some((m) => m.includes(trimmed)) ||
+    compactMenus.some((m) => m.includes(compactQuery))
+  ) {
+    return true;
+  }
+
+  const tokens = trimmed.split(/\s+/).filter(Boolean);
+  if (tokens.length > 1) {
+    const combinedCompact = [compactName, compactRoute, ...compactMenus].join(' ');
+    return tokens.every((token) => {
+      const normalizedToken =
+        token.length > 4 && token.includes('고속도로')
+          ? token.replace(/고속도로/g, '선')
+          : token;
+      return combinedCompact.includes(token) || combinedCompact.includes(normalizedToken);
+    });
+  }
+
+  return false;
+}
+
+/**
  * 휴게소 통합 필터링 및 정렬 함수
  * @param {Array<Object>} restAreas - 전체 휴게소 배열
  * @param {Object} options - 필터 옵션
@@ -543,6 +596,7 @@ export function evaluateForwardDistance(restArea, userLocation, direction = 'dow
  * @param {'up'|'down'|'all'} [options.direction='all'] - 주행 방향 ('up': 상행, 'down': 하행, 'all': 전체)
  * @param {string|null} [options.persona=null] - 페르소나 프리셋 키 ('trucker' | 'family' | 'ev' | null)
  * @param {Array<string>} [options.facilities=[]] - 선택된 상세 시설 배열 (AND 조건)
+ * @param {string} [options.query=''] - 휴게소명·노선명·대표 메뉴 통합 검색 키워드
  * @param {{lat: number, lng: number}|null} [options.userLocation=null] - 사용자 현재 GPS 좌표
  * @param {boolean} [options.onlyAhead=false] - GPS 활성화 시 전방 휴게소만 보기 여부
  * @returns {Array<Object>} 필터링 및 거리 계산이 적용된 휴게소 배열
@@ -555,9 +609,12 @@ export function filterRestAreas(restAreas, options = {}) {
     direction = 'all',
     persona = null,
     facilities = [],
+    query = '',
     userLocation = null,
     onlyAhead = false
   } = options;
+
+  const routeOrder = Object.keys(ROUTE_META);
 
   const filtered = restAreas
     .filter((item) => {
@@ -590,6 +647,11 @@ export function filterRestAreas(restAreas, options = {}) {
         }
       }
 
+      // 5. 휴게소명·노선명·대표 메뉴 통합 키워드 검색
+      if (query && !matchesSearchQuery(item, query)) {
+        return false;
+      }
+
       return true;
     })
     .map((item) => {
@@ -611,7 +673,7 @@ export function filterRestAreas(restAreas, options = {}) {
 
   // 정렬 로직:
   // 1) GPS 위치가 있으면 전방 우선 + 잔여 거리 오름차순
-  // 2) GPS 위치가 없으면 주행 방향 기준(상행/하행) 이정표(kmPost) 순 정렬
+  // 2) GPS 위치가 없으면 노선 순서 + 주행 방향 기준(상행/하행) 이정표(kmPost) 순 정렬
   return filtered.sort((a, b) => {
     if (userLocation && a.distanceKm !== null && b.distanceKm !== null) {
       if (a.isAhead !== b.isAhead) {
@@ -620,17 +682,24 @@ export function filterRestAreas(restAreas, options = {}) {
       return a.distanceKm - b.distanceKm;
     }
 
-    if (typeof a.kmPost === 'number' && typeof b.kmPost === 'number') {
-      if (a.route === b.route) {
-        const meta = ROUTE_META[a.route];
-        const upIncreasesKm = meta ? meta.upIncreasesKm !== false : true;
-        if (!upIncreasesKm) {
-          // 서(기점, 0km) -> 동(종점)으로 kmPost가 증가하되 상행이 서쪽(기점) 방면인 노선
-          return direction === 'up' ? b.kmPost - a.kmPost : a.kmPost - b.kmPost;
-        }
-        // 남/서(기점, 0km) -> 북/동(종점, 상행)으로 kmPost가 증가하는 노선
-        return direction === 'up' ? a.kmPost - b.kmPost : b.kmPost - a.kmPost;
+    if (a.route !== b.route) {
+      const idxA = routeOrder.indexOf(a.route);
+      const idxB = routeOrder.indexOf(b.route);
+      if (idxA !== -1 && idxB !== -1 && idxA !== idxB) {
+        return idxA - idxB;
       }
+      return String(a.route || '').localeCompare(String(b.route || ''), 'ko');
+    }
+
+    if (typeof a.kmPost === 'number' && typeof b.kmPost === 'number') {
+      const meta = ROUTE_META[a.route];
+      const upIncreasesKm = meta ? meta.upIncreasesKm !== false : true;
+      if (!upIncreasesKm) {
+        // 서(기점, 0km) -> 동(종점)으로 kmPost가 증가하되 상행이 서쪽(기점) 방면인 노선
+        return direction === 'up' ? b.kmPost - a.kmPost : a.kmPost - b.kmPost;
+      }
+      // 남/서(기점, 0km) -> 북/동(종점, 상행)으로 kmPost가 증가하는 노선
+      return direction === 'up' ? a.kmPost - b.kmPost : b.kmPost - a.kmPost;
     }
 
     return 0;

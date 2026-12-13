@@ -7,7 +7,7 @@
  *   /ko/tools/<slug>, /tools/<slug>
  * Strictly excludes /noise, /games, and /arcade (which manages its own /arcade/sw.js).
  */
-const SW_VERSION = 'v3';
+const SW_VERSION = 'v4';
 
 const SHARED_SHELL_ASSETS = [
   '/js/pwa-install-button.js',
@@ -54,8 +54,8 @@ const TOOL_SHELLS = {
     assets: [
       '/rest-area',
       '/rest-area/manifest.webmanifest',
-      '/rest-area/src/utils/restAreaEngine.js',
-      '/rest-area/src/data/rest_areas.json',
+      '/rest-area/src/utils/restAreaEngine.js?v=4',
+      '/rest-area/src/data/rest_areas.json?v=4',
       '/rest-area/icons/icon-192.png',
       '/rest-area/icons/icon-512.png',
       '/rest-area/icons/icon-maskable-512.png',
