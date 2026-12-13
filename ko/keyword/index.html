@@ -139,6 +139,44 @@
   </script>
   <style>
     
+    :root {
+      --kw-warn-bg: #FFF7ED;
+      --kw-warn-border: #FDBA74;
+      --kw-warn-text: var(--accent-orange-text, #C2410C);
+      --kw-warn-accent: var(--accent-orange, #F06418);
+      --kw-mobile-bg: #F8FAFC;
+      --kw-mobile-border: #CBD5E1;
+      --kw-mobile-text: #334155;
+    }
+    .kw-badge-warn {
+      background-color: var(--kw-warn-bg);
+      border: 1px solid var(--kw-warn-border);
+      color: var(--kw-warn-text);
+    }
+    .kw-badge-mobile {
+      background-color: var(--kw-mobile-bg);
+      border: 1px solid var(--kw-mobile-border);
+      color: var(--kw-mobile-text);
+    }
+    .kw-bypass-panel {
+      background-color: var(--kw-warn-bg);
+      border: 1px solid var(--kw-warn-border);
+    }
+    .kw-bypass-chip {
+      background-color: var(--bg-base, #FFFFFF);
+      border: 1px solid var(--kw-warn-border);
+      color: var(--kw-warn-text);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .kw-bypass-chip:hover {
+      border-color: var(--kw-warn-accent);
+      background-color: var(--kw-warn-bg);
+    }
+    .kw-bypass-chip.is-active {
+      background-color: var(--kw-warn-text);
+      border-color: var(--kw-warn-text);
+      color: #FFFFFF;
+    }
     html {
       scroll-behavior: smooth;
     }
@@ -404,6 +442,19 @@
 
       <!-- Mode Panel A: Create New Article -->
       <div id="createModePanel" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div id="bypassKeywordPanel" class="hidden md:col-span-2 kw-bypass-panel rounded-xl p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="kw-badge-warn inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold">사이트 점유 주의</span>
+            <p class="text-[11px] sm:text-xs font-semibold text-[#9A3412]">
+              블로그 글보다 포털 위젯이나 전용 웹사이트가 상단을 점유할 가능성이 높은 키워드입니다. 아래 우회 세부 키워드를 조합해 보세요.
+            </p>
+          </div>
+          <div id="bypassChipsContainer" class="flex flex-wrap items-center gap-2" role="group" aria-label="우회 세부 키워드 조합">
+            <button type="button" class="kw-bypass-chip px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-bypass-suffix="무료 사이트 비교" aria-pressed="false">+ 무료 사이트 비교</button>
+            <button type="button" class="kw-bypass-chip px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-bypass-suffix="앱 추천" aria-pressed="false">+ 앱 추천</button>
+            <button type="button" class="kw-bypass-chip px-3 py-1.5 rounded-lg text-xs cursor-pointer" data-bypass-suffix="이용 후기 및 장단점" aria-pressed="false">+ 이용 후기 및 장단점</button>
+          </div>
+        </div>
         <div class="space-y-1.5">
           <label for="targetKeywordInput" class="block text-xs font-bold text-[#191F28]">타깃 키워드</label>
           <input type="text" id="targetKeywordInput" placeholder="예: 청년월세지원 신청방법" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#94A3B8] text-sm text-[#191F28] placeholder-[#64748B] focus:outline-none" />
@@ -411,6 +462,10 @@
         <div class="space-y-1.5">
           <label for="experienceMemoInput" class="block text-xs font-bold text-[#191F28]">내 경험 1줄 메모 <span class="text-[#64748B] font-normal">(선택 입력)</span></label>
           <input type="text" id="experienceMemoInput" placeholder="예: 복지로 모바일 앱에서 서류 보완 요청 받아 3일 더 걸렸음" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#94A3B8] text-sm text-[#191F28] placeholder-[#64748B] focus:outline-none" />
+        </div>
+        <div class="md:col-span-2 space-y-1.5">
+          <label for="coreFactsInput" class="block text-xs font-bold text-[#191F28]">본문에 꼭 넣을 핵심 대상·팩트 <span class="text-[#64748B] font-normal">(선택)</span></label>
+          <input type="text" id="coreFactsInput" placeholder="예: 네이버 운세, 포스텔러, 신한라이프 3곳 비교" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#94A3B8] text-sm text-[#191F28] placeholder-[#64748B] focus:outline-none" />
         </div>
       </div>
 
@@ -746,9 +801,9 @@
   <!-- Floating Toast -->
   <div id="kwToast" class="kw-toast px-4 py-2.5 rounded-full bg-white border-[1.5px] border-[#2563EB] text-[#191F28] text-xs font-bold" role="status" aria-live="polite"></div>
 
-  <script src="/ko/keyword/keywordEngine.js"></script>
-  <script src="/ko/keyword/keywordPrompts.js"></script>
-  <script src="/ko/keyword/app.js?v=2"></script>
+  <script src="/ko/keyword/keywordEngine.js?v=2"></script>
+  <script src="/ko/keyword/keywordPrompts.js?v=2"></script>
+  <script src="/ko/keyword/app.js?v=3"></script>
   <script src="/js/ko-policy-modal.js?v=4" data-service-id="keyword" defer></script>
   <script src="/js/global-bottom-ad-banner.js" defer></script>
   <script src="/js/pwa-install-button.js" data-app-name="틈새 키워드 탐색기" data-sw-scope="/ko/keyword" defer></script>

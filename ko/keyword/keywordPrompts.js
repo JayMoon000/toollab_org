@@ -287,6 +287,8 @@
     var targetKeyword = String(opts.targetKeyword || '').trim();
     var experienceMemo = String(opts.experienceMemo || '').trim();
     var draftText = String(opts.draftText || '').trim();
+    var isMobileFocused = Boolean(opts.isMobileFocused);
+    var coreFacts = String(opts.coreFacts || '').trim();
 
     var commonChunk = platform === 'wp_en' ? _S.commonEn : _S.commonKo;
     var commonBlock = _tpl(_dec(commonChunk), {
@@ -297,8 +299,15 @@
 
     var typeBlock = _dec(_S.types[articleType]);
     var platformBlock = _dec(_S.platforms[platform]);
+    if (isMobileFocused) {
+      platformBlock += '\n- 모바일 검색 비중 80% 이상 키워드이므로 모든 문단을 반드시 2줄 이내로 짧게 끊고 빈 줄을 넣어 호흡을 확보할 것.';
+    }
 
     var modeBlock = '';
+    var coreFactsLine = coreFacts
+      ? '- 본문 필수 반영 핵심 대상/팩트: ' + coreFacts + ' (위 대상을 중심으로 객관적 특징과 장단점을 구체적으로 비교·서술할 것)'
+      : '';
+
     if (workMode === 'create') {
       var expBlock = experienceMemo
         ? _tpl(_dec(_S.modes.experiencePresent), { experienceMemo: experienceMemo })
@@ -307,6 +316,9 @@
         targetKeyword: targetKeyword || '(미지정)',
         experienceBlock: expBlock
       });
+      if (coreFactsLine) {
+        modeBlock += '\n' + coreFactsLine;
+      }
     } else {
       var rwKwBlock = targetKeyword
         ? _tpl(_dec(_S.modes.rewriteKeywordPresent), { targetKeyword: targetKeyword })
@@ -315,6 +327,15 @@
         rewriteKeywordBlock: rwKwBlock,
         draftText: draftText || '(초안 없음)'
       });
+      if (coreFactsLine) {
+        var draftMarker = '\n\n[사용자 초안 원문]';
+        var markerIdx = modeBlock.indexOf(draftMarker);
+        if (markerIdx !== -1) {
+          modeBlock = modeBlock.slice(0, markerIdx) + '\n' + coreFactsLine + modeBlock.slice(markerIdx);
+        } else {
+          modeBlock += '\n' + coreFactsLine;
+        }
+      }
     }
 
     return [commonBlock, typeBlock, platformBlock, modeBlock].join('\n\n');

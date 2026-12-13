@@ -29,6 +29,22 @@
   var TARGET_ZONE_MIN = 1000;
   var TARGET_ZONE_MAX = 30000;
 
+  var WIDGET_INTENT_TOKENS = Object.freeze([
+    '운세',
+    '날씨',
+    '환율',
+    '조회',
+    '발급',
+    '로그인',
+    '계산기',
+    '시세'
+  ]);
+
+  var SITE_OCCUPANCY_MIN_SEARCH = 5000;
+  var SITE_OCCUPANCY_MAX_RATIO = 0.05;
+  var MOBILE_FOCUS_THRESHOLD = 0.8;
+  var SITE_OCCUPANCY_TOOLTIP = '블로그 글보다 포털 위젯이나 전용 웹사이트가 상단을 점유할 가능성이 높은 키워드입니다';
+
   var PLATFORM_CONFIGS = Object.freeze({
     naver: Object.freeze({
       id: 'naver',
@@ -92,6 +108,51 @@
   function isTargetZone(totalSearchCnt) {
     var n = Number(totalSearchCnt);
     return Number.isFinite(n) && n >= TARGET_ZONE_MIN && n <= TARGET_ZONE_MAX;
+  }
+
+  /**
+   * Pure intent analyzer for widget/portal-occupied keywords and mobile search dominance.
+   */
+  function analyzeKeywordIntent(item) {
+    var src = item || {};
+    var keyword = String(src.relKeyword || src.keyword || '').trim();
+    var pcSearchCnt = toNonNegativeInt(src.pcSearchCnt);
+    var mobileSearchCnt = toNonNegativeInt(src.mobileSearchCnt);
+    var totalSearchCnt = src.totalSearchCnt !== undefined
+      ? toNonNegativeInt(src.totalSearchCnt)
+      : pcSearchCnt + mobileSearchCnt;
+    var docCount = toNonNegativeInt(src.docCount);
+
+    var rawCompetitionRatio = src.docCount !== undefined
+      ? (totalSearchCnt > 0 ? docCount / totalSearchCnt : Infinity)
+      : (typeof src.competitionRatio === 'number' && Number.isFinite(src.competitionRatio)
+          ? src.competitionRatio
+          : Infinity);
+
+    var isLowCompHighVol = totalSearchCnt >= SITE_OCCUPANCY_MIN_SEARCH && rawCompetitionRatio < SITE_OCCUPANCY_MAX_RATIO;
+
+    var matchedWidgetToken = '';
+    if (keyword) {
+      for (var i = 0; i < WIDGET_INTENT_TOKENS.length; i += 1) {
+        if (keyword.indexOf(WIDGET_INTENT_TOKENS[i]) !== -1) {
+          matchedWidgetToken = WIDGET_INTENT_TOKENS[i];
+          break;
+        }
+      }
+    }
+
+    var isSiteOccupancyRisk = isLowCompHighVol || Boolean(matchedWidgetToken);
+    var mobileShare = totalSearchCnt > 0 ? (mobileSearchCnt / totalSearchCnt) : 0;
+    var isMobileFocused = totalSearchCnt > 0 && mobileShare >= MOBILE_FOCUS_THRESHOLD;
+
+    return {
+      isSiteOccupancyRisk: isSiteOccupancyRisk,
+      isLowCompHighVol: isLowCompHighVol,
+      matchedWidgetToken: matchedWidgetToken,
+      mobileRatio: Number((mobileShare * 100).toFixed(1)),
+      isMobileFocused: isMobileFocused,
+      warningTooltip: SITE_OCCUPANCY_TOOLTIP
+    };
   }
 
   /**
@@ -224,11 +285,14 @@
 
   return {
     ACTION_INTENT_TOKENS: ACTION_INTENT_TOKENS,
+    WIDGET_INTENT_TOKENS: WIDGET_INTENT_TOKENS,
+    SITE_OCCUPANCY_TOOLTIP: SITE_OCCUPANCY_TOOLTIP,
     TARGET_ZONE_MIN: TARGET_ZONE_MIN,
     TARGET_ZONE_MAX: TARGET_ZONE_MAX,
     PLATFORM_CONFIGS: PLATFORM_CONFIGS,
     hasActionIntent: hasActionIntent,
     isTargetZone: isTargetZone,
+    analyzeKeywordIntent: analyzeKeywordIntent,
     tagKeywordItem: tagKeywordItem,
     parseBlacklist: parseBlacklist,
     filterKeywords: filterKeywords,

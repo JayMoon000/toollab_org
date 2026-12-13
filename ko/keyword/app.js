@@ -31,7 +31,11 @@
     refMonth: now.getMonth() + 1,
     workerEndpoint: DEFAULT_WORKER_ENDPOINT,
     geminiKey: '',
-    lastSeedKeyword: ''
+    lastSeedKeyword: '',
+    selectedBaseKeyword: '',
+    selectedSiteOccupancyRisk: false,
+    selectedMobileFocused: false,
+    activeBypassSuffix: ''
   };
 
   // DOM Elements
@@ -58,9 +62,12 @@
     autoIntentNotice: document.getElementById('autoIntentNotice'),
     workModeTabs: document.querySelectorAll('.work-mode-tab'),
     createModePanel: document.getElementById('createModePanel'),
+    bypassKeywordPanel: document.getElementById('bypassKeywordPanel'),
+    bypassChips: document.querySelectorAll('.kw-bypass-chip'),
     rewriteModePanel: document.getElementById('rewriteModePanel'),
     targetKeywordInput: document.getElementById('targetKeywordInput'),
     experienceMemoInput: document.getElementById('experienceMemoInput'),
+    coreFactsInput: document.getElementById('coreFactsInput'),
     draftTextarea: document.getElementById('draftTextarea'),
     draftLengthBadge: document.getElementById('draftLengthBadge'),
     rewriteKeywordInput: document.getElementById('rewriteKeywordInput'),
@@ -256,6 +263,42 @@
         badgesHtml += '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]">공략구간</span>';
       }
 
+      var intent = Engine.analyzeKeywordIntent(item);
+      var intentBadges = [];
+      if (intent.isSiteOccupancyRisk) {
+        intentBadges.push(
+          '<span class="kw-badge-warn inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold cursor-help" role="button" tabindex="0" title="' + escapeHtml(intent.warningTooltip) + '" aria-label="사이트 점유 주의: ' + escapeHtml(intent.warningTooltip) + '" data-warn-tip="' + escapeHtml(intent.warningTooltip) + '">사이트 점유 주의</span>'
+        );
+      }
+      if (intent.isMobileFocused) {
+        intentBadges.push(
+          '<span class="kw-badge-mobile inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold" title="모바일 검색 비중 ' + intent.mobileRatio + '% (80% 이상) — 프롬프트에 2줄 이내 모바일 가독성 지시문 자동 반영">모바일 집중</span>'
+        );
+      }
+      intentBadges = intentBadges.slice(0, 2);
+
+      var competitionCellHtml = '';
+      if (intentBadges.length === 0) {
+        competitionCellHtml = getCompetitionBadgeHtml(item.competitionRatio);
+      } else if (intentBadges.length === 1) {
+        competitionCellHtml =
+          '<div class="inline-flex items-center justify-end gap-1.5">' +
+            getCompetitionBadgeHtml(item.competitionRatio) +
+            intentBadges[0] +
+          '</div>';
+      } else {
+        competitionCellHtml =
+          '<div class="inline-flex flex-col items-end gap-1">' +
+            '<div class="inline-flex items-center justify-end gap-1.5">' +
+              getCompetitionBadgeHtml(item.competitionRatio) +
+              intentBadges[0] +
+            '</div>' +
+            '<div class="inline-flex items-center justify-end">' +
+              intentBadges[1] +
+            '</div>' +
+          '</div>';
+      }
+
       return (
         '<tr class="hover:bg-[#F8FAFC] transition-colors">' +
           '<td class="py-3 px-4">' +
@@ -270,10 +313,10 @@
             item.docCount.toLocaleString('ko-KR') +
           '</td>' +
           '<td class="py-3 px-3 text-right whitespace-nowrap">' +
-            getCompetitionBadgeHtml(item.competitionRatio) +
+            competitionCellHtml +
           '</td>' +
           '<td class="py-3 px-4 text-right whitespace-nowrap">' +
-            '<button type="button" class="btn-pick-keyword px-3 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#2563EB] hover:text-white border border-[#BFDBFE] text-[#1D4ED8] text-xs transition-colors cursor-pointer" data-keyword="' + escapeHtml(item.relKeyword) + '" data-action-intent="' + (item.badges.actionIntent ? '1' : '0') + '">' +
+            '<button type="button" class="btn-pick-keyword px-3 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#2563EB] hover:text-white border border-[#BFDBFE] text-[#1D4ED8] text-xs transition-colors cursor-pointer" data-keyword="' + escapeHtml(item.relKeyword) + '" data-action-intent="' + (item.badges.actionIntent ? '1' : '0') + '" data-site-risk="' + (intent.isSiteOccupancyRisk ? '1' : '0') + '" data-mobile-focused="' + (intent.isMobileFocused ? '1' : '0') + '">' +
               '이 키워드로 글쓰기 →' +
             '</button>' +
           '</td>' +
@@ -448,6 +491,26 @@
     el.refMonthSelect.value = String(state.refMonth);
   }
 
+  function syncBypassPanelUI() {
+    if (!el.bypassKeywordPanel) return;
+    el.bypassKeywordPanel.classList.toggle('hidden', !state.selectedSiteOccupancyRisk);
+    if (!el.bypassChips) return;
+    el.bypassChips.forEach(function (chip) {
+      var suffix = chip.getAttribute('data-bypass-suffix') || '';
+      var isActive = Boolean(state.activeBypassSuffix && state.activeBypassSuffix === suffix);
+      chip.classList.toggle('is-active', isActive);
+      chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+  }
+
+  function refreshOpenPromptPreview() {
+    if (!el.promptPreviewDetails || !el.promptPreviewDetails.open) return;
+    var params = collectArticleParams();
+    if (params.workMode === 'create' && !params.targetKeyword) return;
+    if (params.workMode === 'rewrite' && !params.draftText) return;
+    el.promptPreviewText.textContent = Prompts.buildArticlePrompt(params);
+  }
+
   // ==================== Step 3: Prompt Assembly, BYOK & OSMU ====================
   function updateApiKeyUI() {
     var hasKey = Boolean(state.geminiKey && state.geminiKey.trim().length > 0);
@@ -469,6 +532,8 @@
       platform: state.platform,
       targetKeyword: keyword,
       experienceMemo: el.experienceMemoInput.value.trim(),
+      coreFacts: state.workMode === 'create' && el.coreFactsInput ? el.coreFactsInput.value.trim() : '',
+      isMobileFocused: state.workMode === 'create' ? Boolean(state.selectedMobileFocused) : false,
       draftText: el.draftTextarea.value.trim(),
       targetLength: Engine.clampTargetLength(el.targetLengthInput.value, state.platform),
       refYear: state.refYear,
@@ -643,18 +708,34 @@
 
     // Pick keyword row -> jump to Step 2
     el.keywordTableBody.addEventListener('click', function (e) {
+      var warnBadge = e.target.closest('.kw-badge-warn');
+      if (warnBadge) {
+        var warnTip = warnBadge.getAttribute('data-warn-tip');
+        if (warnTip) showToast(warnTip);
+        return;
+      }
+
       var btn = e.target.closest('.btn-pick-keyword');
       if (!btn) return;
       var kw = btn.getAttribute('data-keyword') || '';
       var hasIntent = btn.getAttribute('data-action-intent') === '1';
+      var hasSiteRisk = btn.getAttribute('data-site-risk') === '1';
+      var isMobileFocused = btn.getAttribute('data-mobile-focused') === '1';
+
+      state.selectedBaseKeyword = kw;
+      state.selectedSiteOccupancyRisk = hasSiteRisk;
+      state.selectedMobileFocused = isMobileFocused;
+      state.activeBypassSuffix = '';
 
       setWorkMode('create');
       el.targetKeywordInput.value = kw;
+      syncBypassPanelUI();
       if (hasIntent) {
         setArticleType('action', true);
       } else {
         el.autoIntentNotice.classList.add('hidden');
       }
+      refreshOpenPromptPreview();
 
       el.step2Section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () {
@@ -662,6 +743,68 @@
       }, 450);
       showToast('"' + kw + '" 키워드가 2단계에 입력되었습니다.');
     });
+
+    el.keywordTableBody.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var warnBadge = e.target.closest('.kw-badge-warn');
+      if (!warnBadge) return;
+      e.preventDefault();
+      var warnTip = warnBadge.getAttribute('data-warn-tip');
+      if (warnTip) showToast(warnTip);
+    });
+
+    // Bypass keyword modifier chips (toggle append / revert)
+    if (el.bypassChips) {
+      el.bypassChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var suffix = chip.getAttribute('data-bypass-suffix') || '';
+          if (!suffix) return;
+          var base = state.selectedBaseKeyword || el.targetKeywordInput.value.trim();
+          if (!base) return;
+
+          if (state.activeBypassSuffix === suffix) {
+            state.activeBypassSuffix = '';
+            el.targetKeywordInput.value = base;
+          } else {
+            state.activeBypassSuffix = suffix;
+            el.targetKeywordInput.value = base + ' ' + suffix;
+          }
+          syncBypassPanelUI();
+          refreshOpenPromptPreview();
+        });
+      });
+    }
+
+    // Sync intent metadata if target keyword is manually edited
+    el.targetKeywordInput.addEventListener('input', function () {
+      var typed = el.targetKeywordInput.value.trim();
+      state.activeBypassSuffix = '';
+      state.selectedBaseKeyword = typed;
+
+      var matched = null;
+      for (var i = 0; i < state.rawKeywords.length; i += 1) {
+        if (state.rawKeywords[i].relKeyword === typed) {
+          matched = state.rawKeywords[i];
+          break;
+        }
+      }
+
+      if (matched) {
+        var intent = Engine.analyzeKeywordIntent(matched);
+        state.selectedSiteOccupancyRisk = intent.isSiteOccupancyRisk;
+        state.selectedMobileFocused = intent.isMobileFocused;
+      } else {
+        var typedIntent = Engine.analyzeKeywordIntent({ relKeyword: typed });
+        state.selectedSiteOccupancyRisk = typedIntent.isSiteOccupancyRisk;
+        state.selectedMobileFocused = false;
+      }
+      syncBypassPanelUI();
+      refreshOpenPromptPreview();
+    });
+
+    if (el.coreFactsInput) {
+      el.coreFactsInput.addEventListener('input', refreshOpenPromptPreview);
+    }
 
     // Step 2 Work Mode
     el.workModeTabs.forEach(function (tab) {
