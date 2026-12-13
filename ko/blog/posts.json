@@ -1,5 +1,15 @@
 [
   {
+    "slug": "solo-dev-marketing-copy",
+    "title": "\"서버 비용 제로?\" 마케팅을 고민하는 1인 개발자들에게",
+    "description": "고급 식당 메뉴판에 주방 화구 자랑이 없듯, 웹사이트에도 개발자 용어를 지워야 고객이 보입니다. 검색 상위 노출과 전환율을 높이기 위해 기술 표현을 걷어낸 실제 개편 경험을 공유합니다.",
+    "date": "2026-12-09",
+    "track": "dev",
+    "trackLabel": "1인 개발",
+    "tool": "calc-toolkit",
+    "image": "/ko/blog/blog-images/solo-dev-marketing-copy.webp"
+  },
+  {
     "slug": "no-login-party-settlement-guide",
     "title": "\"1차·2차 인원이 다른데?\" 로그인 없는 N빵 정산기",
     "description": "1차·2차 참석 멤버와 선납 회비가 달라도 로그인 없이 10초 만에 최종 정산액과 단톡방 영수증까지 정리하는 모임·회비 N빵 정산기 활용법입니다.",

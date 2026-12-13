@@ -7,6 +7,14 @@
     <language>ko</language>
     <atom:link href="https://toollab.org/ko/blog/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>&quot;서버 비용 제로?&quot; 마케팅을 고민하는 1인 개발자들에게</title>
+      <link>https://toollab.org/ko/blog/solo-dev-marketing-copy</link>
+      <guid isPermaLink="true">https://toollab.org/ko/blog/solo-dev-marketing-copy</guid>
+      <description>고급 식당 메뉴판에 주방 화구 자랑이 없듯, 웹사이트에도 개발자 용어를 지워야 고객이 보입니다. 검색 상위 노출과 전환율을 높이기 위해 기술 표현을 걷어낸 실제 개편 경험을 공유합니다.</description>
+      <category>1인 개발</category>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
       <title>&quot;1차·2차 인원이 다른데?&quot; 로그인 없는 N빵 정산기</title>
       <link>https://toollab.org/ko/blog/no-login-party-settlement-guide</link>
       <guid isPermaLink="true">https://toollab.org/ko/blog/no-login-party-settlement-guide</guid>
