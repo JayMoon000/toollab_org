@@ -169,7 +169,7 @@
               <td class="p-3 font-bold text-emerald-400 font-mono">WebP</td>
               <td class="p-3 text-slate-300">손실 &amp; 무손실 하이브리드</td>
               <td class="p-3 text-emerald-400 font-bold">완벽 지원</td>
-              <td class="p-3 text-slate-400">현대 웹사이트, SEO 코어 웹 바이탈 로딩 속도 최적화</td>
+              <td class="p-3 text-slate-400">현대 웹사이트·블로그, 빠른 로딩 속도 최적화</td>
             </tr>
             <tr>
               <td class="p-3 font-bold text-slate-200 font-mono">JPEG / JPG</td>
@@ -192,16 +192,16 @@
     <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-3xl space-y-3 text-xs leading-relaxed">
       <h2 class="text-sm font-bold text-slate-100 flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>웹 성능을 극대화하는 이미지 최적화 팁</span>
+        <span>화질 저하 없이 사진 용량 줄이는 실전 요령</span>
       </h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-400 pt-1">
         <div class="p-3.5 bg-slate-950/60 rounded-xl border border-slate-800/80 space-y-1.5">
-          <strong class="text-slate-200 block font-semibold">1. 화질 80%의 황금 밸런스</strong>
-          <p>화질을 100%에서 80%로 낮추면 사람의 육안으로는 선명도 차이를 구별하기 어렵지만, 파일 용량은 50%에서 최대 70%까지 획기적으로 줄어듭니다.</p>
+          <strong class="text-slate-200 block font-semibold">1. 눈으로 티 안 나는 황금 화질 기준 (75~85%)</strong>
+          <p>원본 화질 100%를 80% 수준으로 낮추면 스마트폰이나 PC 화면에서 선명도 차이를 구별하기 어렵지만, 파일 용량은 절반 이하(50~70% 감소)로 줄어듭니다. 블로그 업로드나 카카오톡 전송용 사진이라면 80% 설정이 가장 효율적입니다.</p>
         </div>
         <div class="p-3.5 bg-slate-950/60 rounded-xl border border-slate-800/80 space-y-1.5">
-          <strong class="text-slate-200 block font-semibold">2. 브라우저 로컬 Canvas 연산의 안전성</strong>
-          <p>브라우저 내장 Canvas API로 직접 압축하므로 대량의 이미지를 작업해도 대기열이 없고, 개인 사진이나 중요 문서 캡처본이 외부 서버로 전송되지 않습니다.</p>
+          <strong class="text-slate-200 block font-semibold">2. 용도별 권장 파일 형식 선택법 (JPG vs PNG vs WebP)</strong>
+          <p>일반 풍경·인물 사진은 JPG나 WebP로 변환할 때 용량 감소 폭이 가장 큽니다. 반면 배경이 투명해야 하는 로고, 아이콘, 글자가 많은 캡처 화면은 PNG를 유지한 채 가로 해상도만 줄이는 것이 깔끔합니다.</p>
         </div>
       </div>
     </div>
@@ -214,16 +214,16 @@
       </h2>
       <div class="space-y-4 text-xs">
         <div>
-          <h3 class="font-bold text-slate-200 mb-1">Q. PNG로 변환하면 화질 슬라이더가 꺼지고 용량이 늘어나는 이유는 무엇인가요?</h3>
-          <p class="text-slate-400 leading-relaxed">PNG는 웹 표준상 '100% 무손실(Lossless)' 포맷으로 규격화되어 있어 화질 수치(Quality)에 따른 손실 압축을 지원하지 않습니다. 이미 압축되어 있던 JPG 사진을 비압축 픽셀 데이터인 PNG로 변환하면 용량이 일시적으로 늘어날 수 있습니다. PNG 파일의 용량을 줄이시려면 우측의 [최대 가로/세로 해상도]를 HD나 800px로 조절하여 픽셀 수를 줄여주세요.</p>
+          <h3 class="font-bold text-slate-200 mb-1">Q. 관공서·채용 사이트 사진 용량 제한(1MB·500KB 이하)에 맞추려면 어떻게 하나요?</h3>
+          <p class="text-slate-400 leading-relaxed">먼저 화질 슬라이더를 75~80%로 설정해 변환한 뒤, 그래도 용량이 크다면 우측의 [최대 가로/세로 해상도] 옵션을 1200px 또는 800px로 낮추면 수 메가바이트(MB) 스마트폰 사진도 200~400KB 수준으로 쉽게 줄어듭니다.</p>
         </div>
         <div class="border-t border-slate-800 pt-3">
-          <h3 class="font-bold text-slate-200 mb-1">Q. 사진에 포함된 촬영 위치나 카메라 정보(EXIF)도 함께 전송되나요?</h3>
-          <p class="text-slate-400 leading-relaxed">아닙니다. Canvas에 이미지를 다시 그리는 압축 과정에서 위치 정보(GPS), 카메라 기종 등 민감한 EXIF 메타데이터가 자동으로 소거되어 개인정보 유출을 방지합니다.</p>
+          <h3 class="font-bold text-slate-200 mb-1">Q. PNG 파일로 변환했는데 오히려 용량이 커지는 이유는 무엇인가요?</h3>
+          <p class="text-slate-400 leading-relaxed">PNG는 화질을 깎지 않는 무손실 방식이기 때문에 이미 압축된 JPG 사진을 PNG로 바꾸면 파일 크기가 커질 수 있습니다. 용량을 줄이는 게 목적이라면 출력 포맷을 WebP 또는 JPG로 선택하세요.</p>
         </div>
         <div class="border-t border-slate-800 pt-3">
-          <h3 class="font-bold text-slate-200 mb-1">Q. 한 번에 압축할 수 있는 사진 장수나 용량에 제한이 있나요?</h3>
-          <p class="text-slate-400 leading-relaxed">제한이 없습니다. 외부 서버를 거치지 않고 사용자 PC의 하드웨어(CPU/메모리) 성능으로 직접 처리하므로 장수나 용량 제한 없이 자유롭게 일괄 압축할 수 있습니다.</p>
+          <h3 class="font-bold text-slate-200 mb-1">Q. 스마트폰 사진 속 위치 정보(GPS)나 개인 사진이 서버로 전송되나요?</h3>
+          <p class="text-slate-400 leading-relaxed">아니요. 모든 변환 작업은 내 기기 브라우저 안에서만 처리되어 외부 서버로 사진이 전송되지 않으며, 변환 과정에서 촬영 위치(GPS)와 카메라 기종 정보도 자동으로 지워져 안심하고 공유할 수 있습니다.</p>
         </div>
       </div>
     </div>
