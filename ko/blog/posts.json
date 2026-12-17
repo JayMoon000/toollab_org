@@ -1,5 +1,15 @@
 [
   {
+    "slug": "why-big-communities-block-indie-creators",
+    "title": "\"광고 달렸네?\" 1인 개발자 쫓아내는 커뮤니티의 역설",
+    "description": "서버비라도 보태려 단 애드센스 배너 하나로 1인 개발자의 작업물을 차단하는 대형 커뮤니티의 모순. 생산자가 떠난 게시판이 낡은 잡담방으로 변질되는 이유와 건강한 창작 생태계의 필요성을 짚어봅니다.",
+    "date": "2026-12-18",
+    "track": "dev",
+    "trackLabel": "1인 개발",
+    "tool": "calc-toolkit",
+    "image": "/ko/blog/blog-images/why-big-communities-block-indie-creators.webp"
+  },
+  {
     "slug": "solo-dev-marketing-copy",
     "title": "\"서버 비용 제로?\" 마케팅을 고민하는 1인 개발자들에게",
     "description": "고급 식당 메뉴판에 주방 화구 자랑이 없듯, 웹사이트에도 개발자 용어를 지워야 고객이 보입니다. 검색 상위 노출과 전환율을 높이기 위해 기술 표현을 걷어낸 실제 개편 경험을 공유합니다.",

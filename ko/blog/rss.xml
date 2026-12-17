@@ -7,6 +7,14 @@
     <language>ko</language>
     <atom:link href="https://toollab.org/ko/blog/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>&quot;광고 달렸네?&quot; 1인 개발자 쫓아내는 커뮤니티의 역설</title>
+      <link>https://toollab.org/ko/blog/why-big-communities-block-indie-creators</link>
+      <guid isPermaLink="true">https://toollab.org/ko/blog/why-big-communities-block-indie-creators</guid>
+      <description>서버비라도 보태려 단 애드센스 배너 하나로 1인 개발자의 작업물을 차단하는 대형 커뮤니티의 모순. 생산자가 떠난 게시판이 낡은 잡담방으로 변질되는 이유와 건강한 창작 생태계의 필요성을 짚어봅니다.</description>
+      <category>1인 개발</category>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
       <title>&quot;서버 비용 제로?&quot; 마케팅을 고민하는 1인 개발자들에게</title>
       <link>https://toollab.org/ko/blog/solo-dev-marketing-copy</link>
       <guid isPermaLink="true">https://toollab.org/ko/blog/solo-dev-marketing-copy</guid>
