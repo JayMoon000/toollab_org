@@ -30,11 +30,14 @@
   --body-weight: 400;
   --body-weight-light: 300;
 
-  /* Blog & Utility Accents (WCAG 4.5:1 compliant text tokens) */
-  --accent-green: #0E9F6E;
-  --accent-green-text: #047857;
-  --accent-orange: #F06418;
-  --accent-orange-text: #C2410C;
+  /* Blog & Utility Accents (Dev: Vivid Emerald / Finance: Hot Pink) */
+  --accent-green: #10B981;
+  --accent-green-text: #059669;
+  --accent-pink: #EC4899;
+  --accent-pink-text: #DB2777;
+  /* Legacy aliases migrated from orange to Hot Pink */
+  --accent-orange: #EC4899;
+  --accent-orange-text: #DB2777;
 
   /* Financial Tool Reserve Colors (ETF / Calculators) */
   --fin-gain: #00C853;

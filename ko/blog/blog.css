@@ -11,8 +11,12 @@
 /* ───────── Blog Brand & Webzine Tokens ───────── */
 :root {
   --brand-ink: #0F172A;
-  --accent-pink: #DB2777;
-  --accent-pink-text: #BE185D;
+  /* 1인 개발(dev) 트랙: Vivid Emerald */
+  --accent-green: #10B981;
+  --accent-green-text: #059669;
+  /* 이코노미(finance) 트랙: Hot Pink */
+  --accent-pink: #EC4899;
+  --accent-pink-text: #DB2777;
 }
 
 /* ───────── Base Reset ───────── */
@@ -70,7 +74,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-green, #0E9F6E);
+  outline: 2px solid var(--accent-green, #10B981);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -114,7 +118,7 @@ button {
 }
 
 .brand-by {
-  color: var(--accent-pink);
+  color: var(--accent-pink-text);
   font-weight: 400;
   font-size: 0.65em;
   letter-spacing: 0.02em;
@@ -181,11 +185,11 @@ button {
 }
 
 .post-cat--finance {
-  color: var(--accent-orange-text);
+  color: var(--accent-pink-text);
 }
 
 .post-cat--finance .cat-dot {
-  background: var(--accent-orange);
+  background: var(--accent-pink);
 }
 
 .post-byline {
@@ -282,7 +286,7 @@ button {
 }
 
 .blog-masthead h1 .brand-by {
-  color: var(--accent-pink);
+  color: var(--accent-pink-text);
   font-weight: 400;
   font-size: 0.65em;
   letter-spacing: 0.02em;
@@ -402,19 +406,19 @@ button {
 
 .cat-tab[data-track="finance"]:hover .cat-dot,
 .cat-tab[data-track="finance"].active .cat-dot {
-  background: var(--accent-orange);
+  background: var(--accent-pink);
 }
 
 .cat-tab[data-track="finance"].active {
-  color: var(--accent-orange-text);
+  color: var(--accent-pink-text);
 }
 
 .cat-tab[data-track="finance"].active .cat-count {
-  color: var(--accent-orange-text);
+  color: var(--accent-pink-text);
 }
 
 .cat-tab[data-track="finance"].active::after {
-  background: var(--accent-orange);
+  background: var(--accent-pink);
 }
 
 .category-status {
@@ -450,6 +454,14 @@ button {
 .post-card-minimal:hover {
   border-color: var(--accent-pink);
   background: var(--bg-subtle);
+}
+
+.post-card-minimal[data-track="dev"]:hover {
+  border-color: var(--accent-green);
+}
+
+.post-card-minimal[data-track="finance"]:hover {
+  border-color: var(--accent-pink);
 }
 
 .post-thumb {
@@ -512,7 +524,15 @@ button {
 }
 
 .post-card-minimal:hover .post-title a {
-  color: var(--accent-pink);
+  color: var(--accent-pink-text);
+}
+
+.post-card-minimal[data-track="dev"]:hover .post-title a {
+  color: var(--accent-green-text);
+}
+
+.post-card-minimal[data-track="finance"]:hover .post-title a {
+  color: var(--accent-pink-text);
 }
 
 /* ───────── Arrow Pagination ───────── */
@@ -570,8 +590,8 @@ button {
 }
 
 .blog-pagination[data-active-track="finance"] .page-num.active {
-  border-color: var(--accent-orange);
-  color: var(--accent-orange-text);
+  border-color: var(--accent-pink);
+  color: var(--accent-pink-text);
 }
 
 .page-arrow:disabled {
@@ -590,8 +610,8 @@ body.blog-article {
 }
 
 body.blog-article[data-track="finance"] {
-  --article-accent: var(--accent-orange);
-  --article-accent-text: var(--accent-orange-text);
+  --article-accent: var(--accent-pink);
+  --article-accent-text: var(--accent-pink-text);
 }
 
 #reading-progress {
@@ -756,7 +776,7 @@ body.blog-article[data-track="finance"] {
   left: 0;
   width: 32px;
   height: 2px;
-  background: var(--accent-pink);
+  background: var(--article-accent);
 }
 
 .article-body h3 {
@@ -838,7 +858,7 @@ body.blog-article[data-track="finance"] {
   color: var(--text-primary);
   background: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
-  border-left: 3px solid var(--accent-pink);
+  border-left: 3px solid var(--article-accent);
   border-radius: var(--radius-md);
   padding: 18px 22px;
   margin: 28px 0;
@@ -852,7 +872,7 @@ body.blog-article[data-track="finance"] {
   border: 1px solid var(--border-hairline);
   padding: 2px 6px;
   border-radius: var(--radius-sm);
-  color: var(--accent-orange-text);
+  color: var(--accent-pink-text);
 }
 
 .article-body table {
@@ -889,7 +909,7 @@ body.blog-article[data-track="finance"] {
 .tool-cta-card {
   background: var(--bg-base);
   border: 1px solid var(--border-hairline);
-  border-left: 2px solid var(--accent-orange);
+  border-left: 2px solid var(--accent-pink);
   border-radius: var(--radius-md);
   padding: 20px 22px;
   margin: 32px 0;
@@ -934,15 +954,15 @@ body.blog-article[data-track="finance"] {
   line-height: 1;
   padding: 11px 16px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--accent-orange);
+  border: 1px solid var(--accent-pink);
   background: var(--bg-base);
-  color: var(--accent-orange-text) !important;
+  color: var(--accent-pink-text) !important;
   white-space: nowrap;
 }
 
 .tool-cta-btn:hover {
-  background: var(--accent-orange-text);
-  border-color: var(--accent-orange-text);
+  background: var(--accent-pink-text);
+  border-color: var(--accent-pink-text);
   color: #FFFFFF !important;
 }
 
@@ -1004,7 +1024,7 @@ body.blog-article[data-track="finance"] {
 }
 
 .aside-tool .aside-title {
-  color: var(--accent-orange-text);
+  color: var(--accent-pink-text);
 }
 
 .aside-tool h4 {
@@ -1036,14 +1056,14 @@ body.blog-article[data-track="finance"] {
   line-height: 1;
   padding: 11px 14px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--accent-orange);
+  border: 1px solid var(--accent-pink);
   background: var(--bg-base);
-  color: var(--accent-orange-text);
+  color: var(--accent-pink-text);
 }
 
 .aside-tool a.btn:hover {
-  background: var(--accent-orange-text);
-  border-color: var(--accent-orange-text);
+  background: var(--accent-pink-text);
+  border-color: var(--accent-pink-text);
   color: #FFFFFF;
 }
 
@@ -1140,6 +1160,14 @@ body.blog-article[data-track="finance"] {
   background: var(--bg-subtle);
 }
 
+.related-card[data-track="dev"]:hover {
+  border-color: var(--accent-green);
+}
+
+.related-card[data-track="finance"]:hover {
+  border-color: var(--accent-pink);
+}
+
 .related-thumb {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -1174,7 +1202,15 @@ body.blog-article[data-track="finance"] {
 }
 
 .related-card:hover .post-title a {
-  color: var(--accent-pink);
+  color: var(--accent-pink-text);
+}
+
+.related-card[data-track="dev"]:hover .post-title a {
+  color: var(--accent-green-text);
+}
+
+.related-card[data-track="finance"]:hover .post-title a {
+  color: var(--accent-pink-text);
 }
 
 .article-back-wrap {

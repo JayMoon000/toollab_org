@@ -57,7 +57,7 @@
     "track": "finance",
     "trackLabel": "이코노미",
     "tool": "etf",
-    "image": "/ko/blog/blog-images/retirement-isa-pension-tax-pipeline.jpg"
+    "image": "/ko/blog/blog-images/retirement-isa-pension-tax-pipeline.webp"
   },
   {
     "slug": "capitalism-survival-long-term-etf",
@@ -137,7 +137,7 @@
     "track": "finance",
     "trackLabel": "이코노미",
     "tool": "etf",
-    "image": "/ko/blog/blog-images/macro-economy-basics.jpg"
+    "image": "/ko/blog/blog-images/macro-economy-basics.webp"
   },
   {
     "slug": "etf-total-return",
@@ -147,7 +147,7 @@
     "track": "finance",
     "trackLabel": "이코노미",
     "tool": "etf",
-    "image": "/ko/blog/blog-images/etf-total-return.jpg"
+    "image": "/ko/blog/blog-images/etf-total-return.webp"
   },
   {
     "slug": "distribution-over-idea",
