@@ -46,6 +46,7 @@ Disallow: /
 
 # 나머지 일반 크롤러 허용 및 사이트맵
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://toollab.org/sitemap.xml
