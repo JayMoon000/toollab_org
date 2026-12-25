@@ -7,6 +7,14 @@
     <language>ko</language>
     <atom:link href="https://toollab.org/ko/blog/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>&quot;블로그부터 시작하세요?&quot; 강의의 숨은 의도</title>
+      <link>https://toollab.org/ko/blog/adsense-vs-adpost-independent-blog</link>
+      <guid isPermaLink="true">https://toollab.org/ko/blog/adsense-vs-adpost-independent-blog</guid>
+      <description>유료 블로그 강의가 첫날부터 네이버 블로그를 권하는 진짜 이유와 네이버 애드포스트(클릭 수익)·구글 애드센스(노출 수익)의 구조적 차이를 비교하고, AI 시대에 내 도메인으로 독립 웹진을 쌓아야 하는 이유를 정리합니다.</description>
+      <category>1인 개발</category>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
       <title>&quot;광고 달렸네?&quot; 1인 개발자 쫓아내는 커뮤니티의 역설</title>
       <link>https://toollab.org/ko/blog/why-big-communities-block-indie-creators</link>
       <guid isPermaLink="true">https://toollab.org/ko/blog/why-big-communities-block-indie-creators</guid>
