@@ -1,5 +1,15 @@
 [
   {
+    "slug": "build-independent-webzine-without-wordpress",
+    "title": "무거운 워드프레스 없이 AI 웹진 만드는 법",
+    "description": "호스팅 비용과 플러그인 충돌로 지치는 무거운 워드프레스 대신, AI와 함께 고정비 0원에 가까운 가벼운 정적 웹진을 직접 만드는 법과 두 방식의 구조적 차이를 비교해 정리합니다.",
+    "date": "2026-12-25",
+    "track": "dev",
+    "trackLabel": "1인 개발",
+    "tool": "tools",
+    "image": "/ko/blog/blog-images/build-independent-webzine-without-wordpress.webp"
+  },
+  {
     "slug": "adsense-vs-adpost-independent-blog",
     "title": "\"블로그부터 시작하세요?\" 강의의 숨은 의도",
     "description": "유료 블로그 강의가 첫날부터 네이버 블로그를 권하는 진짜 이유와 네이버 애드포스트(클릭 수익)·구글 애드센스(노출 수익)의 구조적 차이를 비교하고, AI 시대에 내 도메인으로 독립 웹진을 쌓아야 하는 이유를 정리합니다.",

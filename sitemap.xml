@@ -157,6 +157,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://toollab.org/ko/blog/build-independent-webzine-without-wordpress</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://toollab.org/ko/blog/adsense-vs-adpost-independent-blog</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
