@@ -43,6 +43,7 @@
   var SITE_OCCUPANCY_MIN_SEARCH = 5000;
   var SITE_OCCUPANCY_MAX_RATIO = 0.05;
   var MOBILE_FOCUS_THRESHOLD = 0.8;
+  var BLOG_TOTAL_CAP = 200;
   var SITE_OCCUPANCY_TOOLTIP = '블로그 글보다 포털 위젯이나 전용 웹사이트가 상단을 점유할 가능성이 높은 키워드입니다';
 
   var PLATFORM_CONFIGS = Object.freeze({
@@ -122,14 +123,20 @@
       ? toNonNegativeInt(src.totalSearchCnt)
       : pcSearchCnt + mobileSearchCnt;
     var docCount = toNonNegativeInt(src.docCount);
+    var isDocCountCapped = Boolean(src.isDocCountCapped);
 
-    var rawCompetitionRatio = src.docCount !== undefined
-      ? (totalSearchCnt > 0 ? docCount / totalSearchCnt : Infinity)
-      : (typeof src.competitionRatio === 'number' && Number.isFinite(src.competitionRatio)
-          ? src.competitionRatio
-          : Infinity);
+    var rawCompetitionRatio = isDocCountCapped
+      ? null
+      : (src.docCount !== undefined
+          ? (totalSearchCnt > 0 ? docCount / totalSearchCnt : Infinity)
+          : (typeof src.competitionRatio === 'number' && Number.isFinite(src.competitionRatio)
+              ? src.competitionRatio
+              : Infinity));
 
-    var isLowCompHighVol = totalSearchCnt >= SITE_OCCUPANCY_MIN_SEARCH && rawCompetitionRatio < SITE_OCCUPANCY_MAX_RATIO;
+    var isLowCompHighVol = !isDocCountCapped
+      && totalSearchCnt >= SITE_OCCUPANCY_MIN_SEARCH
+      && rawCompetitionRatio !== null
+      && rawCompetitionRatio < SITE_OCCUPANCY_MAX_RATIO;
 
     var matchedWidgetToken = '';
     if (keyword) {
@@ -167,9 +174,12 @@
       ? toNonNegativeInt(src.totalSearchCnt)
       : pcSearchCnt + mobileSearchCnt;
     var docCount = toNonNegativeInt(src.docCount);
-    var competitionRatio = typeof src.competitionRatio === 'number' && Number.isFinite(src.competitionRatio)
-      ? Number(src.competitionRatio.toFixed(2))
-      : Number((docCount / Math.max(totalSearchCnt, 1)).toFixed(2));
+    var isDocCountCapped = Boolean(src.isDocCountCapped);
+    var competitionRatio = isDocCountCapped
+      ? null
+      : (typeof src.competitionRatio === 'number' && Number.isFinite(src.competitionRatio)
+          ? Number(src.competitionRatio.toFixed(2))
+          : Number((docCount / Math.max(totalSearchCnt, 1)).toFixed(2)));
 
     return {
       relKeyword: relKeyword,
@@ -178,12 +188,41 @@
       totalSearchCnt: totalSearchCnt,
       compIdx: String(src.compIdx || '-'),
       docCount: docCount,
+      isDocCountCapped: isDocCountCapped,
       competitionRatio: competitionRatio,
       badges: {
         actionIntent: hasActionIntent(relKeyword),
         targetZone: isTargetZone(totalSearchCnt)
       }
     };
+  }
+
+  /**
+   * Sort comparator:
+   * 1) Uncapped (< 200 docs) first by competitionRatio ascending (null pushed last)
+   * 2) Capped (>= 200 docs) second by totalSearchCnt descending
+   */
+  function compareKeywords(a, b) {
+    var itemA = a || {};
+    var itemB = b || {};
+    var cappedA = Boolean(itemA.isDocCountCapped);
+    var cappedB = Boolean(itemB.isDocCountCapped);
+    if (cappedA !== cappedB) {
+      return cappedA ? 1 : -1;
+    }
+    if (cappedA && cappedB) {
+      return (Number(itemB.totalSearchCnt) || 0) - (Number(itemA.totalSearchCnt) || 0);
+    }
+    var ratioA = typeof itemA.competitionRatio === 'number' && Number.isFinite(itemA.competitionRatio)
+      ? itemA.competitionRatio
+      : Infinity;
+    var ratioB = typeof itemB.competitionRatio === 'number' && Number.isFinite(itemB.competitionRatio)
+      ? itemB.competitionRatio
+      : Infinity;
+    if (ratioA !== ratioB) {
+      return ratioA - ratioB;
+    }
+    return (Number(itemB.totalSearchCnt) || 0) - (Number(itemA.totalSearchCnt) || 0);
   }
 
   /**
@@ -287,6 +326,7 @@
     ACTION_INTENT_TOKENS: ACTION_INTENT_TOKENS,
     WIDGET_INTENT_TOKENS: WIDGET_INTENT_TOKENS,
     SITE_OCCUPANCY_TOOLTIP: SITE_OCCUPANCY_TOOLTIP,
+    BLOG_TOTAL_CAP: BLOG_TOTAL_CAP,
     TARGET_ZONE_MIN: TARGET_ZONE_MIN,
     TARGET_ZONE_MAX: TARGET_ZONE_MAX,
     PLATFORM_CONFIGS: PLATFORM_CONFIGS,
@@ -294,6 +334,7 @@
     isTargetZone: isTargetZone,
     analyzeKeywordIntent: analyzeKeywordIntent,
     tagKeywordItem: tagKeywordItem,
+    compareKeywords: compareKeywords,
     parseBlacklist: parseBlacklist,
     filterKeywords: filterKeywords,
     countContentMetric: countContentMetric,

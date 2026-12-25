@@ -17,6 +17,9 @@ export const REQUIRED_ENV_KEYS = [
 const SEARCH_AD_BASE = 'https://api.searchad.naver.com';
 const SEARCH_AD_PATH = '/keywordstool';
 const BLOG_SEARCH_URL = 'https://naverapihub.apigw.ntruss.com/search/v1/blog';
+export const BLOG_TOTAL_CAP = 200;
+export const BLOG_DISPLAY_MAX = 20;
+const BLOG_DISPLAY_DEFAULT = 1;
 const MAX_RELATED_KEYWORDS = 25;
 const BLOG_LOOKUP_LIMIT = 18;
 
@@ -76,11 +79,43 @@ export function parseSearchCount(value) {
 
 /**
  * Compute blog document competition ratio against total monthly searches.
+ * Returns null when docCount reaches the NAVER API HUB cap (200+).
  */
 export function computeCompetitionRatio(docCount, totalSearchCnt) {
   const docs = Number.isFinite(Number(docCount)) ? Math.max(0, Number(docCount)) : 0;
+  if (docs >= BLOG_TOTAL_CAP) {
+    return null;
+  }
   const searches = Number.isFinite(Number(totalSearchCnt)) ? Math.max(1, Number(totalSearchCnt)) : 1;
   return Number((docs / searches).toFixed(2));
+}
+
+/**
+ * Sort analyzed keywords:
+ * 1) Uncapped (< 200 docs) first by competitionRatio ascending
+ * 2) Capped (>= 200 docs) second by totalSearchCnt descending
+ */
+export function sortAnalyzedKeywords(items) {
+  return [...items].sort((a, b) => {
+    const cappedA = Boolean(a && a.isDocCountCapped);
+    const cappedB = Boolean(b && b.isDocCountCapped);
+    if (cappedA !== cappedB) {
+      return cappedA ? 1 : -1;
+    }
+    if (cappedA && cappedB) {
+      return (Number(b.totalSearchCnt) || 0) - (Number(a.totalSearchCnt) || 0);
+    }
+    const ratioA = typeof a.competitionRatio === 'number' && Number.isFinite(a.competitionRatio)
+      ? a.competitionRatio
+      : Number.POSITIVE_INFINITY;
+    const ratioB = typeof b.competitionRatio === 'number' && Number.isFinite(b.competitionRatio)
+      ? b.competitionRatio
+      : Number.POSITIVE_INFINITY;
+    if (ratioA !== ratioB) {
+      return ratioA - ratioB;
+    }
+    return (Number(b.totalSearchCnt) || 0) - (Number(a.totalSearchCnt) || 0);
+  });
 }
 
 function getMissingEnvKeys(env) {
@@ -169,8 +204,12 @@ function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchBlogDocCount(keyword, env) {
-  const url = `${BLOG_SEARCH_URL}?query=${encodeURIComponent(keyword)}&display=1&format=json`;
+async function fetchBlogDocCount(keyword, env, display = BLOG_DISPLAY_DEFAULT) {
+  const safeDisplay = Math.min(
+    BLOG_DISPLAY_MAX,
+    Math.max(1, Math.round(Number(display) || BLOG_DISPLAY_DEFAULT))
+  );
+  const url = `${BLOG_SEARCH_URL}?query=${encodeURIComponent(keyword)}&display=${safeDisplay}&format=json`;
   const headers = {
     'X-NCP-APIGW-API-KEY-ID': env.NAVER_CLIENT_ID,
     'X-NCP-APIGW-API-KEY': env.NAVER_CLIENT_SECRET
@@ -253,10 +292,14 @@ export async function handleKeywordRequest(request, env) {
     const settled = await Promise.allSettled(
       targets.map(async (item) => {
         const docCount = await fetchBlogDocCount(item.relKeyword, env);
+        const isDocCountCapped = docCount >= BLOG_TOTAL_CAP;
         return {
           ...item,
           docCount,
-          competitionRatio: computeCompetitionRatio(docCount, item.totalSearchCnt)
+          isDocCountCapped,
+          competitionRatio: isDocCountCapped
+            ? null
+            : computeCompetitionRatio(docCount, item.totalSearchCnt)
         };
       })
     );
@@ -285,20 +328,16 @@ export async function handleKeywordRequest(request, env) {
       });
     }
 
-    fulfilled.sort((a, b) => {
-      if (a.competitionRatio !== b.competitionRatio) {
-        return a.competitionRatio - b.competitionRatio;
-      }
-      return b.totalSearchCnt - a.totalSearchCnt;
-    });
+    const sortedKeywords = sortAnalyzedKeywords(fulfilled);
 
     return jsonResponse(request, 200, {
       ok: true,
       seedKeyword,
       extractedCount: extracted.length,
-      analyzedCount: fulfilled.length,
+      analyzedCount: sortedKeywords.length,
+      blogTotalCap: BLOG_TOTAL_CAP,
       fetchedAt: new Date().toISOString(),
-      keywords: fulfilled
+      keywords: sortedKeywords
     });
   } catch (err) {
     if (err && err.code === 'NAVER_AD_API_ERROR') {

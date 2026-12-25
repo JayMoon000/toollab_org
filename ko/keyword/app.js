@@ -206,7 +206,20 @@
     el.step1Status.innerHTML = '';
   }
 
-  function getCompetitionBadgeHtml(ratio) {
+  var DOC_COUNT_CAP_TOOLTIP = 'NAVER API HUB 검색 API 정책상 블로그 문서수가 200건을 초과하면 모두 200으로 상한 반환되어 "200건 이상"으로 표기됩니다.';
+
+  function getCompetitionBadgeHtml(ratio, isDocCountCapped, compIdx) {
+    if (isDocCountCapped || ratio === null || typeof ratio !== 'number' || !Number.isFinite(ratio)) {
+      var safeCompIdx = (compIdx && compIdx !== '-') ? String(compIdx) : '';
+      var compLabel = safeCompIdx ? '광고 ' + safeCompIdx : '광고 정보 없음';
+      var tooltip = 'NAVER API HUB 정책상 문서수 200건 초과 키워드는 경쟁강도 산출이 불가합니다. 참고 지표(검색광고 경쟁도): ' + (safeCompIdx || '정보 없음');
+      return (
+        '<div class="inline-flex flex-col items-end gap-0.5" title="' + escapeHtml(tooltip) + '">' +
+          '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[#64748B] border border-[#CBD5E1] font-semibold text-xs">측정 불가</span>' +
+          '<span class="text-[10px] font-medium text-[#64748B] whitespace-nowrap">' + escapeHtml(compLabel) + '</span>' +
+        '</div>'
+      );
+    }
     if (ratio <= 0.5) {
       return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] font-mono font-bold text-xs">' + ratio.toFixed(2) + '</span>';
     }
@@ -277,20 +290,21 @@
       }
       intentBadges = intentBadges.slice(0, 2);
 
+      var compBadgeHtml = getCompetitionBadgeHtml(item.competitionRatio, item.isDocCountCapped, item.compIdx);
       var competitionCellHtml = '';
       if (intentBadges.length === 0) {
-        competitionCellHtml = getCompetitionBadgeHtml(item.competitionRatio);
+        competitionCellHtml = compBadgeHtml;
       } else if (intentBadges.length === 1) {
         competitionCellHtml =
           '<div class="inline-flex items-center justify-end gap-1.5">' +
-            getCompetitionBadgeHtml(item.competitionRatio) +
+            compBadgeHtml +
             intentBadges[0] +
           '</div>';
       } else {
         competitionCellHtml =
           '<div class="inline-flex flex-col items-end gap-1">' +
             '<div class="inline-flex items-center justify-end gap-1.5">' +
-              getCompetitionBadgeHtml(item.competitionRatio) +
+              compBadgeHtml +
               intentBadges[0] +
             '</div>' +
             '<div class="inline-flex items-center justify-end">' +
@@ -298,6 +312,10 @@
             '</div>' +
           '</div>';
       }
+
+      var docCountCellHtml = item.isDocCountCapped
+        ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569] border border-[#CBD5E1] text-[11px] font-semibold cursor-help" title="' + escapeHtml(DOC_COUNT_CAP_TOOLTIP) + '">200건 이상</span>'
+        : item.docCount.toLocaleString('ko-KR');
 
       return (
         '<tr class="hover:bg-[#F8FAFC] transition-colors">' +
@@ -310,7 +328,7 @@
             '<div class="font-mono text-[11px] text-[#64748B]">PC ' + item.pcSearchCnt.toLocaleString('ko-KR') + ' / MO ' + item.mobileSearchCnt.toLocaleString('ko-KR') + '</div>' +
           '</td>' +
           '<td class="py-3 px-3 text-right font-mono text-[#475569] whitespace-nowrap">' +
-            item.docCount.toLocaleString('ko-KR') +
+            docCountCellHtml +
           '</td>' +
           '<td class="py-3 px-3 text-right whitespace-nowrap">' +
             competitionCellHtml +
@@ -327,10 +345,24 @@
     el.keywordTableBody.innerHTML = rowsHtml;
   }
 
-  function applySampleKeywords() {
-    state.rawKeywords = Engine.SAMPLE_KEYWORDS.map(Engine.tagKeywordItem).sort(function (a, b) {
-      return a.competitionRatio - b.competitionRatio;
+  function sortKeywordsSafe(list) {
+    if (typeof Engine.compareKeywords === 'function') {
+      return list.sort(Engine.compareKeywords);
+    }
+    return list.sort(function (a, b) {
+      var cappedA = Boolean(a && a.isDocCountCapped);
+      var cappedB = Boolean(b && b.isDocCountCapped);
+      if (cappedA !== cappedB) return cappedA ? 1 : -1;
+      if (cappedA && cappedB) return (Number(b.totalSearchCnt) || 0) - (Number(a.totalSearchCnt) || 0);
+      var ra = typeof a.competitionRatio === 'number' && Number.isFinite(a.competitionRatio) ? a.competitionRatio : Infinity;
+      var rb = typeof b.competitionRatio === 'number' && Number.isFinite(b.competitionRatio) ? b.competitionRatio : Infinity;
+      if (ra !== rb) return ra - rb;
+      return (Number(b.totalSearchCnt) || 0) - (Number(a.totalSearchCnt) || 0);
     });
+  }
+
+  function applySampleKeywords() {
+    state.rawKeywords = sortKeywordsSafe(Engine.SAMPLE_KEYWORDS.map(Engine.tagKeywordItem));
     state.lastSeedKeyword = '생활·재테크 지원금 (샘플)';
     showStep1Status('info', '<strong>샘플 데이터 체험 모드:</strong> 실제 API 연동 전 UI·뱃지·원고 생성 워크플로우를 바로 체험할 수 있는 예시 데이터(15개)를 불러왔습니다.');
     renderKeywordTable();
@@ -389,9 +421,7 @@
         throw apiErr;
       }
 
-      var tagged = (data.keywords || []).map(Engine.tagKeywordItem).sort(function (a, b) {
-        return a.competitionRatio - b.competitionRatio;
-      });
+      var tagged = sortKeywordsSafe((data.keywords || []).map(Engine.tagKeywordItem));
 
       state.rawKeywords = tagged;
       state.lastSeedKeyword = data.seedKeyword || seed;
