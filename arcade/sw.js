@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toollab-arcade-v13';
+const CACHE_NAME = 'toollab-arcade-v14';
 const APP_SHELL_URLS = [
   '/arcade',
   '/arcade/manifest.webmanifest',
