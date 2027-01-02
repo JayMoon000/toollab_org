@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&quot;이퀄라이저 다 뺐습니다&quot; 무손실 오디오 플레이어 개발기 | Toollab by RB</title>
+  <meta name="description" content="화려한 음장 이펙터 대신 순수 원음 재생에 집중한 PC 오디오 플레이어 Starsign16 Player와 SACD 추출기 개발 비하인드를 공유합니다.">
+  <link rel="canonical" href="https://toollab.org/ko/blog/starsign16-player-dev-story">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="&quot;이퀄라이저 다 뺐습니다&quot; 무손실 오디오 플레이어 개발기 | Toollab by RB">
+  <meta property="og:description" content="화려한 음장 이펙터 대신 순수 원음 재생에 집중한 PC 오디오 플레이어 Starsign16 Player와 SACD 추출기 개발 비하인드를 공유합니다.">
+  <meta property="og:url" content="https://toollab.org/ko/blog/starsign16-player-dev-story">
+  <meta property="og:image" content="https://toollab.org/ko/blog/blog-images/starsign16-player-dev-story.webp">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/css/tokens.css?v=2">
+  <link rel="stylesheet" href="/ko/blog/blog.css?v=16">
+  <link rel="stylesheet" href="/css/global-bottom-ad-banner.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512367949140208" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "\"이퀄라이저 다 뺐습니다\" 무손실 오디오 플레이어 개발기",
+        "description": "화려한 음장 이펙터 대신 순수 원음 재생에 집중한 PC 오디오 플레이어 Starsign16 Player와 SACD 추출기 개발 비하인드를 공유합니다.",
+        "image": "https://toollab.org/ko/blog/blog-images/starsign16-player-dev-story.webp",
+        "datePublished": "2027-01-02",
+        "dateModified": "2027-01-02",
+        "author": {"@type": "Person", "name": "로드빌더"},
+        "publisher": {"@type": "Organization", "name": "ToolLab.org", "url": "https://toollab.org"},
+        "mainEntityOfPage": "https://toollab.org/ko/blog/starsign16-player-dev-story"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="blog-article" data-track="dev">
+  <div id="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/ko/blog" aria-label="Toollab by RB 홈"><span class="brand-main">Toollab</span><span class="brand-by">by RB</span></a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="/ko">실용 툴</a>
+        <a href="/etf">ETF 시뮬레이터</a>
+        <a href="/calc-toolkit">금융계산기</a>
+        <a href="/arcade">퍼즐게임</a>
+        <a href="/ko/blog" class="active">블로그</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <div class="article-layout">
+      <article class="article-main">
+        <header class="article-header">
+          <div class="article-meta-top">
+            <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+          </div>
+          <h1>&quot;이퀄라이저 다 뺐습니다&quot; 무손실 오디오 플레이어 개발기</h1>
+          <p class="article-sub">화려한 음장 이펙터 대신 순수 원음 재생에 집중한 PC 오디오 플레이어 Starsign16 Player와 SACD 추출기 개발 비하인드를 공유합니다.</p>
+          <p class="post-byline">written by RB · <time datetime="2027-01-02">2027.01.02</time></p>
+        </header>
+        <details class="toc-mobile"><summary>목차 보기</summary><ul class="toc-list"><li><a href="#sec-1">1. 원음을 해치는 기능부터 덜어냈습니다</a></li><li><a href="#sec-2">2. 투박한 DOS 추출기 대신 만든 동반 앱</a></li><li><a href="#sec-3">3. 수만 곡 라이브러리도 막힘없이</a></li></ul></details>
+        <div class="article-body">
+        <p>수만 곡의 고음질 음원을 PC에 모아두고도 정작 플레이어를 열 때마다 복잡한 이퀄라이저(EQ)와 난해한 설정 창 때문에 피로감을 느끼신 적 있으신가요? 처음 세팅해 두면 어차피 건드리지도 않는 음장 효과를 전부 걷어내고, <strong>오직 원음 그대로의 순수한 재생</strong>에만 집중한 데스크톱 오디오 플레이어를 직접 만들었습니다.</p>
+
+        <figure class="post-image-box" style="text-align: center; margin: 2rem 0;">
+          <img src="/ko/blog/blog-images/starsign16-player-dev-story.webp"
+               alt="화려한 음장 이펙터를 걷어내고 순수 원음 재생에 집중한 미니멀 레퍼런스 오디오 플레이어"
+               style="width: 100%; max-width: 650px; height: auto; border-radius: 4px; border: 1px solid #E5E7EB; margin: 0 auto;"
+               loading="eager" decoding="async">
+          <figcaption>화려한 음장 이펙터를 걷어내고 순수 원음 재생에 집중한 미니멀 레퍼런스 오디오 플레이어</figcaption>
+        </figure>
+
+        <h2 id="sec-1">1. 원음을 해치는 기능부터 덜어냈습니다</h2>
+        <p>기존 오디오 플레이어들은 저음을 부풀리거나 공간감을 인위적으로 만드는 이펙터를 경쟁적으로 탑재합니다. 하지만 좋은 녹음일수록 소리에 손을 대지 않을 때 본래의 질감이 가장 또렷하게 살아납니다.</p>
+        <p>이번에 공개한 <strong>Starsign16 Player</strong>는 음질 변질 요소를 최소화하는 철학에서 출발했습니다. 대신 실제 감상 환경에서 꼭 필요한 핵심 기능만 정교하게 남겼습니다.</p>
+        <ul>
+          <li><strong>무착색 순수 원음 엔진:</strong> 이퀄라이저와 음장 이펙터를 과감히 배제했습니다.</li>
+          <li><strong>다이나믹 컴프레서 볼륨 밸런싱:</strong> 음질 왜곡 없이 곡 간 과도한 음량 편차와 피크 클리핑만 부드럽게 잡아줍니다.</li>
+          <li><strong>솔페지오 432Hz 실시간 변환:</strong> 표준 440Hz 음원을 버튼 하나로 432Hz 주파수로 전환해 편안한 장시간 청취를 돕습니다.</li>
+          <li><strong>외장 DAC Exclusive 모드:</strong> OS 믹서를 거치지 않고 외장 DAC로 신호를 직결해 DSD(<code>.dsf</code>, <code>.dff</code>)와 WavPack(<code>.wv</code>), FLAC 고해상도 음원을 온전히 재생합니다.</li>
+        </ul>
+
+        <div class="ad-slot" aria-label="광고 영역"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1512367949140208" data-ad-slot="9110707750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+        <h2 id="sec-2">2. 투박한 DOS 추출기 대신 만든 동반 앱</h2>
+        <p>고음질 DSD 음원을 다루다 보면 SACD 이미지(<code>.iso</code>)에서 음원을 추출해야 할 일이 잦습니다. 기존 추출기들은 시커먼 DOS 명령줄 창을 띄우거나 어려운 전문 용어가 가득한 구식 화면 탓에 쓰기가 영 번거로웠죠. <a href="/ko/blog/solo-dev-marketing-copy" target="_blank" rel="noopener">개발자 중심의 어려운 용어를 걷어내고 사용자 눈높이로 화면을 다듬는 경험</a>을 그대로 적용해, 불필요한 옵션은 숨기고 핵심 동작만 남겼습니다.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>기존 추출기 및 범용 플레이어</th>
+              <th>Starsign16 Player &amp; Extractor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>음질 철학</strong></td>
+              <td>각종 EQ·음장 효과로 소리 착색</td>
+              <td>이펙터 배제, 순수 원음·Exclusive 직결</td>
+            </tr>
+            <tr>
+              <td><strong>SACD 추출</strong></td>
+              <td>DOS 명령어 입력 또는 난해한 옵션</td>
+              <td>직관적인 화면에서 클릭 한 번으로 <code>.dsf</code>/<code>.dff</code> 추출</td>
+            </tr>
+            <tr>
+              <td><strong>대용량 관리</strong></td>
+              <td>수만 곡 로딩 시 멈춤·구형 한글 깨짐</td>
+              <td>드라이브 경로순 정렬·우클릭 폴더 열기·한글 태그 복원</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>그래서 누구나 직관적으로 클릭 몇 번 만에 <code>.dsf</code>와 <code>.dff</code> 트랙을 뽑아낼 수 있는 <strong>Starsign16 Extractor</strong>도 함께 제작해 짝을 맞췄습니다.</p>
+
+        <div class="ad-slot" aria-label="광고 영역"><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1512367949140208" data-ad-slot="9110707750"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+        <h2 id="sec-3">3. 수만 곡 라이브러리도 막힘없이</h2>
+        <p>직접 수만 곡이 넘는 음원을 드라이브별로 테스트하면서 실사용 편의 기능도 꼼꼼히 다듬었습니다. 앨범 컬럼과 드라이브 경로순 정렬은 물론, 트랙을 우클릭하면 전체 경로 복사와 Windows 탐색기 폴더 열기가 바로 실행됩니다. 깨진 파일이나 알맹이 없는 유령 <code>.cue</code> 시트를 만나도 멈추지 않고 다음 곡으로 자연스럽게 넘어가죠.</p>
+        <p>툴랩(ToolLab)에서 <a href="/ko/blog/market-dev-story" target="_blank" rel="noopener">일상의 불편함을 직접 해결하며 작은 웹 유틸리티와 도구를 하나씩 깎아오던 경험</a>이 <a href="https://starsign16.com" target="_blank" rel="noopener">스타사인16(Starsign16)</a>의 사운드 프로젝트로 이어졌습니다. 자세한 사용 설명서와 Windows 설치 파일은 아래 페이지에서 바로 확인하실 수 있습니다.</p>
+        <ul>
+          <li><strong>Starsign16 Player &amp; Extractor 공식 안내:</strong> <a href="https://starsign16.com/player" target="_blank" rel="noopener">https://starsign16.com/player</a></li>
+        </ul>
+
+        <div class="tool-cta-card">
+          <div class="tool-cta-info">
+            <h4>Starsign16 Player &amp; Extractor 공식 안내</h4>
+            <p>이퀄라이저와 음장 이펙터를 걷어낸 순수 원음 PC 플레이어와 클릭 한 번 SACD 추출기의 상세 사용법 및 Windows 설치 파일을 확인해 보세요.</p>
+          </div>
+          <a class="tool-cta-btn" href="https://starsign16.com/player" target="_blank" rel="noopener">공식 페이지 바로가기 →</a>
+        </div>
+        </div>
+      </article>
+      <aside class="article-aside" data-tool="tools" aria-label="목차 및 추천 도구">
+        <div class="aside-sticky">
+          <nav class="toc-aside" aria-label="목차"><div class="aside-title">On this page</div><ul class="toc-list"><li><a href="#sec-1">1. 원음을 해치는 기능부터 덜어냈습니다</a></li><li><a href="#sec-2">2. 투박한 DOS 추출기 대신 만든 동반 앱</a></li><li><a href="#sec-3">3. 수만 곡 라이브러리도 막힘없이</a></li></ul></nav>
+          <div class="aside-tool">
+            <div class="aside-title">Related Tool</div>
+            <h4>Starsign16 Player &amp; Extractor</h4>
+            <p>화려한 음장 대신 순수 원음 재생과 외장 DAC Exclusive 직결에 집중한 무료 Windows 무손실 오디오 플레이어·SACD 추출기입니다.</p>
+            <a class="btn" href="https://starsign16.com/player" target="_blank" rel="noopener">공식 페이지 보기 →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <section class="article-footer-box">
+      <div class="cafe-banner">
+        <div>
+          <h4>로드빌더 툴랩 (1인 개발 &amp; 툴킷 커뮤니티)</h4>
+          <p>개발 일지, 업데이트 소식, 새로운 계산기·게임 아이디어 제안을 함께 나눕니다.</p>
+        </div>
+        <a class="cafe-btn" href="https://cafe.naver.com/f-e/cafes/31814740/menus/15" target="_blank" rel="noopener">카페 사랑방 가기 →</a>
+      </div>
+      <div class="related-section">
+        <h2 class="related-title">이어서 읽기</h2>
+        <div class="related-grid">
+          <article class="related-card" data-track="dev">
+            <div class="related-thumb">
+              <img src="/ko/blog/blog-images/build-independent-webzine-without-wordpress.webp" alt="무거운 워드프레스 없이 AI 웹진 만드는 법" loading="lazy" decoding="async">
+            </div>
+            <div class="related-content">
+              <div class="post-head">
+                <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+                <h3 class="post-title"><a href="/ko/blog/build-independent-webzine-without-wordpress">무거운 워드프레스 없이 AI 웹진 만드는 법</a></h3>
+              </div>
+              <p class="post-byline">written by RB · <time datetime="2026-12-25">2026.12.25</time></p>
+            </div>
+          </article>
+          <article class="related-card" data-track="dev">
+            <div class="related-thumb">
+              <img src="/ko/blog/blog-images/market-dev-story.jpg" alt="비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기" loading="lazy" decoding="async">
+            </div>
+            <div class="related-content">
+              <div class="post-head">
+                <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+                <h3 class="post-title"><a href="/ko/blog/market-dev-story">비전공자가 직접 만든 전국 오일장 검색기: AI와 공공데이터 개발기</a></h3>
+              </div>
+              <p class="post-byline">written by RB · <time datetime="2026-11-29">2026.11.29</time></p>
+            </div>
+          </article>
+          <article class="related-card" data-track="dev">
+            <div class="related-thumb">
+              <img src="/ko/blog/blog-images/solo-dev-marketing-copy.webp" alt="&quot;서버 비용 제로?&quot; 마케팅을 고민하는 1인 개발자들에게" loading="lazy" decoding="async">
+            </div>
+            <div class="related-content">
+              <div class="post-head">
+                <span class="post-cat post-cat--dev"><span class="cat-dot" aria-hidden="true"></span>1인 개발</span>
+                <h3 class="post-title"><a href="/ko/blog/solo-dev-marketing-copy">&quot;서버 비용 제로?&quot; 마케팅을 고민하는 1인 개발자들에게</a></h3>
+              </div>
+              <p class="post-byline">written by RB · <time datetime="2026-12-09">2026.12.09</time></p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="article-back-wrap"><a class="back-link" href="/ko/blog">← 블로그 전체 목록으로 돌아가기</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <p class="footer-notice">© ToolLab · 별도의 회원가입이나 서버 데이터 저장 없이 브라우저에서 바로 이용할 수 있습니다.</p>
+    <nav class="footer-links" aria-label="서비스 안내 및 정책">
+      <a href="/ko/about" data-policy-tab="about">소개</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="/ko/contact" data-policy-tab="contact">문의</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="/ko/privacy" data-policy-tab="privacy">개인정보처리방침</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="/ko/terms" data-policy-tab="terms">이용약관</a>
+    </nav>
+  </div>
+</footer>
+
+  <script src="/ko/blog/blog.js?v=13"></script>
+  <script src="/js/ko-policy-modal.js?v=4" data-service-id="blog" defer></script>
+  <script src="/js/global-bottom-ad-banner.js" defer></script>
+</body>
+</html>

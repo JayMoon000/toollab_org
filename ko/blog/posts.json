@@ -1,5 +1,15 @@
 [
   {
+    "slug": "starsign16-player-dev-story",
+    "title": "\"이퀄라이저 다 뺐습니다\" 무손실 오디오 플레이어 개발기",
+    "description": "화려한 음장 이펙터 대신 순수 원음 재생에 집중한 PC 오디오 플레이어 Starsign16 Player와 SACD 추출기 개발 비하인드를 공유합니다.",
+    "date": "2027-01-02",
+    "track": "dev",
+    "trackLabel": "1인 개발",
+    "tool": "tools",
+    "image": "/ko/blog/blog-images/starsign16-player-dev-story.webp"
+  },
+  {
     "slug": "build-independent-webzine-without-wordpress",
     "title": "무거운 워드프레스 없이 AI 웹진 만드는 법",
     "description": "호스팅 비용과 플러그인 충돌로 지치는 무거운 워드프레스 대신, AI와 함께 고정비 0원에 가까운 가벼운 정적 웹진을 직접 만드는 법과 두 방식의 구조적 차이를 비교해 정리합니다.",

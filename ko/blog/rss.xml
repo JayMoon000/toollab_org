@@ -7,6 +7,14 @@
     <language>ko</language>
     <atom:link href="https://toollab.org/ko/blog/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>&quot;이퀄라이저 다 뺐습니다&quot; 무손실 오디오 플레이어 개발기</title>
+      <link>https://toollab.org/ko/blog/starsign16-player-dev-story</link>
+      <guid isPermaLink="true">https://toollab.org/ko/blog/starsign16-player-dev-story</guid>
+      <description>화려한 음장 이펙터 대신 순수 원음 재생에 집중한 PC 오디오 플레이어 Starsign16 Player와 SACD 추출기 개발 비하인드를 공유합니다.</description>
+      <category>1인 개발</category>
+      <pubDate>Sat, 02 Jan 2027 22:00:00 +0900</pubDate>
+    </item>
+    <item>
       <title>무거운 워드프레스 없이 AI 웹진 만드는 법</title>
       <link>https://toollab.org/ko/blog/build-independent-webzine-without-wordpress</link>
       <guid isPermaLink="true">https://toollab.org/ko/blog/build-independent-webzine-without-wordpress</guid>
